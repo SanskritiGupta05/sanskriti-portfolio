@@ -1,12 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-
-// Shared kit for the Bounce case study's Figma-style animations (HTML/CSS, not video: sharp and replayable).
-// A fixed-size stage scales to its column; a clock (t, ms) starts when the stage scrolls into view and
-// Replay restarts it. Parts look like Figma: sections with name tags, frame names, dashed highlight boxes,
-// comment pins and comment cards, step tabs and a caption bar.
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 export const FIGMA_FONT = {
     fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
@@ -58,8 +53,6 @@ export function Stage({
         const ro = new ResizeObserver(([e]) => setScale(Math.min(1, e.contentRect.width / w)));
         ro.observe(el);
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        // plays when it scrolls into view; once finished, scrolling away resets it to the
-        // start, so coming back plays it again from the beginning
         let armed = true;
         const io = new IntersectionObserver(
             ([e]) => {
@@ -140,7 +133,6 @@ export function Caption({
     text: string;
     done: boolean;
     onReplay: () => void;
-    // the badge takes a spotlight's colour (and number) while one is on, so caption and pin match
     color?: string;
 }) {
     return (
@@ -178,7 +170,6 @@ export function Caption({
     );
 }
 
-// a Figma section: grey (or green for "after") with a name tag
 export function SectionBox({
     x,
     y,
@@ -235,7 +226,6 @@ export function FrameName({
     );
 }
 
-// a phone screen image; crossfades between several sources
 export function Screen({
     x,
     y,
@@ -278,7 +268,6 @@ export function Screen({
     );
 }
 
-// a dashed highlight box with a label chip (positions in stage px)
 export function Highlight({
     x,
     y,
@@ -326,7 +315,6 @@ export function Highlight({
     );
 }
 
-// a numbered comment pin, like Figma's
 export function Pin({
     x,
     y,
@@ -342,7 +330,7 @@ export function Pin({
 }) {
     return (
         <span
-            className={`absolute grid size-6 place-items-center rounded-[12px] rounded-bl-[2px] border-2 border-white text-[11px] font-semibold text-white shadow-[0_2px_6px_rgba(0,0,0,0.2)] transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${show ? "scale-100 opacity-100" : "scale-0 opacity-0"}`}
+            className={`absolute grid size-6 place-items-center rounded-[12px] rounded-bl-[2px] border-2 border-white text-[11px] font-semibold text-white shadow-[0_2px_6px_rgba(0,0,0,0.2)] transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${show ? "scale-100 opacity-100" : "scale-[0.95] opacity-0"}`}
             style={{ left: x, top: y, background: color }}
         >
             {n}
@@ -350,7 +338,6 @@ export function Pin({
     );
 }
 
-// a comment card: the matching numbered pin, then the title and one line
 export function CommentCard({
     n,
     title,
@@ -399,7 +386,7 @@ export function Cursor({
             style={{ left: x, top: y, opacity: show ? 1 : 0 }}
         >
             <span
-                className={`absolute -top-3 -left-3 size-6 rounded-full bg-[#0d99ff]/30 transition-transform duration-300 ${clicking ? "scale-150 opacity-100" : "scale-0 opacity-0"}`}
+                className={`absolute -top-3 -left-3 size-6 rounded-full bg-[#0d99ff]/30 transition-transform duration-300 ${clicking ? "scale-150 opacity-100" : "scale-50 opacity-0"}`}
             />
             <svg
                 width="16"
@@ -420,8 +407,6 @@ export function Cursor({
     );
 }
 
-// a spotlight on one area of a phone screen: the area keeps its colour inside a thin ring, the rest of the
-// phone dims (a huge box-shadow, clipped to the phone). Only one should be on at a time.
 export function Spotlight({
     phone,
     area,
@@ -458,8 +443,6 @@ export function Spotlight({
     );
 }
 
-// a comment card that can be the one in focus, a quieter one already read, or hidden; hovering or
-// focusing it calls onFocus so the stage can light up its area again
 export function NoteCard({
     n,
     title,
@@ -477,7 +460,6 @@ export function NoteCard({
     state: "hidden" | "active" | "read" | "rest";
     onFocus?: () => void;
     onBlur?: () => void;
-    // stacked (number above the text), for narrow cards set in a row
     compact?: boolean;
 }) {
     const shown = state !== "hidden";

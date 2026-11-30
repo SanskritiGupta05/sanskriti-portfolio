@@ -8,7 +8,7 @@ export const hand = Nothing_You_Could_Do({
 });
 
 export const printPhoto =
-    "transition duration-500 ease-out grayscale contrast-[1.05] group-hover:grayscale-0";
+    "transition duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] grayscale contrast-[1.05] group-hover:grayscale-0";
 
 export function Pin() {
     return (
@@ -38,7 +38,7 @@ export function PinnedPhoto({
 }) {
     return (
         <figure
-            className={`group ${box} ${tilt} z-[5] bg-white p-[3px] shadow-[0_1px_2px_rgba(0,0,0,0.15),0_10px_18px_-10px_rgba(40,30,20,0.5)] transition duration-500 ease-out hover:z-20 hover:scale-[1.1] hover:rotate-0 md:p-[5px]`}
+            className={`group ${box} ${tilt} z-[5] bg-white p-[3px] shadow-[0_1px_2px_rgba(0,0,0,0.15),0_10px_18px_-10px_rgba(40,30,20,0.5)] transition duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:z-20 hover:scale-[1.1] hover:rotate-0 md:p-[5px]`}
         >
             <Pin />
             <Image

@@ -88,7 +88,7 @@ export function VibeProjects() {
                                         alt=""
                                         fill
                                         sizes="(min-width: 640px) 240px, 100vw"
-                                        className="object-cover transition duration-500 group-hover:scale-[1.04]"
+                                        className="object-cover transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04]"
                                     />
                                 </span>
                                 <span className="flex flex-1 flex-col gap-3 py-1 pr-2">

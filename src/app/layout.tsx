@@ -5,6 +5,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 import { Lantern } from "@/components/Lantern";
+import { MotionProvider } from "@/components/MotionProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
@@ -36,7 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 </svg>
                 <ThemeProvider>
                     <Lantern />
-                    {children}
+                    <MotionProvider>{children}</MotionProvider>
                 </ThemeProvider>
             </body>
         </html>

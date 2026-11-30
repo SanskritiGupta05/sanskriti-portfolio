@@ -1,13 +1,7 @@
-// Primary case studies (home #work sheet, and tier 1 of the /work page): a short intro, then Bounce Daily as a full-width
-// lead card and the other two side by side below it
-// (after Sanskriti's reference): a white card with the project's banner (from her Framer site),
-// the name with an arrow, one line, and the tags as small chips. Hovering lifts a card.
 import Image from "next/image";
+
 import { LuckyCat } from "./LuckyCat";
 
-// Bounce Daily leads (full width); AppX and eight.money sit side by side below it.
-// AppX has no case study page yet, so its card is "Coming soon" and doesn't link anywhere.
-// `aspect` is the banner's own shape when it isn't the default 2880×1546 (so nothing gets cropped)
 const PROJECTS: {
     name: string;
     line: string;
@@ -44,8 +38,6 @@ export function CaseStudies() {
         <section aria-labelledby="work-title" className="pt-20">
             <span className="label">Primary case studies</span>
 
-            {/* the heading with a little pixel lucky cat waving beside it
-          (pinned to the heading, so it doesn't push the heading away from the label) */}
             <div className="relative mt-3 w-fit">
                 <h2 id="work-title" className="font-serif text-h2m text-head md:text-h2">
                     From problems to shipped products.
@@ -59,7 +51,6 @@ export function CaseStudies() {
 
             <ul className="mt-12 grid gap-4 md:grid-cols-2">
                 {PROJECTS.map((p, i) => {
-                    // Bounce Daily leads: full width, banner on the left and the story on the right
                     const lead = i === 0;
                     const Card = p.href ? "a" : "div";
                     return (
@@ -80,7 +71,7 @@ export function CaseStudies() {
                                                 ? "(min-width: 768px) 480px, 100vw"
                                                 : "(min-width: 768px) 410px, 100vw"
                                         }
-                                        className={`object-cover transition duration-500 ${p.href ? "group-hover:scale-[1.04]" : ""}`}
+                                        className={`object-cover transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${p.href ? "group-hover:scale-[1.04]" : ""}`}
                                     />
                                 </span>
                                 <span
@@ -126,7 +117,6 @@ export function CaseStudies() {
     );
 }
 
-// "AppX (YC'21)" with the orange Y Combinator logo before "YC'21", like in the hero
 function WithYC({ name }: { name: string }) {
     const [before, after] = name.split("YC");
     return (

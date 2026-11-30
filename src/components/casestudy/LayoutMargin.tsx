@@ -70,7 +70,7 @@ export function LayoutMargin() {
                                 className={`flex items-center gap-2 text-sm transition-colors ${active === s.id ? "text-head" : "text-muted-foreground hover:text-ink"}`}
                             >
                                 <span
-                                    className={`size-1.5 rounded-full transition-all ${active === s.id ? "scale-125 bg-[#c8553b]" : "bg-line"}`}
+                                    className={`size-1.5 rounded-full transition-[scale,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${active === s.id ? "scale-125 bg-[#c8553b]" : "bg-line"}`}
                                 />
                                 {s.label}
                             </a>

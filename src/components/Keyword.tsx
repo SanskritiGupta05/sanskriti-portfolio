@@ -290,7 +290,7 @@ export function Keyword({ children, tools = [] }: { children: React.ReactNode; t
                                 aria-hidden="true"
                                 title={TOOLS[t].name}
                                 className="pointer-events-none absolute bottom-full left-1/2 z-20 -ml-5"
-                                initial={{ opacity: 0, x: 0, y: 14, scale: 0.4, rotate: 0 }}
+                                initial={{ opacity: 0, x: 0, y: 14, scale: 0.8, rotate: 0 }}
                                 animate={{
                                     opacity: 1,
                                     x: d * 46,
@@ -302,9 +302,9 @@ export function Keyword({ children, tools = [] }: { children: React.ReactNode; t
                                     opacity: 0,
                                     x: d * 14,
                                     y: 10,
-                                    scale: 0.5,
+                                    scale: 0.9,
                                     rotate: 0,
-                                    transition: { duration: 0.18, ease: "easeIn" },
+                                    transition: { duration: 0.16, ease: [0.23, 1, 0.32, 1] },
                                 }}
                                 transition={{
                                     type: "spring",

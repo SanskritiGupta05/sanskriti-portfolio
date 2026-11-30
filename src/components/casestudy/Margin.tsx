@@ -1,20 +1,14 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useScroll, type MotionValue } from "motion/react";
-import { Paperclip } from "@/components/PaperStack";
+import { motion, type MotionValue, useScroll } from "motion/react";
 import { Figtree } from "next/font/google";
+import Image from "next/image";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
-// case study reading text: Figtree (her pick, 2026-11-26). Headings stay Redaction, small labels stay Courier.
-// Loaded here so only case study pages get it; the rest of the site keeps its fonts.
+import { Paperclip } from "@/components/PaperStack";
+
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-read", display: "swap" });
 
-// The "margin notes" case study language, as reusable parts:
-// a page frame with a sticky contents list (its dot follows the section you're in) and a thin
-// reading-progress line, plus sections, screens, a before/after switch, taped notes and flow chips.
-
-// sub: optional parts of a section (e.g. Solution #1–#4); in the sheet layout they unfold under the item while you're in it
 export type TocItem = {
     id: string;
     label: string;
@@ -22,8 +16,6 @@ export type TocItem = {
     sub?: { id: string; label: string }[];
 };
 
-// a quiet nudge back to the top, bottom right: it appears once the reader is past the header, its ring
-// fills with reading progress, and it steps away once the case study has ended (so it never sits on the footer)
 function BackToTop({
     progress,
     end,
@@ -55,7 +47,7 @@ function BackToTop({
             onClick={toTop}
             aria-label="Back to the top"
             tabIndex={show ? 0 : -1}
-            className={`skeu group fixed right-5 bottom-5 z-40 grid size-12 place-items-center rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 md:right-8 md:bottom-8 ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
+            className={`skeu group fixed right-5 bottom-5 z-40 grid size-12 place-items-center rounded-full transition-[translate,scale,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 active:scale-[0.97] md:right-8 md:bottom-8 ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
         >
             <svg
                 aria-hidden="true"
@@ -106,12 +98,8 @@ export function CaseStudyFrame({
     toc: TocItem[];
     header: ReactNode;
     children: ReactNode;
-    // "column": contents list beside the article in one centred column.
-    // "sheet": contents list on the dotted page at the left, the case study on a clipped paper sheet that runs off the right edge.
     layout?: "column" | "sheet";
-    // extra classes for the sheet's content, e.g. a body font for one case study
     contentClassName?: string;
-    // colour of the reading-progress line and the active contents item (default: the site's terracotta)
     accent?: string;
 }) {
     const box = useRef<HTMLDivElement>(null);
@@ -123,7 +111,6 @@ export function CaseStudyFrame({
     const [activeSub, setActiveSub] = useState<string | undefined>();
 
     useEffect(() => {
-        // a contents item can stand for several sections (match) and sub-parts (sub); whichever is in view lights it up
         const owner = new Map<string, string>();
         const subs = new Set<string>();
         toc.forEach((t) => {
@@ -184,7 +171,7 @@ export function CaseStudyFrame({
                                             className={`flex items-center gap-3 text-sm transition-colors ${on ? "text-[var(--cs-accent)]" : "text-muted-foreground hover:text-ink"}`}
                                         >
                                             <span
-                                                className={`size-1.5 shrink-0 rounded-full transition-all ${on ? "scale-125 bg-[var(--cs-accent)]" : "bg-line"}`}
+                                                className={`size-1.5 shrink-0 rounded-full transition-[scale,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${on ? "scale-125 bg-[var(--cs-accent)]" : "bg-line"}`}
                                             />
                                             <span className="tabular-nums">
                                                 {String(i + 1).padStart(2, "0")}
@@ -230,7 +217,6 @@ export function CaseStudyFrame({
                     </nav>
                     <div className="relative mt-4 rounded-t-[22px] rounded-bl-[22px] border border-line bg-bg shadow-[0_-10px_50px_-24px_rgba(60,40,20,0.35)] md:mt-0 md:rounded-tr-none md:border-r-0">
                         <Paperclip className="absolute -top-6 left-6 z-10 !h-[70px] !w-6 rotate-[18deg]" />
-                        {/* a woven fabric label hanging from the top edge, text reading bottom to top */}
                         <span
                             aria-hidden="true"
                             className="absolute top-0 left-16 z-10 hidden w-[34px] rotate-180 rounded-t-[2px] px-[9px] py-5 font-mono text-[12px] font-bold tracking-[0.2em] text-[#f6e4d8] uppercase [writing-mode:vertical-rl] [text-shadow:0_1px_0_rgba(90,20,15,0.45)] sm:block md:left-12"
@@ -275,7 +261,7 @@ export function CaseStudyFrame({
                                 className={`flex items-center gap-2 text-sm leading-snug transition-colors ${active === s.id ? "text-head" : "text-muted-foreground hover:text-ink"}`}
                             >
                                 <span
-                                    className={`size-1.5 shrink-0 rounded-full transition-all ${active === s.id ? "scale-125 bg-[var(--cs-accent)]" : "bg-line"}`}
+                                    className={`size-1.5 shrink-0 rounded-full transition-[scale,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${active === s.id ? "scale-125 bg-[var(--cs-accent)]" : "bg-line"}`}
                                 />
                                 {s.label}
                             </a>
@@ -322,7 +308,6 @@ export function Quote({ children }: { children: ReactNode }) {
     );
 }
 
-// a screen or set of screens, framed
 export function Shot({
     src,
     w,
@@ -353,7 +338,6 @@ export function Shot({
     );
 }
 
-// flip between the old and the new screens
 export function BeforeAfter({
     before,
     after,
@@ -393,7 +377,6 @@ export function BeforeAfter({
     );
 }
 
-// a principle or decision, pinned on with a strip of tape
 export function Note({
     label,
     children,
@@ -418,7 +401,6 @@ export function Note({
     );
 }
 
-// a sequence of states, as chips joined by arrows
 export function Flow({ steps }: { steps: string[] }) {
     return (
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-2">

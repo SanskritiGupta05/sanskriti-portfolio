@@ -18,6 +18,7 @@ const BOOKS: {
     ar?: number;
     cover?: StaticImageData;
     font?: "serif" | "sans" | "hand";
+    front?: { kicker: string; main: string; sub: string };
 }[] = [
     {
         title: "Ikigai",
@@ -40,6 +41,11 @@ const BOOKS: {
         title: "How to Develop Self-Confidence & Influence People by Public Speaking",
         ar: 1.55,
         spine: "SELF-CONFIDENCE",
+        front: {
+            kicker: "How to develop",
+            main: "Self-Confidence",
+            sub: "& Influence People by Public Speaking",
+        },
         author: "Dale Carnegie",
         bg: "#f2c94c",
         fg: "#3a2c10",
@@ -118,7 +124,7 @@ const BOOKS: {
 ];
 
 const box =
-    "relative block [--d:96px] [--w:25px] md:[--d:120px] md:[--w:34px] w-[var(--w)] [transform-style:preserve-3d] [transform:translateZ(calc(var(--d)/-2))] transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] outline-none group-hover:[transform:translateY(-18px)_translateZ(18px)_rotateY(-90deg)] group-focus-within:[transform:translateY(-18px)_translateZ(18px)_rotateY(-90deg)] motion-reduce:transition-none";
+    "relative block [--d:96px] [--w:25px] md:[--d:120px] md:[--w:34px] w-[var(--w)] [transform-style:preserve-3d] [transform:translateZ(calc(var(--d)/-2))] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] outline-none group-hover:[transform:translateY(-18px)_translateZ(18px)_rotateY(-90deg)] group-focus-within:[transform:translateY(-18px)_translateZ(18px)_rotateY(-90deg)] motion-reduce:transition-none";
 const spineFont = {
     serif: "font-serif text-sm font-semibold tracking-wide",
     sans: "font-[system-ui] text-[13px] font-extrabold tracking-wide",
@@ -173,15 +179,29 @@ export function Bookshelf() {
                                     />
                                 ) : (
                                     <>
-                                        <span className="font-serif text-base leading-tight font-semibold">
-                                            {b.title}
-                                        </span>
+                                        {b.front ? (
+                                            <span className="grid gap-0.5 md:gap-1">
+                                                <span className="text-[7.5px] tracking-[0.06em] whitespace-nowrap uppercase opacity-75 md:text-[9px] md:tracking-[0.1em]">
+                                                    {b.front.kicker}
+                                                </span>
+                                                <span className="font-serif text-[13px] leading-[1.1] font-semibold md:text-base">
+                                                    {b.front.main}
+                                                </span>
+                                                <span className="font-serif text-[9.5px] leading-[1.25] opacity-85 md:text-[11px]">
+                                                    {b.front.sub}
+                                                </span>
+                                            </span>
+                                        ) : (
+                                            <span className="font-serif text-[13px] leading-tight font-semibold md:text-base">
+                                                {b.title}
+                                            </span>
+                                        )}
                                         <span className="grid gap-1.5">
                                             <span
                                                 className="h-px w-8 opacity-50"
                                                 style={{ background: b.fg }}
                                             />
-                                            <span className="text-[13px] leading-snug opacity-80">
+                                            <span className="text-[10px] leading-snug opacity-80 md:text-[13px]">
                                                 {b.author}
                                             </span>
                                         </span>

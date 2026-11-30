@@ -17,6 +17,23 @@ const PAL: Record<string, string> = {
 type Sprite = { rows: string[]; anim?: { rows: number[]; cls: string } };
 
 const SPRITES = {
+    briefcase: {
+        rows: [
+            "..........y.",
+            ".........yyy",
+            "...kkkkkk...",
+            "...k....k...",
+            ".kkkkkkkkkk.",
+            ".knnnnnnnnk.",
+            ".knnnnnnnnk.",
+            ".kkkkyykkkk.",
+            ".knnnyynnnk.",
+            ".knnnnnnnnk.",
+            ".kkkkkkkkkk.",
+            "............",
+        ],
+        anim: { rows: [0, 1], cls: "px-twinkle" },
+    },
     computer: {
         rows: [
             "............",

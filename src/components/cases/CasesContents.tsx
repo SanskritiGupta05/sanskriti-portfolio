@@ -114,7 +114,7 @@ export function CasesContents() {
                                 alt=""
                                 fill
                                 sizes="500px"
-                                className="object-cover opacity-45 grayscale transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100 group-hover:grayscale-0"
+                                className="object-cover opacity-45 grayscale transition duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03] group-hover:opacity-100 group-hover:grayscale-0"
                             />
                             <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-bg via-bg/90 to-transparent p-4 pt-10">
                                 <span className="grid gap-0.5">

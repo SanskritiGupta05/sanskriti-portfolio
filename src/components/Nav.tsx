@@ -24,7 +24,7 @@ export function Nav() {
                         width={36}
                         height={39}
                         unoptimized
-                        className="-rotate-6 transition-transform duration-300 group-hover:rotate-3 group-hover:scale-110"
+                        className="-rotate-6 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:rotate-3 group-hover:scale-110"
                         priority
                     />
                 </Link>

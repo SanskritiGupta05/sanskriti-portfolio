@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
+import { Pixel } from "@/components/about/pixel";
 import { CaseStudies } from "@/components/CaseStudies";
 import { EarlyCareer } from "@/components/EarlyCareer";
 import { Footer } from "@/components/Footer";
@@ -18,6 +20,18 @@ const TIERS = [
     { id: "early", label: "Early career" },
 ];
 
+const LOGOS = [
+    { src: "/assets/work/logos/appx.webp", alt: "AppX", w: 321, h: 137, cls: "h-7" },
+    {
+        src: "/assets/work/logos/dreamlaunch.webp",
+        alt: "Dreamlaunch Studios",
+        w: 64,
+        h: 41,
+        cls: "h-6",
+    },
+    { src: "/assets/work/logos/gfg.webp", alt: "GeeksforGeeks", w: 240, h: 122, cls: "h-5" },
+];
+
 export default function WorkPage() {
     return (
         <div className="mx-auto w-full max-w-[874px] px-6">
@@ -26,19 +40,53 @@ export default function WorkPage() {
                     <>
                         <Nav />
                         <main className="pt-10 pb-28 text-center">
-                            <span className="label">Work</span>
-                            <h1 className="mx-auto mt-3 max-w-[22ch] font-serif text-h2m text-balance text-head md:text-h2">
-                                End-to-end product work, from early ideas and messy problems to
-                                polished, shipped experiences.
+                            <h1 className="mx-auto font-serif text-h2m text-balance text-head md:text-h2">
+                                From early ideas and messy problems{" "}
+                                <br className="hidden md:inline" />
+                                to polished, shipped experiences
                             </h1>
-                            <ol className="mt-10 flex flex-wrap justify-center gap-3">
+                            <div className="skeu mx-auto mt-10 flex w-fit flex-wrap items-center justify-center gap-x-8 gap-y-4 rounded-[28px] px-6 py-4 md:rounded-full md:px-8">
+                                <span className="flex items-center gap-3 text-left">
+                                    <Pixel name="briefcase" className="size-8" />
+                                    <span className="grid leading-tight">
+                                        <span className="text-base text-head">1.5+ years</span>
+                                        <span className="text-sm text-muted-foreground">
+                                            of experience
+                                        </span>
+                                    </span>
+                                </span>
+                                <span
+                                    aria-hidden="true"
+                                    className="hidden h-12 w-px bg-line sm:block"
+                                />
+                                <ul
+                                    className="flex items-center gap-8"
+                                    aria-label="Where I've worked"
+                                >
+                                    {LOGOS.map((l) => (
+                                        <li key={l.alt}>
+                                            <Image
+                                                src={l.src}
+                                                alt={l.alt}
+                                                width={l.w}
+                                                height={l.h}
+                                                unoptimized
+                                                className={`${l.cls} w-auto`}
+                                            />
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                            <ol className="mt-10 flex flex-wrap justify-center gap-3 md:gap-5">
                                 {TIERS.map((t, i) => (
                                     <li key={t.id}>
                                         <a
                                             href={`#${t.id}`}
-                                            className="skeu inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-ink hover:-translate-y-0.5"
+                                            className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-base transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none ${i === 0 ? "bg-[radial-gradient(140%_120%_at_25%_0%,#f2603f_0%,#e0412a_50%,#c22f1c_100%)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-2px_0_rgba(120,20,10,0.25),0_12px_24px_-10px_rgba(214,58,36,0.75)]" : "skeu text-ink"}`}
                                         >
-                                            <span className="text-muted-foreground">
+                                            <span
+                                                className={i === 0 ? "text-white/85" : "text-ink"}
+                                            >
                                                 {String(i + 1).padStart(2, "0")}
                                             </span>
                                             {t.label}
