@@ -1,12 +1,14 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { Brush, Gamepad2, type LucideIcon } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+
 import { hand } from "@/components/about/paper";
+
 import { ConsoleArt, PolaroidArt } from "./beyondArt";
 
 type Peek = {
@@ -349,8 +351,27 @@ function Entry({
 
 export function BeyondWork() {
     const [active, setActive] = useState<{ item: Item; rect: DOMRect } | null>(null);
-    const [mounted, setMounted] = useState(false);
-    useEffect(() => setMounted(true), []);
+    const mounted = useSyncExternalStore(
+        () => () => {},
+        () => true,
+        () => false,
+    );
+    const list = useRef<HTMLUListElement>(null);
+    const [warm, setWarm] = useState(false);
+    useEffect(() => {
+        const el = list.current;
+        if (!el) return;
+        const io = new IntersectionObserver(
+            ([e]) => {
+                if (!e.isIntersecting) return;
+                setWarm(true);
+                io.disconnect();
+            },
+            { rootMargin: "800px 0px" },
+        );
+        io.observe(el);
+        return () => io.disconnect();
+    }, []);
 
     return (
         <section aria-labelledby="beyond-title" className="pt-24 pb-12 text-center md:pb-20">
@@ -403,7 +424,10 @@ export function BeyondWork() {
                 experiments I build for fun.
             </p>
 
-            <ul className="mt-12 grid grid-cols-1 justify-items-center gap-10 sm:grid-cols-2 sm:gap-8">
+            <ul
+                ref={list}
+                className="mt-12 grid grid-cols-1 justify-items-center gap-10 sm:grid-cols-2 sm:gap-8"
+            >
                 {ITEMS.map((item) => (
                     <Entry
                         key={item.id}
@@ -413,7 +437,7 @@ export function BeyondWork() {
                     />
                 ))}
             </ul>
-            {mounted && (
+            {warm && (
                 <div
                     aria-hidden="true"
                     className="pointer-events-none fixed top-0 left-0 size-px overflow-hidden opacity-0"

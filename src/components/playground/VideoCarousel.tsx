@@ -57,8 +57,8 @@ function Strip({ h, copy }: { h: number; copy?: boolean }) {
                     >
                         <div className="overflow-hidden" style={{ borderRadius: inner }}>
                             <LazyVideo
-                                src={`${A}/${c.name}.mp4`}
-                                poster={`${A}/${c.name}-poster.jpg`}
+                                src={`${A}/carousel/${c.name}.mp4`}
+                                poster={`${A}/carousel/${c.name}-poster.webp`}
                                 width={c.w}
                                 height={c.h}
                                 label={copy ? "" : c.alt}

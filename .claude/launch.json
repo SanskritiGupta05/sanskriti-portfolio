@@ -24,6 +24,18 @@
         "3020"
       ],
       "port": 3020
+    },
+    {
+      "name": "prod",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "start",
+        "--",
+        "-p",
+        "3030"
+      ],
+      "port": 3030
     }
   ]
 }

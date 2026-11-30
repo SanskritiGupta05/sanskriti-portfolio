@@ -74,8 +74,8 @@
     --radius-lg: var(--radius);
     --radius-xl: calc(var(--radius) * 1.4);
 
-    --font-serif: "Redaction", Georgia, serif;
-    --font-worn: "Redaction 35", "Redaction", Georgia, serif;
+    --font-serif: var(--font-redaction), Georgia, serif;
+    --font-worn: var(--font-redaction-35), var(--font-redaction), Georgia, serif;
     --font-mono: "Courier New", Courier, monospace;
     --font-jp:
         "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;

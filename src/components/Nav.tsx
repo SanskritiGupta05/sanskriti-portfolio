@@ -19,7 +19,7 @@ export function Nav() {
                 </div>
                 <Link href="/" aria-label="Sanskriti, home" className="group">
                     <Image
-                        src="/assets/stamp-s-nav.png"
+                        src="/assets/stamp-s-nav.webp"
                         alt=""
                         width={36}
                         height={39}

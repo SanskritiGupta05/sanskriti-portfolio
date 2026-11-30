@@ -20,19 +20,31 @@ export function LazyVideo({
     useEffect(() => {
         const v = ref.current;
         if (!v) return;
+        let seen = false;
+        let ready = document.readyState === "complete";
+        const start = () => {
+            if (!seen || !ready) return;
+            if (!v.src) v.src = src;
+            v.play().catch(() => {});
+        };
+        const onLoad = () => {
+            ready = true;
+            start();
+        };
+        if (!ready) window.addEventListener("load", onLoad, { once: true });
         const io = new IntersectionObserver(
             ([e]) => {
-                if (e.isIntersecting) {
-                    if (!v.src) v.src = src;
-                    v.play().catch(() => {});
-                } else if (v.src) {
-                    v.pause();
-                }
+                seen = e.isIntersecting;
+                if (seen) start();
+                else if (v.src) v.pause();
             },
             { rootMargin: "300px 0px" },
         );
         io.observe(v);
-        return () => io.disconnect();
+        return () => {
+            io.disconnect();
+            window.removeEventListener("load", onLoad);
+        };
     }, [src]);
 
     return (

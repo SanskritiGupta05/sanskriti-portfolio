@@ -1,12 +1,27 @@
-import "@fontsource/redaction";
-import "@fontsource/redaction-35";
 import "./globals.css";
 
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 
 import { Lantern } from "@/components/Lantern";
 import { MotionProvider } from "@/components/MotionProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
+
+const redaction = localFont({
+    src: "../../node_modules/@fontsource/redaction/files/redaction-latin-400-normal.woff2",
+    weight: "400",
+    style: "normal",
+    display: "swap",
+    variable: "--font-redaction",
+});
+
+const redaction35 = localFont({
+    src: "../../node_modules/@fontsource/redaction-35/files/redaction-35-latin-400-normal.woff2",
+    weight: "400",
+    style: "normal",
+    display: "swap",
+    variable: "--font-redaction-35",
+});
 
 export const metadata: Metadata = {
     title: "Sanskriti",
@@ -15,7 +30,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="en" data-theme="light">
+        <html
+            lang="en"
+            data-theme="light"
+            className={`${redaction.variable} ${redaction35.variable}`}
+        >
             <body className="relative min-h-screen">
                 <svg width="0" height="0" className="absolute" aria-hidden="true">
                     <filter id="ink-printed" x="-5%" y="-5%" width="110%" height="110%">
