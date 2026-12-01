@@ -277,7 +277,35 @@ const ROWS: Piece[][] = [
     ],
 ];
 
-const FAN = ["-rotate-3 translate-y-3", "", "rotate-3 translate-y-3"];
+const PIECES = ROWS.flat();
+
+const FAN = ["-rotate-3 translate-y-2", "", "rotate-3 translate-y-2"];
+
+function estimate(p: Piece, width: number, charWidth: number) {
+    if (p.kind === "screens") return width * 0.3 * (p.h / p.w) + 32;
+    let h = (width - 12) * (p.h / p.w) + 12;
+    if (p.kind === "video" && (p.caption || p.link)) {
+        const chars = (p.caption?.length ?? 0) + (p.link ? p.link.length : 0);
+        h += 12 + Math.ceil((chars * charWidth) / (width - 8)) * 20;
+    }
+    return h;
+}
+
+function masonry(count: number, width: number, charWidth: number) {
+    const cols: Piece[][] = Array.from({ length: count }, () => []);
+    const heights = Array(count).fill(0);
+    for (const p of PIECES) {
+        const c = heights.indexOf(Math.min(...heights));
+        cols[c].push(p);
+        heights[c] += estimate(p, width, charWidth) + 16;
+    }
+    return cols;
+}
+
+const LAYOUTS = [
+    { cols: masonry(2, 160, 7.2), className: "flex gap-3 md:hidden" },
+    { cols: masonry(3, 380, 8.4), className: "hidden gap-5 md:flex" },
+];
 
 function Frame({ p }: { p: Piece }) {
     if (p.kind === "screens")
@@ -285,7 +313,7 @@ function Frame({ p }: { p: Piece }) {
             <figure
                 role="group"
                 aria-label={p.alt}
-                className="m-0 flex justify-center gap-4 py-4 md:gap-7"
+                className="m-0 flex justify-center gap-2 px-1 pt-2 pb-4 md:gap-3"
             >
                 {p.srcs.map((src, i) => (
                     <Image
@@ -295,15 +323,15 @@ function Frame({ p }: { p: Piece }) {
                         width={p.w}
                         height={p.h}
                         unoptimized
-                        className={`h-auto w-[30%] max-w-[240px] rounded-[18px] shadow-[0_24px_40px_-22px_rgba(40,30,20,0.55)] md:rounded-[24px] ${FAN[i] ?? ""}`}
+                        className={`h-auto w-[30%] rounded-[8px] shadow-[0_16px_28px_-16px_rgba(40,30,20,0.55)] md:rounded-[14px] ${FAN[i] ?? ""}`}
                     />
                 ))}
             </figure>
         );
     return (
-        <figure className="m-0">
-            <div className="overflow-hidden rounded-[20px] border border-line bg-bg p-2 shadow-[0_18px_36px_-26px_rgba(60,40,20,0.35)]">
-                <div className="overflow-hidden rounded-[14px]">
+        <figure className="group m-0">
+            <div className="overflow-hidden rounded-[14px] border border-line bg-bg p-1 shadow-[0_14px_30px_-24px_rgba(60,40,20,0.35)] transition duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[0_22px_40px_-24px_rgba(60,40,20,0.45)] md:rounded-[18px] md:p-1.5">
+                <div className="overflow-hidden rounded-[10px] md:rounded-[13px]">
                     {p.kind === "img" ? (
                         <Image
                             src={p.src}
@@ -325,7 +353,7 @@ function Frame({ p }: { p: Piece }) {
                 </div>
             </div>
             {p.kind === "video" && (p.caption || p.link) && (
-                <figcaption className="mt-3 px-1 text-sm leading-5 text-pretty text-muted-foreground">
+                <figcaption className="mt-2 px-1 text-[11px] leading-[15px] text-pretty text-muted-foreground md:mt-2.5 md:text-sm md:leading-5">
                     {p.caption}
                     {p.caption && p.link && " "}
                     {p.link && (
@@ -333,7 +361,7 @@ function Frame({ p }: { p: Piece }) {
                             href={p.link}
                             target="_blank"
                             rel="noreferrer"
-                            className="whitespace-nowrap text-ink underline underline-offset-4 hover:text-[#c8553b]"
+                            className="break-all text-ink underline underline-offset-4 hover:text-[#c8553b] md:break-normal md:whitespace-nowrap"
                         >
                             {p.link.replace(/^https?:\/\//, "")} ↗
                         </a>
@@ -346,10 +374,10 @@ function Frame({ p }: { p: Piece }) {
 
 export default function PlaygroundPage() {
     return (
-        <div className="mx-auto w-full max-w-[874px] px-6">
+        <div className="mx-auto w-full max-w-[1200px] px-4 md:px-6">
             <Nav />
             <main className="pb-24">
-                <header className="pt-10 pb-14 text-center">
+                <header className="pt-10 pb-12 text-center md:pb-14">
                     <span className="label">Playground</span>
                     <h1 className="mt-3 font-serif text-h2m text-balance text-head md:text-h2">
                         A little bit of everything
@@ -360,31 +388,19 @@ export default function PlaygroundPage() {
                     </p>
                 </header>
 
-                {/* tap any image or video to open it in a popup (see Lightbox) */}
-
-                <div data-lightbox className="grid gap-8 md:gap-10">
-                    {ROWS.map((row, i) => (
-                        <div
-                            key={i}
-                            className={
-                                row.length > 1 ? "grid gap-8 md:flex md:items-start md:gap-6" : ""
-                            }
-                        >
-                            {row.map((p) =>
-                                row.length > 1 ? (
-                                    <div
-                                        key={"src" in p ? p.src : p.alt}
-                                        className="min-w-0 md:[flex:var(--g)_1_18px]"
-                                        style={
-                                            { "--g": (p.w / p.h).toFixed(4) } as React.CSSProperties
-                                        }
-                                    >
-                                        <Frame p={p} />
-                                    </div>
-                                ) : (
-                                    <Frame key={"src" in p ? p.src : p.alt} p={p} />
-                                ),
-                            )}
+                <div data-lightbox>
+                    {LAYOUTS.map((layout) => (
+                        <div key={layout.className} className={`items-start ${layout.className}`}>
+                            {layout.cols.map((col, i) => (
+                                <div
+                                    key={i}
+                                    className="flex min-w-0 flex-1 flex-col gap-4 md:gap-5"
+                                >
+                                    {col.map((p) => (
+                                        <Frame key={"src" in p ? p.src : p.alt} p={p} />
+                                    ))}
+                                </div>
+                            ))}
                         </div>
                     ))}
                 </div>
