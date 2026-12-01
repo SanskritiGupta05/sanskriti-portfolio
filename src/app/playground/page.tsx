@@ -333,12 +333,13 @@ function Frame({ p }: { p: Piece }) {
             {p.kind === "video" && (p.caption || p.link) && (
                 <figcaption className="mt-3 px-1 text-sm leading-5 text-pretty text-muted-foreground">
                     {p.caption}
+                    {p.caption && p.link && " "}
                     {p.link && (
                         <a
                             href={p.link}
                             target="_blank"
                             rel="noreferrer"
-                            className="mt-1 block w-fit text-ink underline underline-offset-4 hover:text-[#c8553b]"
+                            className="whitespace-nowrap text-ink underline underline-offset-4 hover:text-[#c8553b]"
                         >
                             {p.link.replace(/^https?:\/\//, "")} ↗
                         </a>
