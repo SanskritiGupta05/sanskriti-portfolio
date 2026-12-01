@@ -129,6 +129,14 @@ const ROWS: Piece[][] = [
     ],
     [
         vid(
+            "kami",
+            1782,
+            1494,
+            "Kami, an origami page: a square of paper folds step by step into a navy crane that flies off, ending on 'Some ideas only need a few good folds.'",
+        ),
+    ],
+    [
+        vid(
             "diwali",
             1920,
             954,
