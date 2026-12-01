@@ -213,12 +213,6 @@ const ROWS: Piece[][] = [
         ),
     ],
     [
-        img(
-            "eight-christmas.jpg",
-            900,
-            1600,
-            "An eight money Christmas story: the card in a Santa hat, coming soon",
-        ),
         vid(
             "figma-to-react",
             720,
