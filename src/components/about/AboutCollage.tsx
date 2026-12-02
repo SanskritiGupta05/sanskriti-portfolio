@@ -1,5 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 
+import { Reveal } from "@/components/Reveal";
+
 import kidPhone from "../../../public/assets/about/kid-phone.jpg";
 import kidPhone2 from "../../../public/assets/about/kid-phone-2.jpg";
 import kidSchool from "../../../public/assets/about/kid-school.jpg";
@@ -50,7 +52,7 @@ const pins: {
 export function AboutCollage() {
     return (
         <section className="relative pt-6 pb-16 md:pb-20">
-            <div className="relative md:mt-12">
+            <Reveal order={0} className="relative md:mt-12">
                 <h1
                     className={`${hand.className} relative z-10 mb-1 text-center text-balance text-h2m leading-none text-head md:absolute md:top-0 md:right-0 md:left-0 md:mb-0 md:text-h2`}
                 >
@@ -91,9 +93,12 @@ export function AboutCollage() {
                         <PinnedPhoto key={p.alt} {...p} sizes="(min-width: 768px) 190px, 36vw" />
                     ))}
                 </div>
-            </div>
+            </Reveal>
 
-            <div className="mt-10 grid gap-6 md:mt-6 md:grid-cols-[1fr_minmax(0,25rem)] md:items-end">
+            <Reveal
+                order={1}
+                className="mt-10 grid gap-6 md:mt-6 md:grid-cols-[1fr_minmax(0,25rem)] md:items-end"
+            >
                 <p className="order-2 flex flex-wrap items-center gap-2.5 md:order-1">
                     <span className="label !text-ink">About</span>
                     <span className="skeu-chip inline-flex items-center gap-1.5 rounded-full bg-bg px-3 py-1 text-[13px] text-ink">
@@ -118,7 +123,7 @@ export function AboutCollage() {
                     the gaps between disciplines. These days that&apos;s as a product designer at{" "}
                     <Hi c="orange">AppX (YC&apos;21)</Hi>.
                 </p>
-            </div>
+            </Reveal>
         </section>
     );
 }

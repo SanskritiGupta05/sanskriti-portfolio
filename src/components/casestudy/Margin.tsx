@@ -6,8 +6,13 @@ import Image from "next/image";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { Paperclip } from "@/components/PaperStack";
+import { revealOnScroll } from "@/components/Reveal";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-read", display: "swap" });
+
+const HIDE_HEAD = "motion-safe:[&>*>*:not([data-shown])]:opacity-0";
+const HIDE_BODY =
+    "motion-safe:[&>section>*:not([data-shown])]:opacity-0 motion-safe:[&>:not(section):not([data-shown])]:opacity-0";
 
 export type TocItem = {
     id: string;
@@ -103,6 +108,8 @@ export function CaseStudyFrame({
     accent?: string;
 }) {
     const box = useRef<HTMLDivElement>(null);
+    const head = useRef<HTMLDivElement>(null);
+    const body = useRef<HTMLElement>(null);
     const { scrollYProgress } = useScroll({
         target: box,
         offset: ["start start", "end end"],
@@ -135,6 +142,27 @@ export function CaseStudyFrame({
         });
         return () => io.disconnect();
     }, [toc]);
+
+    useEffect(() => {
+        const intro = head.current;
+        const article = body.current;
+        if (!intro || !article) return;
+        return revealOnScroll([intro, article], () => [
+            ...[...intro.querySelectorAll<HTMLElement>(":scope > * > *")].map((el, i) => ({
+                el,
+                order: i,
+            })),
+            ...[...article.children]
+                .flatMap((c) => (c.tagName === "SECTION" ? [...c.children] : [c]))
+                .map((el) => ({ el: el as HTMLElement })),
+        ]);
+    }, []);
+
+    const intro = (
+        <div ref={head} className={`contents ${HIDE_HEAD}`}>
+            {header}
+        </div>
+    );
 
     const bar = (
         <>
@@ -233,8 +261,13 @@ export function CaseStudyFrame({
                         <div
                             className={`${figtree.variable} [font-family:var(--font-read),system-ui,sans-serif] [&_:where(.label)]:[font-family:var(--font-mono)] max-w-[1040px] px-6 pt-12 pb-24 sm:pr-10 sm:pl-24 md:pl-[104px] [&_h2]:max-w-[44ch] [&_p.printed]:max-w-[82ch] [&_.printed]:[filter:none] [&_.printed]:[text-shadow:none] [&_.printed]:[-webkit-text-stroke:0] ${contentClassName}`}
                         >
-                            {header}
-                            <article className="mt-24 grid min-w-0 gap-28">{children}</article>
+                            {intro}
+                            <article
+                                ref={body}
+                                className={`mt-24 grid min-w-0 gap-28 ${HIDE_BODY}`}
+                            >
+                                {children}
+                            </article>
                         </div>
                     </div>
                 </div>
@@ -249,7 +282,7 @@ export function CaseStudyFrame({
             style={{ "--cs-accent": accent } as React.CSSProperties}
         >
             {bar}
-            {header}
+            {intro}
             <div className="mt-20 grid gap-12 md:grid-cols-[180px_1fr]">
                 <nav aria-label="Contents" className="hidden md:block">
                     <div className="sticky top-10 grid gap-2.5">
@@ -268,7 +301,9 @@ export function CaseStudyFrame({
                         ))}
                     </div>
                 </nav>
-                <article className="grid min-w-0 gap-28">{children}</article>
+                <article ref={body} className={`grid min-w-0 gap-28 ${HIDE_BODY}`}>
+                    {children}
+                </article>
             </div>
         </div>
     );

@@ -1,5 +1,6 @@
 import { Nav } from "@/components/Nav";
 import { VideoCarousel } from "@/components/playground/VideoCarousel";
+import { Reveal } from "@/components/Reveal";
 
 import { HeroSection } from "./HeroSection";
 
@@ -11,7 +12,9 @@ export function HomeHero() {
             <main>
                 <HeroSection />
 
-                <VideoCarousel />
+                <Reveal order={4}>
+                    <VideoCarousel />
+                </Reveal>
             </main>
         </>
     );

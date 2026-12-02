@@ -2,6 +2,7 @@
 
 import { TOOLS } from "@/components/Keyword";
 import { PixelPencil } from "@/components/PixelPencil";
+import { Reveal } from "@/components/Reveal";
 
 const TILE =
     "grid size-10 place-items-center rounded-[10px] shadow-[0_8px_18px_-8px_rgba(40,20,10,0.55),inset_0_0_0_1px_rgba(255,255,255,0.08)]";
@@ -170,7 +171,7 @@ function Row({
 export function Toolkit() {
     return (
         <section aria-labelledby="toolkit-title" className="pt-20">
-            <div className="mb-6 flex items-center gap-3">
+            <Reveal className="mb-6 flex items-center gap-3">
                 <span
                     aria-hidden="true"
                     className="grid h-11 w-13 rotate-6 place-items-center overflow-hidden rounded-lg border border-[#cfe0ef] bg-[#eef5fb] shadow-[0_3px_0_#cfe0ef]"
@@ -183,9 +184,13 @@ export function Toolkit() {
                 >
                     Toolkit
                 </h2>
-            </div>
-            <Row label="Day to day" items={DAILY} />
-            <Row label="Tech I know" items={TECH} />
+            </Reveal>
+            <Reveal>
+                <Row label="Day to day" items={DAILY} />
+            </Reveal>
+            <Reveal>
+                <Row label="Tech I know" items={TECH} />
+            </Reveal>
         </section>
     );
 }

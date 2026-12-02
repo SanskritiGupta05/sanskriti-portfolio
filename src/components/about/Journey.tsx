@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { Reveal } from "@/components/Reveal";
+
 import aohBanner from "../../../public/assets/about/aoh-banner.jpg";
 import aohSwag from "../../../public/assets/about/aoh-swag.jpg";
 import aohTalk from "../../../public/assets/about/aoh-talk.jpg";
@@ -122,7 +124,10 @@ const builds = [
 export function Journey() {
     return (
         <section aria-labelledby="journey" className="grid gap-20 pb-24 md:gap-28">
-            <header className="-mb-8 grid justify-items-center gap-2 text-center md:-mb-14">
+            <Reveal
+                as="header"
+                className="-mb-8 grid justify-items-center gap-2 text-center md:-mb-14"
+            >
                 <p className="label flex items-center gap-2">
                     <Pixel name="sparkle" className="size-5" /> Journey{" "}
                     <Pixel name="sparkle" className="size-5" />
@@ -130,9 +135,9 @@ export function Journey() {
                 <h2 id="journey" className="font-serif text-h2m text-head md:text-h2">
                     How I got <span className="font-worn">here</span>
                 </h2>
-            </header>
+            </Reveal>
 
-            <div className="grid items-center gap-10 md:grid-cols-2">
+            <Reveal className="grid items-center gap-10 md:grid-cols-2">
                 <Step n="01" icon="computer" title="A computer at home">
                     <p>
                         My dad was the <Hi c="yellow">first in our family to get a computer</Hi>{" "}
@@ -173,9 +178,9 @@ export function Journey() {
                         tilt="rotate-[3deg]"
                     />
                 </div>
-            </div>
+            </Reveal>
 
-            <div className="grid gap-10">
+            <Reveal className="grid gap-10">
                 <div className="mx-auto max-w-[40rem]">
                     <Step n="02" icon="code" title="Curious about how it works" center>
                         <p>
@@ -253,9 +258,9 @@ export function Journey() {
                         caption="devfest '23, new delhi"
                     />
                 </div>
-            </div>
+            </Reveal>
 
-            <div className="grid gap-10">
+            <Reveal className="grid gap-10">
                 <div className="mx-auto max-w-[40rem]">
                     <Step n="03" icon="heart" title="Showing up" center>
                         <p>
@@ -330,9 +335,9 @@ export function Journey() {
                         tilt="rotate-[2deg]"
                     />
                 </div>
-            </div>
+            </Reveal>
 
-            <div className="grid items-start gap-10 md:grid-cols-2">
+            <Reveal className="grid items-start gap-10 md:grid-cols-2">
                 <Step n="04" icon="pencil" title="Design, for real">
                     <p>
                         Interning at <Hi c="green">GeeksforGeeks</Hi>, one of the biggest
@@ -434,9 +439,9 @@ export function Journey() {
                         })}
                     </ol>
                 </div>
-            </div>
+            </Reveal>
 
-            <div className="grid gap-10">
+            <Reveal className="grid gap-10">
                 <div className="mx-auto max-w-[40rem]">
                     <Step n="05" icon="bot" title="Now I build too" center>
                         <p>
@@ -504,7 +509,7 @@ export function Journey() {
                         </Link>
                     ))}
                 </div>
-            </div>
+            </Reveal>
         </section>
     );
 }

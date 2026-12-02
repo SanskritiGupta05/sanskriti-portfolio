@@ -7,6 +7,7 @@ import { EarlyCareer } from "@/components/EarlyCareer";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { PaperStack } from "@/components/PaperStack";
+import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { VibeProjects } from "@/components/VibeProjects";
 
 export const metadata: Metadata = {
@@ -40,12 +41,19 @@ export default function WorkPage() {
                     <>
                         <Nav />
                         <main className="pt-10 pb-28 text-center">
-                            <h1 className="mx-auto font-serif text-h2m text-balance text-head md:text-h2">
+                            <Reveal
+                                as="h1"
+                                order={0}
+                                className="mx-auto font-serif text-h2m text-balance text-head md:text-h2"
+                            >
                                 From early ideas and messy problems{" "}
                                 <br className="hidden md:inline" />
                                 to polished, shipped experiences
-                            </h1>
-                            <div className="skeu mx-auto mt-10 flex w-fit flex-wrap items-center justify-center gap-x-8 gap-y-4 rounded-[28px] px-6 py-4 md:rounded-full md:px-8">
+                            </Reveal>
+                            <Reveal
+                                order={1}
+                                className="skeu mx-auto mt-10 flex w-fit flex-wrap items-center justify-center gap-x-8 gap-y-4 rounded-[28px] px-6 py-4 md:rounded-full md:px-8"
+                            >
                                 <span className="flex items-center gap-3 text-left">
                                     <Pixel name="briefcase" className="size-8" />
                                     <span className="grid leading-tight">
@@ -76,10 +84,13 @@ export default function WorkPage() {
                                         </li>
                                     ))}
                                 </ul>
-                            </div>
-                            <ol className="mt-10 flex flex-wrap justify-center gap-3 md:gap-5">
+                            </Reveal>
+                            <Stagger
+                                as="ol"
+                                className="mt-10 flex flex-wrap justify-center gap-3 md:gap-5"
+                            >
                                 {TIERS.map((t, i) => (
-                                    <li key={t.id}>
+                                    <StaggerItem as="li" key={t.id}>
                                         <a
                                             href={`#${t.id}`}
                                             className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-base transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none ${i === 0 ? "bg-[radial-gradient(140%_120%_at_25%_0%,#f2603f_0%,#e0412a_50%,#c22f1c_100%)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-2px_0_rgba(120,20,10,0.25),0_12px_24px_-10px_rgba(214,58,36,0.75)]" : "skeu text-ink"}`}
@@ -91,9 +102,9 @@ export default function WorkPage() {
                                             </span>
                                             {t.label}
                                         </a>
-                                    </li>
+                                    </StaggerItem>
                                 ))}
-                            </ol>
+                            </Stagger>
                         </main>
                     </>
                 }

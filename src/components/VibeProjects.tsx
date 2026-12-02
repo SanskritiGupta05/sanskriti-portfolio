@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { Reveal, Stagger, StaggerItem } from "./Reveal";
 import { Tamagotchi } from "./Tamagotchi";
 import { ToolIcons, type ToolId } from "./Tools";
 
@@ -40,37 +41,41 @@ const PROJECTS: {
 export function VibeProjects() {
     return (
         <section aria-labelledby="vibe-title" className="pt-20">
-            <div className="flex items-center gap-3">
-                <span
-                    aria-hidden="true"
-                    className="grid h-8 w-10 -rotate-6 place-items-center rounded-md border border-[#ecd2b0] bg-[#fdf1df] font-mono text-sm text-[#9b6a3a] shadow-[0_3px_0_#ecd2b0]"
-                >
-                    {"</>"}
-                </span>
-                <span className="label rounded-sm bg-[#fdece6] px-2.5 py-1 !text-[#b53424]">
-                    Vibe-coded projects
-                </span>
-            </div>
-            <div className="relative mt-4 w-fit">
-                <h2 id="vibe-title" className="font-serif text-h2m text-head italic md:text-h2">
-                    Small ideas, big curiosities
-                </h2>
-                <Tamagotchi
-                    className="absolute bottom-0 left-full ml-14 hidden md:block"
-                    px={1.9}
-                />
-            </div>
-            <p className="printed mt-4 text-pretty">
-                Playful experiments, creative interactions and ideas I brought to life with code +
-                AI.
-            </p>
+            <Reveal>
+                <div className="flex items-center gap-3">
+                    <span
+                        aria-hidden="true"
+                        className="grid h-8 w-10 -rotate-6 place-items-center rounded-md border border-[#ecd2b0] bg-[#fdf1df] font-mono text-sm text-[#9b6a3a] shadow-[0_3px_0_#ecd2b0]"
+                    >
+                        {"</>"}
+                    </span>
+                    <span className="label rounded-sm bg-[#fdece6] px-2.5 py-1 !text-[#b53424]">
+                        Vibe-coded projects
+                    </span>
+                </div>
+                <div className="relative mt-4 w-fit">
+                    <h2 id="vibe-title" className="font-serif text-h2m text-head italic md:text-h2">
+                        Small ideas, big curiosities
+                    </h2>
+                    <Tamagotchi
+                        className="absolute bottom-0 left-full ml-14 hidden md:block"
+                        px={1.9}
+                    />
+                </div>
+            </Reveal>
+            <Reveal>
+                <p className="printed mt-4 text-pretty">
+                    Playful experiments, creative interactions and ideas I brought to life with code
+                    + AI.
+                </p>
+            </Reveal>
 
-            <ul className="mt-10 grid gap-4">
+            <Stagger as="ul" className="mt-10 grid gap-4">
                 {PROJECTS.map((p) => {
                     const live = Boolean(p.href);
                     const Card = live ? "a" : "div";
                     return (
-                        <li key={p.name}>
+                        <StaggerItem as="li" key={p.name}>
                             <Card
                                 {...(live
                                     ? {
@@ -123,10 +128,10 @@ export function VibeProjects() {
                                     </span>
                                 </span>
                             </Card>
-                        </li>
+                        </StaggerItem>
                     );
                 })}
-            </ul>
+            </Stagger>
         </section>
     );
 }

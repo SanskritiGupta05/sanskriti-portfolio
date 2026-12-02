@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { createPortal } from "react-dom";
 
 import { hand } from "@/components/about/paper";
+import { Reveal } from "@/components/Reveal";
 
 import { ConsoleArt, PolaroidArt } from "./beyondArt";
 
@@ -375,7 +376,11 @@ export function BeyondWork() {
 
     return (
         <section aria-labelledby="beyond-title" className="pt-24 pb-12 text-center md:pb-20">
-            <h2 id="beyond-title" className="font-serif text-h2m text-balance text-head md:text-h2">
+            <Reveal
+                as="h2"
+                id="beyond-title"
+                className="font-serif text-h2m text-balance text-head md:text-h2"
+            >
                 Beyond{" "}
                 <span className="relative inline-block">
                     product work.
@@ -418,25 +423,29 @@ export function BeyondWork() {
                         ))}
                     </svg>
                 </span>
-            </h2>
-            <p className="printed mx-auto mt-5 max-w-[60ch] text-balance">
-                The other side of my design life: my journey, my interests, and the little
-                experiments I build for fun.
-            </p>
+            </Reveal>
+            <Reveal>
+                <p className="printed mx-auto mt-5 max-w-[60ch] text-balance">
+                    The other side of my design life: my journey, my interests, and the little
+                    experiments I build for fun.
+                </p>
+            </Reveal>
 
-            <ul
-                ref={list}
-                className="mt-12 grid grid-cols-1 justify-items-center gap-10 sm:grid-cols-2 sm:gap-8"
-            >
-                {ITEMS.map((item) => (
-                    <Entry
-                        key={item.id}
-                        item={item}
-                        hidden={active?.item.id === item.id}
-                        onOpen={(rect) => setActive({ item, rect })}
-                    />
-                ))}
-            </ul>
+            <Reveal>
+                <ul
+                    ref={list}
+                    className="mt-12 grid grid-cols-1 justify-items-center gap-10 sm:grid-cols-2 sm:gap-8"
+                >
+                    {ITEMS.map((item) => (
+                        <Entry
+                            key={item.id}
+                            item={item}
+                            hidden={active?.item.id === item.id}
+                            onOpen={(rect) => setActive({ item, rect })}
+                        />
+                    ))}
+                </ul>
+            </Reveal>
             {warm && (
                 <div
                     aria-hidden="true"

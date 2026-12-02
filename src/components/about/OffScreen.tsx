@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/Reveal";
+
 import catCroc from "../../../public/assets/about/acrylic-cat-croc.jpg";
 import beach from "../../../public/assets/about/beach.jpg";
 import cafe from "../../../public/assets/about/cafe.jpg";
@@ -84,7 +86,7 @@ const prints = [
 export function OffScreen() {
     return (
         <section aria-labelledby="off-screen" className="grid gap-10 pb-24">
-            <header className="mx-auto grid max-w-[36rem] gap-3 text-center">
+            <Reveal as="header" className="mx-auto grid max-w-[36rem] gap-3 text-center">
                 <p className="label flex items-center justify-center gap-2">
                     <Pixel name="heart" className="size-5" /> Off the screen{" "}
                     <Pixel name="heart" className="size-5" />
@@ -102,8 +104,8 @@ export function OffScreen() {
                     <Pixel name="coffee" />. And I never say no to <Hi c="pink">ramen</Hi>{" "}
                     <Pixel name="ramen" className="size-[2em] align-[-0.55em]" />
                 </p>
-            </header>
-            <div className="columns-2 gap-5 md:columns-3 md:gap-8 [&>figure]:mb-7">
+            </Reveal>
+            <Reveal className="columns-2 gap-5 md:columns-3 md:gap-8 [&>figure]:mb-7">
                 {prints.map((p) => (
                     <PinnedPhoto
                         key={p.alt}
@@ -112,8 +114,10 @@ export function OffScreen() {
                         sizes="(min-width: 768px) 260px, 45vw"
                     />
                 ))}
-            </div>
-            <Bookshelf />
+            </Reveal>
+            <Reveal>
+                <Bookshelf />
+            </Reveal>
         </section>
     );
 }

@@ -6,6 +6,7 @@ import { Nav } from "@/components/Nav";
 import { LazyVideo } from "@/components/playground/LazyVideo";
 import { Lightbox } from "@/components/playground/Lightbox";
 import { type Piece, ROWS } from "@/components/playground/pieces";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
     title: "Playground · Sanskriti",
@@ -111,27 +112,35 @@ export default function PlaygroundPage() {
             <Nav />
             <main className="pb-24">
                 <header className="pt-10 pb-14 text-center">
-                    <span className="label">Playground</span>
-                    <h1 className="mt-3 font-serif text-h2m text-balance text-head md:text-h2">
-                        A little bit of everything
-                    </h1>
-                    <p className="printed mx-auto mt-4 max-w-[52ch] text-pretty">
-                        Products, experiments, interfaces, and ideas that made their way out of my
-                        Figma files.
-                    </p>
+                    <Reveal order={0}>
+                        <span className="label">Playground</span>
+                        <h1 className="mt-3 font-serif text-h2m text-balance text-head md:text-h2">
+                            A little bit of everything
+                        </h1>
+                    </Reveal>
+                    <Reveal order={1}>
+                        <p className="printed mx-auto mt-4 max-w-[52ch] text-pretty">
+                            Products, experiments, interfaces, and ideas that made their way out of
+                            my Figma files.
+                        </p>
+                    </Reveal>
                 </header>
 
                 <div data-lightbox>
                     <div className="grid gap-8 md:hidden">
                         {PIECES.map((p) => (
-                            <Frame key={"src" in p ? p.src : p.alt} p={p} />
+                            <Reveal key={"src" in p ? p.src : p.alt}>
+                                <Frame p={p} />
+                            </Reveal>
                         ))}
                     </div>
                     <div className="hidden items-start gap-8 md:flex">
                         {COLUMNS.map((col, i) => (
                             <div key={i} className="flex min-w-0 flex-1 flex-col gap-8">
                                 {col.map((p) => (
-                                    <Frame key={"src" in p ? p.src : p.alt} p={p} />
+                                    <Reveal key={"src" in p ? p.src : p.alt}>
+                                        <Frame p={p} />
+                                    </Reveal>
                                 ))}
                             </div>
                         ))}

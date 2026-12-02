@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { LuckyCat } from "./LuckyCat";
+import { Reveal, Stagger, StaggerItem } from "./Reveal";
 
 const PROJECTS: {
     name: string;
@@ -36,25 +37,32 @@ const PROJECTS: {
 export function CaseStudies() {
     return (
         <section aria-labelledby="work-title" className="pt-20">
-            <span className="label">Primary case studies</span>
+            <Reveal>
+                <span className="label">Primary case studies</span>
 
-            <div className="relative mt-3 w-fit">
-                <h2 id="work-title" className="font-serif text-h2m text-head md:text-h2">
-                    From problems to shipped products.
-                </h2>
-                <LuckyCat className="absolute bottom-1 left-full ml-4 hidden md:block" px={1.9} />
-            </div>
-            <p className="printed mt-4 text-pretty">
-                A collection of products I&apos;ve helped shape, from early ideas and messy problems
-                to thoughtful, real-world experiences.
-            </p>
+                <div className="relative mt-3 w-fit">
+                    <h2 id="work-title" className="font-serif text-h2m text-head md:text-h2">
+                        From problems to shipped products.
+                    </h2>
+                    <LuckyCat
+                        className="absolute bottom-1 left-full ml-4 hidden md:block"
+                        px={1.9}
+                    />
+                </div>
+            </Reveal>
+            <Reveal>
+                <p className="printed mt-4 text-pretty">
+                    A collection of products I&apos;ve helped shape, from early ideas and messy
+                    problems to thoughtful, real-world experiences.
+                </p>
+            </Reveal>
 
-            <ul className="mt-12 grid gap-4 md:grid-cols-2">
+            <Stagger as="ul" className="mt-12 grid gap-4 md:grid-cols-2">
                 {PROJECTS.map((p, i) => {
                     const lead = i === 0;
                     const Card = p.href ? "a" : "div";
                     return (
-                        <li key={p.name} className={lead ? "md:col-span-2" : ""}>
+                        <StaggerItem as="li" key={p.name} className={lead ? "md:col-span-2" : ""}>
                             <Card
                                 {...(p.href ? { href: p.href } : {})}
                                 className={`group flex h-full flex-col rounded-[20px] ${lead ? "md:flex-row md:items-stretch" : ""} border border-line bg-bg p-2 text-head shadow-[0_18px_36px_-26px_rgba(60,40,20,0.35)] transition duration-300 ${p.href ? "hover:-translate-y-1.5 hover:shadow-[0_26px_44px_-26px_rgba(60,40,20,0.42)]" : "cursor-default"}`}
@@ -109,10 +117,10 @@ export function CaseStudies() {
                                     </span>
                                 </span>
                             </Card>
-                        </li>
+                        </StaggerItem>
                     );
                 })}
-            </ul>
+            </Stagger>
         </section>
     );
 }

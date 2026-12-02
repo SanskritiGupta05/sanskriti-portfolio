@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { Reveal, Stagger, StaggerItem } from "./Reveal";
+
 const ROLES: {
     company: string;
     role: string;
@@ -38,17 +40,21 @@ const ROLES: {
 export function EarlyCareer() {
     return (
         <section aria-labelledby="early-title" className="pt-20">
-            <span className="label">Early career</span>
-            <h2 id="early-title" className="mt-3 font-serif text-h2m text-head md:text-h2">
-                Different products. Different challenges.
-            </h2>
-            <p className="printed mt-4 text-pretty">
-                A closer look at the work that pushed my thinking beyond the pixels.
-            </p>
+            <Reveal>
+                <span className="label">Early career</span>
+                <h2 id="early-title" className="mt-3 font-serif text-h2m text-head md:text-h2">
+                    Different products. Different challenges.
+                </h2>
+            </Reveal>
+            <Reveal>
+                <p className="printed mt-4 text-pretty">
+                    A closer look at the work that pushed my thinking beyond the pixels.
+                </p>
+            </Reveal>
 
-            <ol className="mt-10 grid gap-4 md:grid-cols-3">
+            <Stagger as="ol" className="mt-10 grid gap-4 md:grid-cols-3">
                 {ROLES.map((r, i) => (
-                    <li key={r.company} className="flex">
+                    <StaggerItem as="li" key={r.company} className="flex">
                         <Card href={r.href}>
                             <span className="relative block aspect-[4/3] overflow-hidden rounded-[14px]">
                                 <Image
@@ -83,9 +89,9 @@ export function EarlyCareer() {
                                 </span>
                             </span>
                         </Card>
-                    </li>
+                    </StaggerItem>
                 ))}
-            </ol>
+            </Stagger>
         </section>
     );
 }
