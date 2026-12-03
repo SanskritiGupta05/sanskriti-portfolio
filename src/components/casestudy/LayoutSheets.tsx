@@ -124,7 +124,7 @@ function Sheet({
 }) {
     return (
         <section
-            className="relative rounded-[22px] border border-line bg-bg p-6 shadow-[0_-16px_40px_-30px_rgba(60,40,20,0.4)] [background-image:radial-gradient(color-mix(in_srgb,var(--dot)_40%,transparent)_1.6px,transparent_1.9px)] [background-size:22px_22px] md:p-8"
+            className="relative rounded-[22px] border border-line bg-bg p-6 shadow-[0_-16px_40px_-30px_rgba(60,40,20,0.4)] md:p-8"
             style={{ rotate: `${tilt}deg` }}
         >
             <svg

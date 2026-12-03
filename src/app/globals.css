@@ -117,13 +117,6 @@
 @layer base {
     html {
         background-color: var(--bg);
-        background-image: radial-gradient(
-            color-mix(in srgb, var(--dot) 40%, transparent) 1.6px,
-            transparent 1.9px
-        );
-        background-size: 22px 22px;
-        background-position: center top;
-        background-attachment: fixed;
         color: var(--ink);
         transition:
             background-color 0.7s ease,

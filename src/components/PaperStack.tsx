@@ -144,7 +144,7 @@ function Sheet({
         >
             <motion.div className="origin-top" style={sinks ? { scale: sinkScale } : undefined}>
                 <motion.div
-                    className={`relative border border-line bg-bg shadow-[0_-24px_60px_-34px_rgba(60,40,20,0.45)] [background-image:radial-gradient(color-mix(in_srgb,var(--dot)_40%,transparent)_1.6px,transparent_1.9px)] [background-size:22px_22px] ${layer % 2 ? "origin-top-right" : "origin-top-left"}`}
+                    className={`relative border border-line bg-bg shadow-[0_-24px_60px_-34px_rgba(60,40,20,0.45)] ${layer % 2 ? "origin-top-right" : "origin-top-left"}`}
                     style={{ rotate: still ? 0 : tilt, borderRadius: still ? 0 : radius }}
                 >
                     <Paperclip
