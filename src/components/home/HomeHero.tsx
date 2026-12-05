@@ -12,11 +12,11 @@ export function HomeHero() {
 
             <main>
                 <div className="relative isolate">
-                    <WatercolorHero className="-top-28 h-[calc(100%+11rem)]" />
+                    <WatercolorHero className="-top-28 h-[calc(100%+19.5rem)]" />
                     <HeroSection />
                 </div>
 
-                <Reveal order={4}>
+                <Reveal order={4} className="relative z-10 -mt-3.5">
                     <VideoCarousel />
                 </Reveal>
             </main>
