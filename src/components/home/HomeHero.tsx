@@ -3,6 +3,7 @@ import { VideoCarousel } from "@/components/playground/VideoCarousel";
 import { Reveal } from "@/components/Reveal";
 
 import { HeroSection } from "./HeroSection";
+import { WatercolorHero } from "./WatercolorHero";
 
 export function HomeHero() {
     return (
@@ -10,7 +11,10 @@ export function HomeHero() {
             <Nav />
 
             <main>
-                <HeroSection />
+                <div className="relative isolate">
+                    <WatercolorHero className="-top-28 h-[calc(100%+11rem)]" />
+                    <HeroSection />
+                </div>
 
                 <Reveal order={4}>
                     <VideoCarousel />
