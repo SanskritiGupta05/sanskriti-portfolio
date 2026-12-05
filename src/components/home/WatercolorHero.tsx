@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { preload } from "react-dom";
 
-import { startHeroArt } from "./heroArt";
+import { HERO_LINES, HERO_PIGMENT, startHeroArt } from "./heroArt";
 
 const FRAG = `
 void main() {
@@ -40,7 +41,6 @@ void main() {
     pigment = clamp(pigment * (1.0 - rim * 0.12), 0.0, 1.0);
 
     vec2 wobA = (vec2(fbm(px / 70.0 + 11.0), fbm(px / 70.0 + 23.0)) - 0.5) * 4.0 / uRes;
-    vec2 wobB = (vec2(fbm(px / 45.0 + 31.0), fbm(px / 45.0 + 47.0)) - 0.5) * 9.0 / uRes;
     vec2 s1 = 1.8 / uRes;
     vec2 luv = vUv + wobA;
     float core = texture2D(uLines, luv).a;
@@ -50,10 +50,9 @@ void main() {
         texture2D(uLines, luv + vec2(0.0, s1.y)).a +
         texture2D(uLines, luv - vec2(0.0, s1.y)).a
     );
-    float ghost = texture2D(uLines, vUv + wobB).a;
     float soft = core * 0.45 + halo * 0.75;
     float pressure = 0.3 + 0.7 * smoothstep(0.28, 0.72, fbm(px / 28.0 + 3.1));
-    float line = max(soft, ghost * 0.45) * pressure * (0.7 + 0.3 * gran);
+    float line = soft * pressure * (0.7 + 0.3 * gran);
     float lineA = line * mix(0.38, 0.55, bloom);
     vec3 lineCol = mix(vec3(0.54, 0.38, 0.32), vec3(0.85, 0.74, 0.68), uNight);
 
@@ -68,6 +67,8 @@ void main() {
 
 export function WatercolorHero({ className = "" }: { className?: string }) {
     const ref = useRef<HTMLCanvasElement>(null);
+    preload(HERO_PIGMENT, { as: "image", type: "image/webp" });
+    preload(HERO_LINES, { as: "image", type: "image/svg+xml" });
 
     useEffect(() => {
         if (!ref.current) return;

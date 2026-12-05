@@ -11,6 +11,10 @@ const BELOW = 190;
 const SEAM = 260;
 const FAINT = 0.28;
 const FLOOR_FADE = 56;
+const IDLE_MS = DRY_SECONDS * 3000;
+
+export const HERO_PIGMENT = "/assets/watercolor/panorama-pigment.webp";
+export const HERO_LINES = "/assets/watercolor/panorama-lines.svg";
 
 const VERT = `
 attribute vec2 p;
@@ -86,23 +90,16 @@ type Layout = {
     clear: [number, number, number, number, number, number, number] | null;
 };
 
-export type HeroGl = {
-    gl: WebGLRenderingContext;
-    U: (name: string) => WebGLUniformLocation | null;
-    dpr: number;
-};
-
 export type HeroArtOptions = {
     frag: string;
     rest: number;
     stillRest: number;
-    onResize?: (ctx: HeroGl) => void;
 };
 
 function loadImage(src: string) {
     return new Promise<Img>((resolve, reject) => {
         const img = new Image();
-        img.onload = () => resolve(img);
+        img.onload = () => img.decode().then(() => resolve(img), reject);
         img.onerror = reject;
         img.src = src;
     });
@@ -165,6 +162,10 @@ export function startHeroArt(canvas: HTMLCanvasElement, opts: HeroArtOptions) {
     let dpr = 1;
     let art: { pigment: Img; lines: Img } | null = null;
     let raf = 0;
+    let running = false;
+    let awakeUntil = 0;
+    let pending = 0;
+    let applied = "";
     let alive = true;
     let last: [number, number] | null = null;
     let touched = false;
@@ -243,7 +244,7 @@ export function startHeroArt(canvas: HTMLCanvasElement, opts: HeroArtOptions) {
         return strip.getBoundingClientRect().top + pad - canvas.getBoundingClientRect().top;
     };
 
-    const compose = (img: Img, p: Layout) => {
+    const compose = (img: Img, p: Layout, end: number) => {
         const c = document.createElement("canvas");
         c.width = Math.round(W * dpr);
         c.height = Math.round(H * dpr);
@@ -272,7 +273,6 @@ export function startHeroArt(canvas: HTMLCanvasElement, opts: HeroArtOptions) {
             }
             x.drawImage(t, 0, 0, W, H);
         });
-        const end = floor();
         if (end < H) {
             const g = x.createLinearGradient(0, end - FLOOR_FADE, 0, end);
             g.addColorStop(0, "rgba(0,0,0,0)");
@@ -286,9 +286,15 @@ export function startHeroArt(canvas: HTMLCanvasElement, opts: HeroArtOptions) {
 
     const apply = () => {
         if (!art) return;
-        plan = layout();
-        upload(texArt, 0, compose(art.pigment, plan));
-        upload(texLines, 1, compose(art.lines, plan));
+        const next = layout();
+        const end = floor();
+        const key = JSON.stringify([W, H, dpr, end, next.slices, next.clear]);
+        if (key === applied) return;
+        applied = key;
+        plan = next;
+        upload(texArt, 0, compose(art.pigment, plan, end));
+        upload(texLines, 1, compose(art.lines, plan, end));
+        wake(250);
         const k = plan.clear ?? [0, 0, 0, 0, 0, 0, 0];
         gl.uniform1f(U("uSplit"), plan.clear ? 1 : 0);
         gl.uniform4f(U("uClear"), k[0] * dpr, k[1] * dpr, k[2] * dpr, k[3] * dpr);
@@ -328,6 +334,7 @@ export function startHeroArt(canvas: HTMLCanvasElement, opts: HeroArtOptions) {
             dab(x, y, BRUSH, 0.2);
         }
         last = [x, y];
+        wake(IDLE_MS);
     };
 
     const local = (e: PointerEvent) => {
@@ -354,9 +361,27 @@ export function startHeroArt(canvas: HTMLCanvasElement, opts: HeroArtOptions) {
 
     const resize = () => {
         const r = canvas.getBoundingClientRect();
-        W = Math.max(1, Math.round(r.width));
-        H = Math.max(1, Math.round(r.height));
-        dpr = Math.min(2, window.devicePixelRatio || 1);
+        const w = Math.max(1, Math.round(r.width));
+        const h = Math.max(1, Math.round(r.height));
+        const d = Math.min(2, window.devicePixelRatio || 1);
+        if (w !== W || h !== H || d !== dpr) {
+            W = w;
+            H = h;
+            dpr = d;
+            fit();
+        }
+        apply();
+    };
+
+    const schedule = () => {
+        if (pending) return;
+        pending = requestAnimationFrame(() => {
+            pending = 0;
+            resize();
+        });
+    };
+
+    const fit = () => {
         canvas.width = Math.round(W * dpr);
         canvas.height = Math.round(H * dpr);
         gl.viewport(0, 0, canvas.width, canvas.height);
@@ -365,8 +390,6 @@ export function startHeroArt(canvas: HTMLCanvasElement, opts: HeroArtOptions) {
         mask.height = Math.ceil(H * MASK_SCALE);
         mctx.fillStyle = "#000";
         mctx.fillRect(0, 0, mask.width, mask.height);
-        opts.onResize?.({ gl, U, dpr });
-        apply();
     };
 
     const intro = () => {
@@ -417,22 +440,32 @@ export function startHeroArt(canvas: HTMLCanvasElement, opts: HeroArtOptions) {
         gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        raf = requestAnimationFrame(frame);
+        if (now < awakeUntil) {
+            raf = requestAnimationFrame(frame);
+        } else {
+            running = false;
+        }
     };
 
-    const ro = new ResizeObserver(resize);
-    Promise.all([
-        loadImage("/assets/watercolor/panorama-pigment.svg"),
-        loadImage("/assets/watercolor/panorama-lines.svg"),
-    ]).then(([pigment, lines]) => {
+    function wake(ms: number) {
+        awakeUntil = Math.max(awakeUntil, performance.now() + ms);
+        if (running || !alive || !art) return;
+        running = true;
+        prev = performance.now();
+        raf = requestAnimationFrame(frame);
+    }
+
+    const ro = new ResizeObserver(schedule);
+    const themeWatch = new MutationObserver(() => wake(250));
+    Promise.all([loadImage(HERO_PIGMENT), loadImage(HERO_LINES)]).then(([pigment, lines]) => {
         if (!alive) return;
         art = { pigment, lines };
         resize();
         ro.observe(canvas);
         const section = canvas.parentElement?.querySelector("section");
         if (section) ro.observe(section);
-        timers.push(window.setTimeout(apply, 1400));
-        raf = requestAnimationFrame(frame);
+        themeWatch.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+        timers.push(window.setTimeout(schedule, 1400));
         if (!still) {
             window.addEventListener("pointermove", onMove, { passive: true });
             window.addEventListener("pointerdown", onDown, { passive: true });
@@ -444,6 +477,8 @@ export function startHeroArt(canvas: HTMLCanvasElement, opts: HeroArtOptions) {
     return () => {
         alive = false;
         cancelAnimationFrame(raf);
+        cancelAnimationFrame(pending);
+        themeWatch.disconnect();
         timers.forEach((t) => window.clearTimeout(t));
         ro.disconnect();
         window.removeEventListener("pointermove", onMove);
