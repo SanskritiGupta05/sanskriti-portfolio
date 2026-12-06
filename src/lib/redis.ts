@@ -1,17 +1,13 @@
-import Redis from "ioredis";
+import { Redis } from "@upstash/redis";
 
-const globalForRedis = globalThis as unknown as { redis?: Redis };
+let client: Redis | undefined;
 
 export function getRedis() {
-    if (globalForRedis.redis) return globalForRedis.redis;
-    const url = process.env.REDIS_URL;
-    if (!url) throw new Error("REDIS_URL is not set");
-    const client = new Redis(url, {
-        lazyConnect: true,
-        maxRetriesPerRequest: 1,
-        connectTimeout: 5000,
-    });
-    client.on("error", () => {});
-    globalForRedis.redis = client;
+    if (client) return client;
+    const url = process.env.UPSTASH_REDIS_REST_URL;
+    const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+    if (!url || !token)
+        throw new Error("UPSTASH_REDIS_REST_URL or UPSTASH_REDIS_REST_TOKEN is not set");
+    client = new Redis({ url, token });
     return client;
 }
