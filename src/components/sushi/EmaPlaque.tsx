@@ -177,6 +177,40 @@ function Cord() {
                 />
                 <Tassel from={[198, 88]} to={[198, 98]} angle={[-14, 6]} delay={0} />
                 <Tassel from={[182, 136]} to={[185, 130]} angle={[24, 8]} delay={0.6} />
+                {/* the bell, tied on with a short piece of the same cord that runs up into the knot; it
+                    swings a touch from the knot's centre, and is drawn under the knot so it always looks tied */}
+                <motion.g
+                    style={{ originX: "110px", originY: "89px" }}
+                    animate={still ? undefined : { rotate: [-6, 5] }}
+                    transition={{ ...WIND, duration: 2.8, delay: 0.3 }}
+                >
+                    <Braid w={4.5} d="M110 88 C 108 93, 112 97, 110 102" />
+                    {/* the little ring on top of the bell the cord is tied through */}
+                    <circle
+                        cx="110"
+                        cy="102.5"
+                        r="3.4"
+                        fill="none"
+                        stroke="#b07c22"
+                        strokeWidth="2.2"
+                    />
+                    <circle
+                        cx="110"
+                        cy="118"
+                        r="15"
+                        fill="url(#ema-bell)"
+                        stroke="#8a5a12"
+                        strokeWidth="1.2"
+                    />
+                    <path d="M96 116 H124" stroke="#9a6614" strokeWidth="1.4" />
+                    <circle cx="110" cy="123" r="3" fill="#5a3a0c" />
+                    <path
+                        d="M110 124 V132"
+                        stroke="#5a3a0c"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                    />
+                </motion.g>
                 {/* the knot */}
                 <circle cx="110" cy="89" r="10" fill="#b12a22" />
                 <path
@@ -186,30 +220,6 @@ function Cord() {
                     fill="none"
                     opacity="0.7"
                 />
-                {/* the bell swings a touch from the knot */}
-                <motion.g
-                    style={{ originX: "110px", originY: "96px" }}
-                    animate={still ? undefined : { rotate: [-6, 5] }}
-                    transition={{ ...WIND, duration: 2.8, delay: 0.3 }}
-                >
-                    <path d="M110 96 V102" stroke="#8c1d17" strokeWidth="3" strokeLinecap="round" />
-                    <circle
-                        cx="110"
-                        cy="116"
-                        r="15"
-                        fill="url(#ema-bell)"
-                        stroke="#8a5a12"
-                        strokeWidth="1.2"
-                    />
-                    <path d="M96 114 H124" stroke="#9a6614" strokeWidth="1.4" />
-                    <circle cx="110" cy="121" r="3" fill="#5a3a0c" />
-                    <path
-                        d="M110 122 V130"
-                        stroke="#5a3a0c"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                    />
-                </motion.g>
             </motion.g>
         </svg>
     );
@@ -384,7 +394,7 @@ export function EmaPlaque({ calendly }: { calendly: string | null }) {
     );
 
     return (
-        <div className="relative z-10 mx-auto w-[calc(100%-24px)] max-w-[720px]">
+        <div className="relative z-10 mx-auto w-[calc(100%-24px)] max-w-[560px]">
             {/* the plaque, hanging from its cord */}
             <div className="relative drop-shadow-[0_18px_22px_rgba(90,55,25,0.22)]">
                 <div className="absolute top-0 left-1/2 w-[40%] -translate-x-[48%] -translate-y-[56%] md:w-[36%]">
@@ -394,11 +404,11 @@ export function EmaPlaque({ calendly }: { calendly: string | null }) {
                 </div>
                 <Roof />
                 {/* the board below the gable: same wood, faint grain, a soft bevel */}
-                <div className="relative mx-[4.375%] -mt-px rounded-b-[18px] bg-[repeating-linear-gradient(179deg,rgba(150,100,55,0.05)_0_2px,transparent_2px_13px),linear-gradient(180deg,#f6e2bc_0%,#efd3a4_100%)] px-6 pt-1 pb-14 text-center shadow-[inset_0_-3px_0_rgba(170,115,60,0.35),inset_2px_0_0_rgba(255,245,225,0.5),inset_-2px_0_0_rgba(170,115,60,0.2),0_0_0_1px_#c99a64] md:px-[7%] md:pb-16">
-                    <Sakura className="absolute top-[-10px] left-[3%] w-[52px] md:w-[78px]" />
-                    <Hanko className="absolute top-[-4px] right-[3%] w-[32px] md:top-0 md:right-[4%] md:w-[58px]" />
+                <div className="relative mx-[4.375%] -mt-px rounded-b-[18px] bg-[repeating-linear-gradient(179deg,rgba(150,100,55,0.05)_0_2px,transparent_2px_13px),linear-gradient(180deg,#f6e2bc_0%,#efd3a4_100%)] px-6 pt-1 pb-14 text-center shadow-[inset_0_-3px_0_rgba(170,115,60,0.35),inset_2px_0_0_rgba(255,245,225,0.5),inset_-2px_0_0_rgba(170,115,60,0.2),0_0_0_1px_#c99a64] md:px-[7%] md:pb-12">
+                    <Sakura className="absolute top-[-10px] left-[3%] w-[52px] md:w-[60px]" />
+                    <Hanko className="absolute top-[-4px] right-[3%] w-[32px] md:top-0 md:right-[4%] md:w-[46px]" />
 
-                    <p className="px-8 font-serif text-[10px] tracking-[0.1em] text-[#5b3b26] uppercase md:px-0 md:text-[13px] md:tracking-[0.16em]">
+                    <p className="px-8 font-serif text-[10px] tracking-[0.1em] text-[#5b3b26] uppercase md:px-0 md:text-[11px] md:tracking-[0.16em]">
                         One last wish
                         <span aria-hidden="true" className="mx-2">
                             ·
@@ -406,7 +416,7 @@ export function EmaPlaque({ calendly }: { calendly: string | null }) {
                         <span className="font-jp tracking-[0.08em] normal-case">最後のお願い</span>
                     </p>
                     <h2
-                        className="mt-2 font-serif text-[22px] leading-[1.2] md:text-[32px] xl:text-[38px]"
+                        className="mt-2 font-serif text-[22px] leading-[1.2] md:text-[28px] xl:text-[30px]"
                         style={{ color: INK }}
                     >
                         <span className="block italic">Help me make my dream</span>
@@ -439,15 +449,15 @@ export function EmaPlaque({ calendly }: { calendly: string | null }) {
                             </svg>
                         </span>
                     </h2>
-                    <p className="mt-5 font-jp text-[14px] tracking-[0.06em] text-[#5b3b26] md:text-[18px]">
+                    <p className="mt-5 font-jp text-[14px] tracking-[0.06em] text-[#5b3b26] md:text-[15px]">
                         日本に行く夢を叶えたい{" "}
                         <span aria-hidden="true" className="font-serif">
                             ♡
                         </span>
                     </p>
 
-                    <Clouds className="pointer-events-none absolute bottom-[6px] left-[2%] w-[34%] max-w-[190px] opacity-90" />
-                    <Fuji className="pointer-events-none absolute right-[2%] bottom-[4px] w-[38%] max-w-[210px] opacity-90" />
+                    <Clouds className="pointer-events-none absolute bottom-[6px] left-[2%] w-[34%] max-w-[150px] opacity-90" />
+                    <Fuji className="pointer-events-none absolute right-[2%] bottom-[4px] w-[38%] max-w-[165px] opacity-90" />
                 </div>
             </div>
 
