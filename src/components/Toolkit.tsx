@@ -1,5 +1,8 @@
 "use client";
 
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+
 import { TOOLS } from "@/components/Keyword";
 import { PixelPencil } from "@/components/PixelPencil";
 import { Reveal } from "@/components/Reveal";
@@ -38,28 +41,35 @@ const EXTRA = {
     penPaper: {
         name: "Pen & paper",
         icon: (
-            <span className={TILE} style={{ background: "#fffaf2" }}>
-                <svg viewBox="0 0 40 40" className="size-8" aria-hidden="true">
-                    <rect
-                        x="8"
-                        y="6"
-                        width="20"
-                        height="27"
-                        rx="2"
-                        fill="#fff"
-                        stroke="#d8c7ab"
-                        strokeWidth="1.2"
-                    />
-                    <g stroke="#9cc3e6" strokeWidth="1" strokeLinecap="round">
-                        <path d="M11.5 13h13M11.5 17.5h13M11.5 22h9" />
+            <span
+                className={TILE}
+                style={{ background: "linear-gradient(160deg,#ffb84d,#ff7a3d)" }}
+            >
+                <svg viewBox="0 0 40 40" className="size-9" aria-hidden="true">
+                    <g transform="rotate(-8 18 21)">
+                        <rect
+                            x="8"
+                            y="7.5"
+                            width="19"
+                            height="25"
+                            rx="2.2"
+                            fill="#000"
+                            opacity=".14"
+                            transform="translate(1 1.4)"
+                        />
+                        <rect x="8" y="7.5" width="19" height="25" rx="2.2" fill="#fffdf7" />
+                        <path d="M12.2 7.5v25" stroke="#f26d6d" strokeWidth=".9" />
+                        <g stroke="#7fb6ea" strokeWidth="1.1" strokeLinecap="round">
+                            <path d="M14.5 13h9.5M14.5 17h9.5M14.5 21h9.5M14.5 25h6" />
+                        </g>
                     </g>
-                    <path d="M12 9.5v20" stroke="#f0a8a0" strokeWidth=".9" />
-                    <g transform="rotate(40 26 24)">
-                        <rect x="23.5" y="10" width="5" height="17" rx="1" fill="#f5c542" />
-                        <rect x="23.5" y="10" width="5" height="3" fill="#e58b8b" />
-                        <rect x="23.5" y="12.6" width="5" height="1.4" fill="#c9c2b6" />
-                        <path d="M23.5 27h5l-2.5 5z" fill="#f2dcb8" />
-                        <path d="M25.3 30.6 26 32l.7-1.4z" fill="#2b2b2b" />
+                    <g transform="rotate(38 27 22)">
+                        <rect x="24.2" y="6" width="6" height="20" rx="1.2" fill="#ffd23f" />
+                        <rect x="27.2" y="6" width="3" height="20" fill="#f2b705" />
+                        <rect x="24.2" y="4" width="6" height="3.4" rx="1.2" fill="#ff8fa3" />
+                        <rect x="24.2" y="7" width="6" height="1.8" fill="#b9c0c9" />
+                        <path d="M24.2 26h6l-3 6z" fill="#f6d7aa" />
+                        <path d="M26.3 30.2h1.8l-.9 1.8z" fill="#2b2a28" />
                     </g>
                 </svg>
             </span>
@@ -126,44 +136,214 @@ const EXTRA = {
     },
 };
 
-const DAILY = [
-    TOOLS.figma,
-    TOOLS.figjam,
-    TOOLS.photoshop,
-    TOOLS.illustrator,
-    TOOLS.jitter,
-    EXTRA.claudeCode,
-    EXTRA.chatgpt,
-    EXTRA.notion,
-    TOOLS.github,
-    TOOLS.xcode,
-    EXTRA.vercel,
-    EXTRA.penPaper,
-];
-const TECH = [EXTRA.html, EXTRA.css, EXTRA.javascript, EXTRA.swift];
+type Tool = { name: string; icon: React.ReactNode };
 
-function Row({
-    label,
-    items,
-}: {
-    label: string;
-    items: { name: string; icon: React.ReactNode }[];
-}) {
+function Icon({ tool, size }: { tool: Tool; size: number }) {
     return (
-        <div className="grid gap-4 border-t border-dashed border-line py-6 md:grid-cols-[140px_1fr] md:gap-6">
-            <span className="label pt-1.5">{label}</span>
-            <ul className="flex flex-wrap gap-x-6 gap-y-4">
-                {items.map((t) => (
-                    <li key={t.name} className="group flex items-center gap-2.5">
-                        <span className="relative size-9 shrink-0 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 [&>span]:absolute [&>span]:top-0 [&>span]:left-0 [&>span]:origin-top-left [&>span]:scale-90 [&>span]:shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)]">
-                            {t.icon}
+        <span className="relative block shrink-0" style={{ width: size, height: size }}>
+            <span
+                className="absolute top-0 left-0 origin-top-left"
+                style={{ transform: `scale(${size / 40})` }}
+            >
+                {tool.icon}
+            </span>
+        </span>
+    );
+}
+
+function NameTag({ name }: { name: string }) {
+    return (
+        <span className="pointer-events-none absolute -top-8 left-1/2 z-10 -translate-x-1/2 translate-y-1 rounded-md bg-[#2b2a28] px-2 py-1 text-xs whitespace-nowrap text-white opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+            {name}
+        </span>
+    );
+}
+
+type Cap =
+    | { kind: "tool"; tool: Tool; span: number }
+    | {
+          kind: "mod";
+          label: string;
+          span: number;
+          tone?: "red" | "blue" | "cream";
+          align?: "left" | "center";
+      }
+    | { kind: "knob"; span: number };
+
+const TONES = {
+    cream: {
+        skirt: "#e3d8c8",
+        face: "linear-gradient(#fffdf8,#f3ebdf)",
+        edge: "#c3b49e",
+        text: "#6b5d4c",
+    },
+    mod: {
+        skirt: "#d6c9b6",
+        face: "linear-gradient(#f1e8db,#e6dbcb)",
+        edge: "#b5a58d",
+        text: "#6b5d4c",
+    },
+    red: {
+        skirt: "#b8362a",
+        face: "linear-gradient(#e8604f,#d6463a)",
+        edge: "#8f281f",
+        text: "#fff4ef",
+    },
+    blue: {
+        skirt: "#2a5680",
+        face: "linear-gradient(#4f86b8,#3a6d9e)",
+        edge: "#1d3f60",
+        text: "#eef5fb",
+    },
+};
+
+function Keycap({ cap, pressed }: { cap: Exclude<Cap, { kind: "knob" }>; pressed: boolean }) {
+    const t = cap.kind === "tool" ? TONES.cream : cap.tone ? TONES[cap.tone] : TONES.mod;
+    return (
+        <li className="group relative" style={{ gridColumn: `span ${cap.span}` }}>
+            {cap.kind === "tool" && <NameTag name={cap.tool.name} />}
+            <span
+                className={`relative block h-[46px] rounded-[9px] transition-[transform,box-shadow] duration-75 ease-out sm:h-[72px] sm:rounded-[12px] ${
+                    pressed
+                        ? "translate-y-[3px]"
+                        : "group-hover:translate-y-[1px] group-active:translate-y-[3px]"
+                }`}
+                style={{
+                    background: t.skirt,
+                    boxShadow: pressed
+                        ? `0 1px 0 ${t.edge}, 0 2px 3px rgba(40,25,10,0.25)`
+                        : `0 4px 0 ${t.edge}, 0 7px 10px -3px rgba(40,25,10,0.35)`,
+                }}
+            >
+                <span
+                    className="absolute inset-x-[4px] top-[2px] bottom-[6px] grid place-items-center overflow-hidden rounded-[7px] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),inset_0_-2px_4px_rgba(60,40,20,0.12)] sm:inset-x-[7px] sm:top-[3px] sm:bottom-[9px] sm:rounded-[9px]"
+                    style={{ background: t.face }}
+                >
+                    {cap.kind === "tool" ? (
+                        <>
+                            <span className="sm:hidden">
+                                <Icon tool={cap.tool} size={24} />
+                            </span>
+                            <span className="hidden sm:block">
+                                <Icon tool={cap.tool} size={44} />
+                            </span>
+                        </>
+                    ) : (
+                        <span
+                            className={`absolute text-[8px] tracking-wider lowercase sm:text-[11px] ${
+                                cap.align === "center"
+                                    ? "inset-x-0 top-1/2 -translate-y-1/2 text-center"
+                                    : "top-1.5 left-2 sm:top-2 sm:left-2.5"
+                            }`}
+                            style={{ color: t.text }}
+                        >
+                            {cap.label}
                         </span>
-                        <span className="text-sm text-muted-foreground transition-colors group-hover:text-head">
-                            {t.name}
-                        </span>
-                    </li>
-                ))}
-            </ul>
+                    )}
+                </span>
+            </span>
+        </li>
+    );
+}
+
+function Knob({ span }: { span: number }) {
+    const reduce = useReducedMotion();
+    return (
+        <li
+            className="grid place-items-center"
+            style={{ gridColumn: `span ${span}` }}
+            aria-hidden="true"
+        >
+            <motion.span
+                className="relative block size-9 rounded-full bg-[conic-gradient(from_0deg,#cfc3b1,#f6efe4,#cfc3b1,#efe6d8,#cfc3b1)] shadow-[0_4px_0_#a8987f,0_7px_10px_-3px_rgba(40,25,10,0.4)] sm:size-14"
+                animate={reduce ? undefined : { rotate: [0, 40, -20, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            >
+                <span className="absolute top-1 left-1/2 h-2 w-0.5 -translate-x-1/2 rounded-full bg-[#8a7a64] sm:h-3" />
+            </motion.span>
+        </li>
+    );
+}
+
+const tool = (t: Tool): Cap => ({ kind: "tool", tool: t, span: 4 });
+const ROWS: Cap[][] = [
+    [
+        { kind: "mod", label: "esc", span: 4, tone: "red" },
+        tool(TOOLS.figma),
+        tool(TOOLS.figjam),
+        tool(TOOLS.photoshop),
+        tool(TOOLS.illustrator),
+        tool(TOOLS.jitter),
+        tool(EXTRA.claudeCode),
+        tool(EXTRA.chatgpt),
+        { kind: "knob", span: 4 },
+    ],
+    [
+        { kind: "mod", label: "tab", span: 6 },
+        tool(EXTRA.notion),
+        tool(TOOLS.github),
+        tool(TOOLS.xcode),
+        tool(EXTRA.vercel),
+        tool(EXTRA.penPaper),
+        { kind: "mod", label: "delete", span: 10 },
+    ],
+    [
+        { kind: "mod", label: "shift", span: 8 },
+        tool(EXTRA.html),
+        tool(EXTRA.css),
+        tool(EXTRA.javascript),
+        tool(EXTRA.swift),
+        { kind: "mod", label: "return", span: 12, tone: "blue" },
+    ],
+    [
+        { kind: "mod", label: "ctrl", span: 4 },
+        { kind: "mod", label: "opt", span: 4 },
+        { kind: "mod", label: "cmd", span: 5 },
+        { kind: "mod", label: "toolkit", span: 15, tone: "cream", align: "center" },
+        { kind: "mod", label: "cmd", span: 4 },
+        { kind: "mod", label: "opt", span: 4 },
+    ],
+];
+const TOOL_KEYS = ROWS.flat().filter((c): c is Extract<Cap, { kind: "tool" }> => c.kind === "tool");
+const ORDER = [0, 5, 8, 2, 13, 6, 10, 1, 15, 3, 9, 7, 12, 4, 11, 14];
+
+function Keyboard() {
+    const reduce = useReducedMotion();
+    const [down, setDown] = useState<string | null>(null);
+    useEffect(() => {
+        if (reduce) return;
+        let i = 0;
+        let up: ReturnType<typeof setTimeout>;
+        const id = setInterval(() => {
+            setDown(TOOL_KEYS[ORDER[i % ORDER.length]].tool.name);
+            up = setTimeout(() => setDown(null), 140);
+            i++;
+        }, 700);
+        return () => {
+            clearInterval(id);
+            clearTimeout(up);
+        };
+    }, [reduce]);
+    return (
+        <div className="rounded-[18px] bg-[linear-gradient(#f1e9dd,#e2d6c5)] p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),inset_0_-3px_0_rgba(120,95,65,0.18),0_22px_36px_-20px_rgba(70,45,20,0.6)] sm:rounded-[26px] sm:p-4">
+            <div className="rounded-[12px] bg-[#cdbfac] p-1.5 shadow-[inset_0_2px_6px_rgba(60,40,20,0.35)] sm:rounded-[16px] sm:p-2.5">
+                <ul
+                    aria-label="Tools I use day to day and tech I know"
+                    className="grid grid-cols-[repeat(36,minmax(0,1fr))] gap-1 sm:gap-2"
+                >
+                    {ROWS.flat().map((cap, i) =>
+                        cap.kind === "knob" ? (
+                            <Knob key={`knob-${i}`} span={cap.span} />
+                        ) : (
+                            <Keycap
+                                key={`${cap.kind === "tool" ? cap.tool.name : cap.label}-${i}`}
+                                cap={cap}
+                                pressed={cap.kind === "tool" && down === cap.tool.name}
+                            />
+                        ),
+                    )}
+                </ul>
+            </div>
         </div>
     );
 }
@@ -171,25 +351,27 @@ function Row({
 export function Toolkit() {
     return (
         <section aria-labelledby="toolkit-title" className="pt-20">
-            <Reveal className="mb-6 flex items-center gap-3">
+            <Reveal className="mb-4 flex items-center gap-3">
                 <span
                     aria-hidden="true"
                     className="grid h-11 w-13 rotate-6 place-items-center overflow-hidden rounded-lg border border-[#cfe0ef] bg-[#eef5fb] shadow-[0_3px_0_#cfe0ef]"
                 >
                     <PixelPencil />
                 </span>
+                <span className="label rounded-sm bg-[#e8f1f9] px-2.5 py-1 !text-[#2b5f8c]">
+                    Toolkit
+                </span>
+            </Reveal>
+            <Reveal>
                 <h2
                     id="toolkit-title"
-                    className="label rounded-sm bg-[#e8f1f9] px-2.5 py-1 !text-[#2b5f8c]"
+                    className="mb-8 font-serif text-h2m text-head italic md:text-h2"
                 >
-                    Toolkit
+                    Tools I use day to day
                 </h2>
             </Reveal>
             <Reveal>
-                <Row label="Day to day" items={DAILY} />
-            </Reveal>
-            <Reveal>
-                <Row label="Tech I know" items={TECH} />
+                <Keyboard />
             </Reveal>
         </section>
     );
