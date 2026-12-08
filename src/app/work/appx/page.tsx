@@ -17,7 +17,7 @@ import { Nav } from "@/components/Nav";
 export const metadata: Metadata = {
     title: "AppX · Sanskriti",
     description:
-        "Product design across the AppX ecosystem: the learner app, the web platform, the CMS, TeachX and CreatorX.",
+        "Product design across the AppX ecosystem: the learner app, the web platform, the CMS and TeachX.",
 };
 
 type Project = {
@@ -96,7 +96,7 @@ const TOC: TocItem[] = [
     { id: "overview", label: "Overview" },
     {
         id: "projects",
-        label: "The projects",
+        label: "The verticals",
         match: ["projects", ...PROJECTS.map((p) => p.id)],
         sub: PROJECTS.map((p, i) => ({ id: p.id, label: `#${i + 1} ${p.name}` })),
     },
@@ -181,11 +181,10 @@ export default function AppX() {
                             { k: "Company", v: "AppX (YC'21)" },
                             { k: "My role", v: "Product designer" },
                             {
-                                k: "Projects",
-                                v: "5",
-                                sub: "Mobile, web, CMS, TeachX, CreatorX",
+                                k: "Verticals",
+                                v: "4",
                             },
-                            { k: "Timeline", v: "To confirm" },
+                            { k: "Worked across", v: "Mobile, Web, CMS, TeachX" },
                         ]}
                     >
                         <div className="mt-10 overflow-hidden rounded-[20px]">
@@ -231,8 +230,8 @@ export default function AppX() {
                 <Section
                     id="projects"
                     icon="cards"
-                    eyebrow="The projects"
-                    headline="Five pieces of one ecosystem."
+                    eyebrow="The verticals"
+                    headline="Four verticals, one ecosystem."
                 >
                     <Body>
                         Each project gets its own case study. Until they&apos;re written,
