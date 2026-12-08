@@ -1,5 +1,7 @@
 import "./pixel.css";
 
+import type { CSSProperties } from "react";
+
 const PAL: Record<string, string> = {
     k: "#2b2a28",
     w: "#f4efe6",
@@ -232,6 +234,54 @@ const SPRITES = {
             ".....pp.....",
         ],
     },
+    bloom: {
+        rows: [
+            "....kkkk....",
+            "...kppppk...",
+            ".kkkppppkkk.",
+            "kpppkppkpppk",
+            "kppppyyppppk",
+            "kpppyyyypppk",
+            "kpppyyyypppk",
+            "kppppyyppppk",
+            "kpppkppkpppk",
+            ".kkkppppkkk.",
+            "...kppppk...",
+            "....kkkk....",
+        ],
+    },
+    butterfly: {
+        rows: [
+            "...k....k...",
+            "....k..k....",
+            ".kkk.kk.kkk.",
+            "kpppkkkkpppk",
+            "kplypkkpylpk",
+            "kplllkklllpk",
+            ".kllbkkbllk.",
+            "..kkkkkkkk..",
+            ".kbbskksbbk.",
+            ".kbyskksybk.",
+            "..kbk..kbk..",
+            "...k....k...",
+        ],
+    },
+    brush: {
+        rows: [
+            "..........kk",
+            ".........krk",
+            "........krk.",
+            ".......krk..",
+            "......krk...",
+            "...kkkgk....",
+            "..kssggk....",
+            ".ksssssk....",
+            ".kssssk.....",
+            ".ksssk......",
+            "kssskk......",
+            "kkkk........",
+        ],
+    },
     sparkle: {
         rows: [
             ".....y......",
@@ -279,7 +329,9 @@ function shapes(rows: string[], only?: number[]) {
             byColor.set(run[1], (byColor.get(run[1]) ?? "") + d);
         }
     });
-    return [...byColor].map(([c, d]) => <path key={c} d={d} fill={PAL[c]} />);
+    return [...byColor].map(([c, d]) => (
+        <path key={c} d={d} style={{ fill: `var(--px-${c}, ${PAL[c]})` }} />
+    ));
 }
 
 const token = /(\S* ?:[a-z]+:\S*)/;
@@ -323,5 +375,18 @@ export function Pixel({
             <g className={s.anim ? undefined : `px-all px-${name}`}>{shapes(still)}</g>
             {s.anim && <g className={s.anim.cls}>{shapes(s.rows, s.anim.rows)}</g>}
         </svg>
+    );
+}
+
+export type StickerProps = { name: PixelName; x: number; y: number; w: number; turn: number };
+
+export function Sticker({ name, x, y, w, turn }: StickerProps) {
+    return (
+        <span
+            className="sticker"
+            style={{ "--x": x, "--y": y, "--w": w, rotate: `${turn}deg` } as CSSProperties}
+        >
+            <Pixel name={name} className="size-full" />
+        </span>
     );
 }

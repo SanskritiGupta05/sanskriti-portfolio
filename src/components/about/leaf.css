@@ -1,8 +1,17 @@
 .trail {
-    --paper: #f8f2e3;
+    --paper: #fffaec;
+    --px-s: #3cc4f5;
+    --px-b: #2f6fe8;
+    --px-r: #ee3b24;
+    --px-p: #ff6f94;
+    --px-y: #ffc31f;
+    --px-o: #ff8419;
+    --px-e: #3fc653;
+    --px-n: #a85a1c;
+    --px-l: #a673f5;
 }
 [data-theme="dark"] .trail {
-    --paper: #e6dcc7;
+    --paper: #f4ecdc;
 }
 .trail-stick {
     background: var(--bg);
@@ -24,12 +33,16 @@
     inset: 0;
     z-index: -1;
     background:
-        linear-gradient(transparent 92%, rgba(80, 55, 30, 0.12)),
+        linear-gradient(transparent 92%, rgba(80, 55, 30, 0.07)),
+        linear-gradient(
+            color-mix(in srgb, var(--paper) 45%, transparent),
+            color-mix(in srgb, var(--paper) 45%, transparent)
+        ),
         url("/assets/about/paper/grain.webp") 0 0 / 270px,
         var(--paper);
     box-shadow:
         0 1px 0 #fffaf0,
-        0 3px 0 #ddd1b8,
+        0 3px 0 #e9e0cd,
         0 5px 3px rgba(50, 34, 18, 0.2),
         0 14px 22px -10px rgba(50, 34, 18, 0.28);
 }
@@ -65,35 +78,42 @@
         linear-gradient(
             90deg,
             transparent 25px,
-            rgba(205, 80, 70, 0.55) 25px 26.5px,
+            rgba(235, 60, 50, 0.6) 25px 26.5px,
             transparent 26.5px
         ),
-        repeating-linear-gradient(transparent 0 25px, rgba(80, 120, 175, 0.24) 25px 26px),
+        repeating-linear-gradient(transparent 0 25px, rgba(50, 125, 220, 0.26) 25px 26px),
         url("/assets/about/paper/crumple.webp") center / cover,
-        #fdf8ea;
+        #fffdf4;
 }
 .stock-grid {
     background:
         repeating-linear-gradient(transparent 0 17px, rgba(90, 120, 130, 0.28) 17px 18px),
         repeating-linear-gradient(90deg, transparent 0 17px, rgba(90, 120, 130, 0.28) 17px 18px),
         url("/assets/about/paper/crumple.webp") center / cover,
-        #eef0e6;
+        #eff8ea;
 }
 .stock-kraft {
     background:
         url("/assets/about/paper/crumple.webp") center / cover,
         url("/assets/about/paper/grain.webp") 0 0 / 300px,
-        #d3b489;
+        #e6b264;
+}
+.note > .stock-kraft {
+    background:
+        linear-gradient(rgba(255, 240, 210, 0.5), rgba(255, 240, 210, 0.5)),
+        url("/assets/about/paper/crumple.webp") center / cover,
+        url("/assets/about/paper/grain.webp") 0 0 / 300px,
+        #ffe3ae;
 }
 .stock-pink {
     background:
         url("/assets/about/paper/crumple.webp") center / cover,
-        #f5c9c0;
+        #ffb8b3;
 }
 .stock-blue {
     background:
         url("/assets/about/paper/crumple.webp") center / cover,
-        #bfd3d6;
+        #a6dcf2;
 }
 .stock-book {
     background:
@@ -108,6 +128,35 @@
 .page .note {
     padding: 10px 12px 12px 36px;
 }
+.ending {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    padding: 14px 0 0 8px;
+    font-size: 14px;
+    color: var(--ink);
+}
+.ending a[data-slot="button"] {
+    white-space: nowrap;
+}
+.ending p a {
+    display: inline-block;
+    padding-block: 10px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+@media (max-width: 767px) {
+    .ending {
+        gap: 0;
+        padding: 8px 0 0 4px;
+        font-size: 13px;
+    }
+    .ending a[data-slot="button"] {
+        gap: 6px;
+        padding-right: 16px;
+        font-size: 15px;
+    }
+}
 .print {
     position: relative;
     padding: 6px;
@@ -117,6 +166,10 @@
         1px 1px 1px rgba(50, 34, 18, 0.35),
         3px 5px 7px rgba(50, 34, 18, 0.28),
         8px 14px 18px -8px rgba(50, 34, 18, 0.5);
+}
+.print img,
+.reel img {
+    filter: saturate(1.12);
 }
 .tape {
     position: absolute;
@@ -163,8 +216,9 @@
     position: relative;
     padding: 18px 22px 12px;
     background:
+        linear-gradient(rgba(255, 254, 248, 0.65), rgba(255, 254, 248, 0.65)),
         url("/assets/about/paper/grain.webp") 0 0 / 360px,
-        #fdf8ea;
+        #fffef8;
     rotate: 1deg;
     box-shadow:
         1px 1px 1px rgba(50, 34, 18, 0.35),
@@ -229,8 +283,8 @@
         inset: 0;
         background: linear-gradient(
             90deg,
-            rgba(70, 48, 25, 0.34),
-            rgba(70, 48, 25, 0.1) 14px,
+            rgba(70, 48, 25, 0.24),
+            rgba(70, 48, 25, 0.07) 14px,
             transparent 60px,
             transparent calc(100% - 70px),
             rgba(255, 252, 242, 0.55) calc(100% - 12px),
@@ -241,7 +295,7 @@
         display: block;
         position: absolute;
         inset: 0;
-        background: linear-gradient(100deg, rgba(95, 62, 30, 0.3), rgba(95, 62, 30, 0.16));
+        background: linear-gradient(100deg, rgba(150, 95, 35, 0.2), rgba(150, 95, 35, 0.1));
         opacity: 0;
     }
     .cover {
@@ -258,7 +312,7 @@
                 rgba(50, 10, 5, 0.5)
             ),
             url("/assets/about/paper/linen.webp") 0 0 / 200px,
-            #a8412c;
+            #d03b22;
         box-shadow:
             1px 2px 2px rgba(40, 20, 10, 0.5),
             6px 14px 20px rgba(50, 34, 18, 0.45);
@@ -527,6 +581,12 @@
     .page .say-sub {
         margin-top: 0;
     }
+    .page .note:has(+ .ending) .say-sub {
+        font-size: clamp(13px, 1.92svh, 15px);
+    }
+    .page .note:has(+ .ending) .say-sub + .say-sub {
+        margin-top: clamp(6px, calc(6px + (100svh - 664px) / 20), 12px);
+    }
     .note,
     .page .note {
         padding: 12px 12px 14px 34px;
@@ -564,7 +624,7 @@
         margin-left: calc(24px - 50vw);
     }
     .ledger {
-        padding-block: 14px 8px;
+        padding: 14px 14px 8px;
     }
     .ledger li > * {
         padding-block: 2px;

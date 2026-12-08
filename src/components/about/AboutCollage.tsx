@@ -54,7 +54,7 @@ export function AboutCollage() {
                                 />
                             }
                         >
-                            <Tape color="#e6cfa3" />
+                            <Tape color="#ffd56b" />
                             <div className="aspect-[4/5]" />
                         </Torn>
                     </Bit>

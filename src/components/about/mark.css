@@ -2,8 +2,8 @@
     --k: 1;
 }
 .mark {
-    --ink-a: rgba(255, 214, 64, 0.72);
-    --ink-b: rgba(250, 196, 40, 0.5);
+    --ink-a: rgba(255, 218, 20, 0.85);
+    --ink-b: rgba(255, 194, 0, 0.55);
     padding: 0.08em 0.14em;
     margin-inline: -0.14em;
     border-radius: 0.35em 0.2em 0.4em 0.15em;
@@ -15,16 +15,16 @@
     background-size: calc(var(--k) * 100%) 100%;
 }
 .mark-pink {
-    --ink-a: rgba(255, 158, 178, 0.6);
-    --ink-b: rgba(246, 128, 156, 0.36);
+    --ink-a: rgba(255, 122, 160, 0.7);
+    --ink-b: rgba(255, 84, 134, 0.4);
 }
 .mark-blue {
-    --ink-a: rgba(134, 203, 238, 0.6);
-    --ink-b: rgba(98, 178, 224, 0.38);
+    --ink-a: rgba(84, 198, 255, 0.68);
+    --ink-b: rgba(40, 170, 248, 0.42);
 }
 .mark-green {
-    --ink-a: rgba(168, 219, 126, 0.66);
-    --ink-b: rgba(138, 200, 96, 0.42);
+    --ink-a: rgba(146, 228, 76, 0.75);
+    --ink-b: rgba(112, 208, 44, 0.46);
 }
 .mark-ring,
 .mark-under {
@@ -37,7 +37,7 @@
     position: absolute;
     overflow: visible;
     fill: none;
-    stroke: #c8553b;
+    stroke: #e8391f;
     stroke-linecap: round;
     pointer-events: none;
 }
@@ -69,7 +69,7 @@
     padding: 8px 20px;
     background:
         url("/assets/about/paper/grain.webp") 0 0 / 300px,
-        #ecd9b4;
+        #ffeecb;
     color: #2b2a28;
     font-size: 14px;
     line-height: 1.5;

@@ -1,3 +1,5 @@
+import { SakuraButtonLink } from "@/components/ui/sakura-button";
+
 import catCroc from "../../../public/assets/about/acrylic-cat-croc.jpg";
 import beach from "../../../public/assets/about/beach.jpg";
 import cafe from "../../../public/assets/about/cafe.jpg";
@@ -12,7 +14,7 @@ import wallArt from "../../../public/assets/about/wall-art.jpg";
 import { Bookshelf } from "./Bookshelf";
 import { Leaf, Torn } from "./leaf";
 import { Mark } from "./mark";
-import { Bit, Draw, Photo, Spread, Words } from "./spread";
+import { Bit, Draw, Photo, Spread, Stick, Words } from "./spread";
 
 export const BY_HAND = 7.2;
 
@@ -52,6 +54,41 @@ export function OffScreen() {
                         desk={[530, 172, 284]}
                         phone={[186, 350, 148]}
                     />
+                    <Stick
+                        name="pencil"
+                        at={0}
+                        turn={8}
+                        desk={[768, 34, 84]}
+                        phone={[282, 14, 52]}
+                    />
+                    <Stick
+                        name="sparkle"
+                        at={0}
+                        turn={0}
+                        desk={[868, 122, 48]}
+                        phone={[306, 232, 38]}
+                    />
+                    <Stick
+                        name="bloom"
+                        at={0}
+                        turn={-8}
+                        desk={[424, 186, 72]}
+                        phone={[256, 146, 58]}
+                    />
+                    <Stick
+                        name="clay"
+                        at={0}
+                        turn={6}
+                        desk={[438, 330, 80]}
+                        phone={[58, 444, 62]}
+                    />
+                    <Stick
+                        name="heart"
+                        at={0}
+                        turn={-10}
+                        desk={[428, 476, 46]}
+                        phone={[128, 530, 36]}
+                    />
                 </Spread>
 
                 <Spread at={1.3} out={2.75}>
@@ -88,15 +125,46 @@ export function OffScreen() {
                         desk={[376, 408, 170]}
                         phone={[244, 470, 96]}
                     />
+                    <Stick
+                        name="butterfly"
+                        at={0}
+                        turn={-10}
+                        desk={[366, 44, 84]}
+                        phone={[34, 112, 72]}
+                    />
+                    <Stick
+                        name="brush"
+                        at={0}
+                        turn={6}
+                        desk={[590, 520, 76]}
+                        phone={[56, 226, 60]}
+                    />
+                    <Stick
+                        name="sparkle"
+                        at={0}
+                        turn={0}
+                        desk={[430, 186, 42]}
+                        phone={[14, 212, 38]}
+                    />
+                    <Stick
+                        name="heart"
+                        at={0}
+                        turn={10}
+                        desk={[430, 300, 40]}
+                        phone={[274, 388, 44]}
+                    />
                 </Spread>
 
                 <Spread at={2.8} out={4.25}>
                     <Words
                         as="h3"
                         at={0}
-                        desk={[520, 24]}
+                        desk={[450, 24]}
                         phone={[10, 4]}
-                        lines={["Made slowly,", "with my hands."]}
+                        lines={[
+                            "In this era of AI, I still love",
+                            "making things with my bare hands.",
+                        ]}
                     />
                     <Photo
                         src={rangoli}
@@ -124,6 +192,20 @@ export function OffScreen() {
                         desk={[392, 326, 225]}
                         phone={[6, 418, 156]}
                     />
+                    <Stick
+                        name="sparkle"
+                        at={0}
+                        turn={0}
+                        desk={[448, 134, 52]}
+                        phone={[308, 226, 40]}
+                    />
+                    <Stick
+                        name="heart"
+                        at={0}
+                        turn={-10}
+                        desk={[508, 206, 50]}
+                        phone={[272, 134, 46]}
+                    />
                 </Spread>
 
                 <Spread at={4.3} out={5.75}>
@@ -145,7 +227,6 @@ export function OffScreen() {
                     <Photo
                         src={ramenCat}
                         alt="A coloured-pencil sketch of a sleepy cat in a ramen bowl with chopsticks"
-                        caption="ramen cat"
                         tilt={2}
                         at={4.8}
                         desk={[560, 78, 216]}
@@ -156,6 +237,21 @@ export function OffScreen() {
                             <Bookshelf />
                         </div>
                     </Bit>
+                    <Stick
+                        name="ramen"
+                        at={0}
+                        turn={-7}
+                        desk={[446, 96, 82]}
+                        phone={[284, 122, 52]}
+                    />
+                    <Stick
+                        name="coffee"
+                        at={0}
+                        turn={7}
+                        desk={[462, 236, 70]}
+                        phone={[222, 64, 50]}
+                    />
+                    <Stick name="book" at={0} turn={8} desk={[808, 150, 74]} />
                 </Spread>
 
                 <Spread at={5.8}>
@@ -164,53 +260,78 @@ export function OffScreen() {
                         alt="Sanskriti from behind on a beach, looking at the sea and the setting sun"
                         tilt={-1.2}
                         at={0}
-                        desk={[10, 24, 424]}
-                        phone={[90, 4, 186]}
+                        desk={[4, 70, 350]}
+                        phone={[258, -32, 86]}
                     />
                     <Words
                         as="h3"
                         at={0}
-                        desk={[478, 90]}
-                        phone={[10, 312]}
+                        desk={[396, 20]}
+                        phone={[10, -8]}
                         lines={[
-                            "Still the kid who",
-                            <>
-                                loved{" "}
-                                <Mark at={6} kind="pink">
-                                    art
-                                </Mark>{" "}
-                                and{" "}
-                                <Mark at={6.1} kind="blue">
-                                    tech.
-                                </Mark>
-                            </>,
+                            "Still the kid who loves",
+                            <Mark key="making" at={6} kind="pink">
+                                making things.
+                            </Mark>,
                         ]}
                     />
-                    <Bit kind="memory" at={0} desk={[478, 212, 400]} phone={[6, 386, 348]}>
+                    <Bit kind="memory" at={5.8} desk={[392, 104, 500]} phone={[6, 76, 348]}>
                         <Torn stock="lined" tilt={0.8} className="note">
                             <p className="say-sub">
-                                Somewhere along the way, I found{" "}
-                                <Mark at={6.25} kind="pink">
-                                    graphic design
-                                </Mark>
-                                . Then I started{" "}
-                                <Mark at={6.4} kind="blue">
-                                    building things with code
-                                </Mark>
-                                . But the part of me that loved{" "}
-                                <Mark at={6.6}>
-                                    drawing, experimenting, and making things just for fun
-                                </Mark>
-                                ?
+                                If you&apos;ve made it all the way here, thank you for taking{" "}
+                                <Mark at={6.15}>a little walk through my world</Mark>.
                             </p>
                             <p className="say-sub">
-                                <Mark at={6.85} kind="under">
-                                    That&apos;s still here.
+                                From the things I make to the things that inspire me, there&apos;s
+                                always something I&apos;m curious about, something I&apos;m
+                                learning, or{" "}
+                                <Mark at={6.35} kind="blue">
+                                    something I&apos;m excited to try next
+                                </Mark>
+                                .
+                            </p>
+                            <p className="say-sub">
+                                I hope something here{" "}
+                                <Mark at={6.55} kind="green">
+                                    made you curious, too
+                                </Mark>
+                                .
+                            </p>
+                            <p className="say-sub">
+                                There&apos;s more to explore, more things I&apos;m working on, and
+                                probably a few ideas I haven&apos;t figured out yet.
+                            </p>
+                            <p className="say-sub">
+                                I&apos;d love for you to{" "}
+                                <Mark at={6.8} kind="under">
+                                    stick around.
                                 </Mark>
                             </p>
                         </Torn>
+                        <div className="ending">
+                            <SakuraButtonLink
+                                href="/playground"
+                                tone="paper"
+                                finish="raised"
+                                arrow="up-right"
+                            >
+                                Take a look at what I&apos;m making
+                            </SakuraButtonLink>
+                            <p>
+                                Or,{" "}
+                                <a
+                                    href="https://www.linkedin.com/in/sanskritiguptaa/"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
+                                    say hello
+                                </a>
+                                . I&apos;d love to hear from you&nbsp;
+                                <span aria-hidden="true">♡</span>
+                            </p>
+                        </div>
                     </Bit>
-                    <Draw name="daisy" at={0} turn={8} desk={[800, 470, 64]} />
+                    <Draw name="daisy" at={0} turn={8} desk={[812, 506, 60]} />
                 </Spread>
             </div>
         </section>
