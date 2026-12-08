@@ -33,6 +33,18 @@ type Project = {
 
 const PROJECTS: Project[] = [
     {
+        id: "cms",
+        icon: "drawers",
+        name: "CMS",
+        kind: "Creator dashboard",
+        line: "The panel where creators set up and run their app, including AI agents they can shape and publish.",
+        points: [
+            "AI agent identity, personality, training data and pricing",
+            "Drawers and a publish flow for going live",
+            "A calm grey system where colour only marks state",
+        ],
+    },
+    {
         id: "mobile",
         icon: "house",
         name: "Mobile platform",
@@ -54,18 +66,6 @@ const PROJECTS: Project[] = [
             "35 flows across 6 areas of the product",
             "Old web screens kept next to every flow for comparison",
             "Web tokens for colour, spacing and radius",
-        ],
-    },
-    {
-        id: "cms",
-        icon: "drawers",
-        name: "CMS",
-        kind: "Creator dashboard",
-        line: "The panel where creators set up and run their app, including AI agents they can shape and publish.",
-        points: [
-            "AI agent identity, personality, training data and pricing",
-            "Drawers and a publish flow for going live",
-            "A calm grey system where colour only marks state",
         ],
     },
     {
@@ -184,7 +184,7 @@ export default function AppX() {
                                 k: "Verticals",
                                 v: "4",
                             },
-                            { k: "Worked across", v: "Mobile, Web, CMS, TeachX" },
+                            { k: "Worked across", v: "CMS, Mobile, Web, TeachX" },
                         ]}
                     >
                         <div className="mt-10 overflow-hidden rounded-[20px]">
