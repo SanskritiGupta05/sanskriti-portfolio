@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 import { BigStats } from "@/components/casestudy/bounceStory";
 import { ChapterIcon, type ChapterIconName } from "@/components/casestudy/ChapterIcon";
@@ -27,6 +28,7 @@ type Project = {
     line: string;
     points: string[];
     placeholder?: boolean;
+    href?: string;
 };
 
 const PROJECTS: Project[] = [
@@ -77,6 +79,7 @@ const PROJECTS: Project[] = [
             "21 numbered user flows with decision notes",
             "A design system built from the existing screens",
         ],
+        href: "/work/appx/teachx",
     },
     {
         id: "creatorx",
@@ -101,11 +104,26 @@ const TOC: TocItem[] = [
 ];
 
 function ProjectCard({ p, n }: { p: Project; n: number }) {
-    return (
-        <article
+    const cls = `grid scroll-mt-12 content-start gap-4 rounded-[18px] border p-5 ${p.placeholder ? "border-dashed border-line bg-transparent" : "border-line bg-bg shadow-[0_10px_24px_-20px_rgba(60,40,20,0.45)]"}`;
+    const body = <CardBody p={p} n={n} />;
+    return p.href ? (
+        <Link
             id={p.id}
-            className={`grid scroll-mt-12 content-start gap-4 rounded-[18px] border p-5 ${p.placeholder ? "border-dashed border-line bg-transparent" : "border-line bg-bg shadow-[0_10px_24px_-20px_rgba(60,40,20,0.45)]"}`}
+            href={p.href}
+            className={`${cls} group transition-[translate,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1 hover:shadow-[0_18px_30px_-20px_rgba(60,40,20,0.5)]`}
         >
+            {body}
+        </Link>
+    ) : (
+        <article id={p.id} className={cls}>
+            {body}
+        </article>
+    );
+}
+
+function CardBody({ p, n }: { p: Project; n: number }) {
+    return (
+        <>
             <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:justify-between">
                 <div className="flex items-center gap-3">
                     <ChapterIcon name={p.icon} />
@@ -119,7 +137,11 @@ function ProjectCard({ p, n }: { p: Project; n: number }) {
                 <span
                     className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] tracking-[0.06em] uppercase ${p.placeholder ? "border-dashed border-line text-muted-foreground" : "border-line text-muted-foreground"}`}
                 >
-                    {p.placeholder ? "Dummy content" : "Case study soon"}
+                    {p.placeholder
+                        ? "Dummy content"
+                        : p.href
+                          ? "Read case study →"
+                          : "Case study soon"}
                 </span>
             </div>
             <p className={`text-pretty ${TYPE.body} ${p.placeholder ? "italic" : ""}`}>{p.line}</p>
@@ -134,7 +156,7 @@ function ProjectCard({ p, n }: { p: Project; n: number }) {
                     </li>
                 ))}
             </ul>
-        </article>
+        </>
     );
 }
 
