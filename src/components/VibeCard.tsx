@@ -209,7 +209,7 @@ export function VibeCard({ project: p, index }: { project: VibeProject; index: n
                 {...(p.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                 onPointerEnter={measure}
                 className={`group relative flex flex-col gap-5 border border-dashed bg-bg p-3 text-head transition-[scale,border-color,box-shadow] duration-200 active:scale-[0.97] motion-reduce:active:scale-100 sm:flex-row sm:items-stretch ${EASE} ${
-                    phase === "done" ? "border-[#d3c6b3]" : "border-transparent"
+                    phase === "done" ? "border-[#dedede]" : "border-transparent"
                 }`}
             >
                 <span
@@ -289,7 +289,7 @@ export function VibeCard({ project: p, index }: { project: VibeProject; index: n
                                 {p.tags.map((t) => (
                                     <span
                                         key={t}
-                                        className="border border-dashed border-[#eab3a5] bg-[#fdf0ec] px-3 py-1 text-sm text-[#b53424]"
+                                        className="border border-dashed border-[#e2e2e2] bg-[#f6f6f6] px-2.5 py-1 text-sm text-[#555]"
                                     >
                                         {t}
                                     </span>
