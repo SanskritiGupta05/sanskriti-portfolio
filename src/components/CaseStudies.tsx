@@ -24,7 +24,7 @@ const PROJECTS: {
     {
         name: "AppX (YC'21)",
         line: "Building and refining digital experiences across the AppX ecosystem, from product interfaces to design systems and brand experiences.",
-        label: "5 projects",
+        label: "5 verticals",
         logo: "appx",
         img: "/assets/cases/appx-banner.webp",
         size: [1440, 868],
