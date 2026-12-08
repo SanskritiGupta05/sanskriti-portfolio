@@ -1,5 +1,5 @@
-import { useEffect, useId, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useId, useState } from "react";
 
 const LINE = "#6b4a30";
 const LW = 2.4;

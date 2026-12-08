@@ -1,9 +1,10 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
 
 import { CASE, GIRL } from "../../../assets/footer/sprites.js";
+import { EmaPlaque } from "./EmaPlaque";
 
 export type Social = { name: string; href: string; icon: "x" | "linkedin" | "instagram" };
 
@@ -439,99 +440,6 @@ export function PixelSuitcase({
     );
 }
 
-export function HireHeading({ calendly }: { calendly: string | null }) {
-    const ref = useRef<HTMLSpanElement>(null);
-    const seen = useInView(ref, { once: true, margin: "-60px" });
-    const still = useReducedMotion();
-    const draw = (delay: number) => ({
-        initial: { pathLength: still ? 1 : 0 },
-        animate: seen ? { pathLength: 1 } : undefined,
-        transition: { duration: 0.7, delay, ease: "easeOut" as const },
-    });
-    return (
-        <div className="relative z-10 mx-auto grid max-w-[520px] justify-items-center gap-4 px-6 text-center">
-            <span className="flex items-center gap-4 text-[13px] tracking-[0.24em] text-ink uppercase">
-                <span aria-hidden="true" className="h-px w-10 bg-current opacity-70" />
-                One last thing
-                <span aria-hidden="true" className="h-px w-10 bg-current opacity-70" />
-            </span>
-            <h2 className="font-serif text-h2m text-balance text-head md:text-h2 xl:text-[44px] xl:leading-[1.12]">
-                Hire me, so I can fund my dream{" "}
-                <span
-                    ref={ref}
-                    className="relative inline-block text-[#c23a2b] dark:text-[#ec7a62]"
-                >
-                    Japan trip.
-                    <svg
-                        viewBox="0 0 200 14"
-                        preserveAspectRatio="none"
-                        aria-hidden="true"
-                        className="absolute -bottom-2.5 left-[-2%] h-[10px] w-[104%] overflow-visible"
-                    >
-                        <motion.path
-                            d="M2 9 C 50 3, 120 2, 198 8"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.6"
-                            strokeLinecap="round"
-                            {...draw(0.2)}
-                        />
-                    </svg>
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                        className="absolute -top-3 -right-7 size-6 overflow-visible"
-                    >
-                        <motion.path
-                            d="M8 14 L15 4"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.2"
-                            strokeLinecap="round"
-                            {...draw(0.8)}
-                        />
-                        <motion.path
-                            d="M11 19 L21 16"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.2"
-                            strokeLinecap="round"
-                            {...draw(0.95)}
-                        />
-                    </svg>
-                </span>
-            </h2>
-            {(() => {
-                const cls =
-                    "skeu-red group mt-3 inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-[14px] tracking-[0.08em] text-[#b4321f] uppercase transition-transform dark:text-[#ec7a62]";
-                const label = (
-                    <>
-                        Let&apos;s make something good
-                        <span
-                            aria-hidden="true"
-                            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        >
-                            ↗
-                        </span>
-                    </>
-                );
-                return calendly ? (
-                    <a
-                        href={calendly}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={`${cls} hover:-translate-y-0.5 active:translate-y-px active:shadow-[inset_0_2px_5px_rgba(180,50,31,0.22),0_0_0_1px_rgba(200,85,59,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c23a2b]`}
-                    >
-                        {label}
-                    </a>
-                ) : (
-                    <span className={cls}>{label}</span>
-                );
-            })()}
-        </div>
-    );
-}
-
 const SOCIAL_ORDER: Social["icon"][] = ["x", "linkedin", "instagram"];
 export function HireScene({
     calendly,
@@ -541,8 +449,8 @@ export function HireScene({
     stickers: Partial<Record<StickerName, Social>>;
 }) {
     return (
-        <div className="relative pt-6 pb-[108px] xl:pb-[44px]">
-            <HireHeading calendly={calendly} />
+        <div className="relative pt-16 pb-[108px] md:pt-20 xl:pb-[12px]">
+            <EmaPlaque calendly={calendly} />
             <PixelSuitcase
                 links={stickers}
                 className="absolute right-[max(20px,calc(50%-320px))] bottom-[-84px] w-[92px] md:right-[max(24px,calc(50%-320px))] xl:right-auto xl:left-[calc(50%+270px)]"
