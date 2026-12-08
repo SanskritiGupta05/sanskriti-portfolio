@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 
-import { CaseStudyFrame, P, Section, type TocItem } from "@/components/casestudy/Margin";
-import { Ticket } from "@/components/casestudy/pieces";
+import { BackLink, Body, CaseHeader, Section } from "@/components/casestudy/chapter";
+import { CaseStudyFrame, type TocItem } from "@/components/casestudy/Margin";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 
@@ -23,7 +22,7 @@ const d = (name: string, w: number, h: number, alt: string) => ({
 const TOC: TocItem[] = [
     { id: "overview", label: "Overview" },
     { id: "builder-fridays", label: "Builder Fridays" },
-    { id: "podcast", label: "Design to Dev podcast" },
+    { id: "podcast", label: "Podcast covers" },
     { id: "posts", label: "Social posts" },
     { id: "thumbnails", label: "Video thumbnails" },
     { id: "campus", label: "Campus collab" },
@@ -55,40 +54,29 @@ function Row({ items, cols = "sm:grid-cols-2" }: { items: Pic[]; cols?: string }
 
 export default function Dualite() {
     return (
-        <div className="w-full [&_nav[aria-label=Contents]]:font-serif [&_nav[aria-label=Contents]_.label]:text-[15px] [&_nav[aria-label=Contents]_.label]:tracking-normal [&_nav[aria-label=Contents]_.label]:normal-case [&_nav[aria-label=Contents]_a]:text-[15px] [&_article>section>.label:first-child]:flex [&_article>section>.label:first-child]:items-center [&_article>section>.label:first-child]:gap-2.5 [&_article>section>.label:first-child]:font-mono [&_article>section>.label:first-child]:!text-[14px] [&_article>section>.label:first-child]:font-bold [&_article>section>.label:first-child]:!tracking-[0.14em] [&_article>section>.label:first-child]:!text-(--cs-accent) [&_article>section>.label:first-child]:before:content-[''] [&_article>section>.label:first-child]:before:size-[7px] [&_article>section>.label:first-child]:before:shrink-0 [&_article>section>.label:first-child]:before:rounded-full [&_article>section>.label:first-child]:before:bg-(--cs-accent) [&_article>section>.label:first-child]:before:shadow-[0_0_0_3px_color-mix(in_srgb,var(--cs-accent)_35%,transparent)]">
+        <div className="w-full">
             <div className="mx-auto max-w-[826px] px-6">
                 <Nav />
             </div>
 
             <CaseStudyFrame
-                layout="sheet"
                 accent="#3A3A3A"
                 toc={TOC}
+                back={{ href: "/work#early", label: "Work", current: "Dualite" }}
                 header={
-                    <header>
-                        <Link
-                            href="/work#early"
-                            className="label !text-ink underline-offset-4 hover:underline"
-                        >
-                            ← All work
-                        </Link>
-                        <span className="label mt-8 block">Early career · Freelance</span>
-                        <h1 className="mt-3 font-serif text-h2 text-head">Dualite</h1>
-                        <p className="mt-3 max-w-[34ch] font-worn text-h1 text-balance text-head">
-                            Illustrations for the marketing team of an AI full-stack tool.
-                        </p>
-                        <div className="mt-8">
-                            <Ticket
-                                kicker="Freelance designer"
-                                text="Dualite is an AI-powered full-stack development tool that turns plain-English prompts or design files into fully functional web and mobile applications."
-                                meta={[
-                                    { k: "My role", v: "Freelance Designer" },
-                                    { k: "Duration", v: "3 months" },
-                                    { k: "Scope", v: "Marketing illustrations" },
-                                ]}
-                            />
-                        </div>
-                        <div className="mt-10">
+                    <CaseHeader
+                        href="/work#early"
+                        label="Early career · Freelance"
+                        title="Dualite"
+                        tagline="Illustrations for the marketing team of an AI full-stack tool."
+                        about="Dualite is an AI-powered full-stack development tool that turns plain-English prompts or design files into fully functional web and mobile applications."
+                        facts={[
+                            { k: "My role", v: "Freelance Designer" },
+                            { k: "Duration", v: "3 months" },
+                            { k: "Scope", v: "Marketing illustrations" },
+                        ]}
+                    >
+                        <div className="mt-10 overflow-hidden rounded-[20px]">
                             <Shot
                                 src="/assets/cases/early-dualite.webp"
                                 w={1800}
@@ -96,11 +84,11 @@ export default function Dualite() {
                                 alt="Dualite Alpha is now launched"
                             />
                         </div>
-                    </header>
+                    </CaseHeader>
                 }
             >
-                <Section id="overview" label="Overview">
-                    <P>All of the illustration that I made for marketing team of Dualite.</P>
+                <Section id="overview" icon="star" headline="Overview">
+                    <Body>All of the illustration that I made for marketing team of Dualite.</Body>
                     <div className="mx-auto w-full max-w-[460px]">
                         <Shot
                             {...d(
@@ -115,8 +103,9 @@ export default function Dualite() {
 
                 <Section
                     id="builder-fridays"
-                    label="Builder Fridays"
-                    title="Episode creatives, in every size."
+                    icon="calendar"
+                    eyebrow="Builder Fridays"
+                    headline="Episode creatives, in every size."
                 >
                     <Shot
                         {...d(
@@ -144,7 +133,12 @@ export default function Dualite() {
                     />
                 </Section>
 
-                <Section id="podcast" label="Design to Dev: The Podcast" title="Podcast covers.">
+                <Section
+                    id="podcast"
+                    icon="mic"
+                    eyebrow="Design to Dev: The Podcast"
+                    headline="Podcast covers."
+                >
                     <Row
                         cols="grid-cols-3"
                         items={[
@@ -165,7 +159,12 @@ export default function Dualite() {
                     />
                 </Section>
 
-                <Section id="posts" label="Social posts" title="Concept to launch, Figma to code.">
+                <Section
+                    id="posts"
+                    icon="heart"
+                    eyebrow="Social posts"
+                    headline="Concept to launch, Figma to code."
+                >
                     <Row
                         items={[
                             d(
@@ -210,8 +209,9 @@ export default function Dualite() {
 
                 <Section
                     id="thumbnails"
-                    label="Video thumbnails"
-                    title="Prompting, generative UI and more."
+                    icon="play"
+                    eyebrow="Video thumbnails"
+                    headline="Prompting, generative UI and more."
                 >
                     {[
                         d("thumb-prompt", 2000, 1233, "How to prompt well?"),
@@ -228,7 +228,12 @@ export default function Dualite() {
                     ))}
                 </Section>
 
-                <Section id="campus" label="Campus collab" title="A birthday gift for BITSians.">
+                <Section
+                    id="campus"
+                    icon="gift"
+                    eyebrow="Campus collab"
+                    headline="A birthday gift for BITSians."
+                >
                     <Row
                         items={[
                             d(
@@ -246,7 +251,12 @@ export default function Dualite() {
                         ]}
                     />
                 </Section>
-                <Section id="demos" label="Product demos" title="Built with alpha.">
+                <Section
+                    id="demos"
+                    icon="computer"
+                    eyebrow="Product demos"
+                    headline="Built with alpha."
+                >
                     {[
                         d("demo-fintech", 1920, 1080, "FinTech app + React Native by alpha itself"),
                         d(
@@ -272,12 +282,7 @@ export default function Dualite() {
                     ].map((p) => (
                         <Shot key={p.src} {...p} />
                     ))}
-                    <Link
-                        href="/work#early"
-                        className="label mt-6 w-fit !text-ink underline-offset-4 hover:underline"
-                    >
-                        ← Back to all work
-                    </Link>
+                    <BackLink href="/work#early" />
                 </Section>
             </CaseStudyFrame>
 

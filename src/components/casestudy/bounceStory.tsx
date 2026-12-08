@@ -1,13 +1,10 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
-// Pieces for the Bounce Daily case study v5 (Qmentis structure). They mirror her Figma frame
-// "Bounce Daily · case study v5" (file eJ4fYjVQ…, page "Case study · web page", frame 1337:10605):
-// a red mono eyebrow + serif headline per section, mono body, soft skeu cards, her composed figures
-// (exported 2× to public/assets/cases/bounce/v5) and decision canvases with a "The call" bar.
+import { Body, Eyebrow } from "./chapter";
+import { TYPE } from "./type";
 
 const FIG = "/assets/cases/bounce/v5";
-// the figures restyled as a Figma file (sections, frame names, selection), exported at 3× into v5/hq
 const HQ: Record<string, [number, number]> = {
     "kyc-spots": [2544, 2345],
     "old-signup": [2688, 1652],
@@ -20,7 +17,6 @@ const HQ: Record<string, [number, number]> = {
     scooter: [2544, 1742],
     "kyc-status": [2544, 1940],
     renewals: [2544, 1728],
-    // the section alone (no grey canvas), shown at its 1× size
     "error-states-v1": [2058, 2934],
     "edge-cases-v1": [2556, 1634],
 };
@@ -46,63 +42,6 @@ const SIZES: Record<string, [number, number]> = {
 const SKEU =
     "bg-[linear-gradient(180deg,#ffffff,#f7f7f7)] shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(0,0,0,0.07),0_1px_2px_rgba(0,0,0,0.05),0_12px_24px_-14px_rgba(40,30,20,0.2)] dark:bg-none dark:bg-surface";
 
-export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
-    return (
-        // a section label like a ticker: a small glowing red dot, then bold mono caps
-        <span
-            className={`flex items-center gap-2.5 font-mono text-[14px] font-bold tracking-[0.14em] text-[#c8553b] uppercase ${className}`}
-        >
-            <span
-                aria-hidden="true"
-                className="size-[7px] shrink-0 rounded-full bg-[#c8553b] shadow-[0_0_0_3px_rgba(200,85,59,0.35)]"
-            />
-            {children}
-        </span>
-    );
-}
-
-export function Body({ children }: { children: ReactNode }) {
-    return (
-        <p className="printed max-w-none text-[16px] leading-[26px] text-pretty text-ink">
-            {children}
-        </p>
-    );
-}
-
-// a top-level section: red eyebrow, serif statement headline, then the story
-export function Section({
-    id,
-    eyebrow,
-    headline,
-    tone = "head",
-    size = "md",
-    children,
-}: {
-    id: string;
-    eyebrow: string;
-    headline: ReactNode;
-    tone?: "head" | "red";
-    size?: "md" | "lg";
-    children: ReactNode;
-}) {
-    return (
-        <section id={id} className="grid min-w-0 scroll-mt-16 gap-5">
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <h2
-                className={`font-serif text-balance ${tone === "red" ? "text-[#c8553b]" : "text-head"} ${
-                    size === "lg"
-                        ? "text-[34px] leading-[1.12] md:text-[46px]"
-                        : "text-[28px] leading-[1.15] md:text-[36px]"
-                }`}
-            >
-                {headline}
-            </h2>
-            {children}
-        </section>
-    );
-}
-
-// one of her figures, as composed in Figma
 export function Fig({
     name,
     alt,
@@ -114,7 +53,6 @@ export function Fig({
     alt: string;
     caption?: string;
     href?: string;
-    // a bare Figma section export (3×): shown no wider than its 1× size, centred, its own corners
     section?: boolean;
 }) {
     const img = (
@@ -138,69 +76,24 @@ export function Fig({
             ) : (
                 img
             )}
-            {caption && (
-                <figcaption className="printed text-[13px] leading-[20px] text-muted-foreground">
-                    {caption}
-                </figcaption>
-            )}
+            {caption && <figcaption className={`printed ${TYPE.body}`}>{caption}</figcaption>}
         </figure>
-    );
-}
-
-export function Tags({ items }: { items: string[] }) {
-    return (
-        <div className="flex flex-wrap gap-2">
-            {items.map((t) => (
-                <span
-                    key={t}
-                    className={`${SKEU} rounded-full px-3.5 py-1.5 font-mono text-[12px] tracking-[0.1em] text-[#c8553b] uppercase`}
-                >
-                    {t}
-                </span>
-            ))}
-        </div>
-    );
-}
-
-// Company / Team / Timeline / Platform, under a hairline
-export function Facts({ items }: { items: { k: string; v: ReactNode; sub?: ReactNode }[] }) {
-    return (
-        <dl className="grid gap-x-10 gap-y-7 border-t border-line pt-7 sm:grid-cols-2">
-            {items.map((i) => (
-                <div key={i.k} className="grid content-start gap-1.5">
-                    <dt className="font-mono text-[12px] tracking-[0.12em] text-muted-foreground uppercase">
-                        {i.k}
-                    </dt>
-                    <dd className="font-serif text-[18px] leading-6 text-head">{i.v}</dd>
-                    {i.sub && (
-                        <dd className="font-serif text-[15px] leading-5 text-muted-foreground">
-                            {i.sub}
-                        </dd>
-                    )}
-                </div>
-            ))}
-        </dl>
     );
 }
 
 export function BigStats({ items }: { items: { n: string; l: string }[] }) {
     return (
-        <div className="grid gap-8 pt-4 sm:grid-cols-2 sm:gap-10">
+        <div className="grid gap-6 py-2 sm:grid-cols-2">
             {items.map((s) => (
                 <div key={s.n} className="grid content-start gap-2">
-                    <span className="font-serif text-[52px] leading-none text-head md:text-[64px]">
-                        {s.n}
-                    </span>
-                    <span className="font-serif text-[17px] leading-6 text-muted-foreground">
-                        {s.l}
-                    </span>
+                    <span className={TYPE.number}>{s.n}</span>
+                    <span className={TYPE.body}>{s.l}</span>
                 </div>
             ))}
         </div>
     );
 }
 
-// small soft cards in two columns: optional red label, serif title, mono line
 const TONES = {
     blue: "bg-[linear-gradient(180deg,#f3f7ff,#e8f0ff)] shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(47,95,179,0.14),0_12px_24px_-14px_rgba(40,30,20,0.2)]",
     amber: "bg-[linear-gradient(180deg,#fffaf0,#fff1d9)] shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(168,106,0,0.14),0_12px_24px_-14px_rgba(40,30,20,0.2)]",
@@ -228,7 +121,6 @@ export function Cards({
                 >
                     {c.k &&
                         (c.icon ? (
-                            // a stronger label: a small tinted icon tile, then bold caps
                             <span className="flex items-center gap-2.5">
                                 <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#fdeeea] shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(200,85,59,0.18)] dark:bg-[#3a2622]">
                                     <c.icon
@@ -236,29 +128,13 @@ export function Cards({
                                         strokeWidth={2}
                                     />
                                 </span>
-                                <span className="font-mono text-[13px] font-bold tracking-[0.14em] text-[#c8553b] uppercase">
-                                    {c.k}
-                                </span>
+                                <span className={TYPE.label}>{c.k}</span>
                             </span>
                         ) : (
-                            <span className="font-mono text-[11px] tracking-[0.14em] text-[#c8553b] uppercase">
-                                {c.k}
-                            </span>
+                            <span className={TYPE.label}>{c.k}</span>
                         ))}
-                    {c.t && (
-                        <span className="font-serif text-[20px] leading-[26px] text-head">
-                            {c.t}
-                        </span>
-                    )}
-                    <span
-                        className={
-                            c.t
-                                ? "printed text-[14px] leading-[22px] text-muted-foreground"
-                                : "printed text-[15px] leading-6 text-ink"
-                        }
-                    >
-                        {c.l}
-                    </span>
+                    {c.t && <span className={TYPE.strong}>{c.t}</span>}
+                    <span className={`printed ${TYPE.body}`}>{c.l}</span>
                 </div>
             ))}
         </div>
@@ -277,26 +153,22 @@ export function RiderCard({
     return (
         <div className="grid gap-4 md:grid-cols-2">
             <div className={`${SKEU} grid content-start gap-3 rounded-[20px] p-7`}>
-                <span className="w-fit rounded-full bg-[#fdeeea] px-3 py-1 font-mono text-[11px] tracking-[0.12em] text-[#c8553b] uppercase">
-                    Primary user
-                </span>
-                <span className="font-serif text-[28px] leading-8 text-head">{title}</span>
+                <span className={TYPE.label}>Primary user</span>
+                <span className={TYPE.heading}>{title}</span>
                 <ul className="grid gap-2">
                     {lines.map((l) => (
-                        <li key={l} className="printed text-[14px] leading-[22px] text-ink">
+                        <li key={l} className={`printed ${TYPE.body}`}>
                             ·&nbsp;&nbsp;{l}
                         </li>
                     ))}
                 </ul>
             </div>
             <div className="grid content-start gap-3 rounded-[20px] bg-[#F8F8F8] p-7 dark:bg-surface">
-                <span className="font-mono text-[12px] tracking-[0.14em] text-muted-foreground uppercase">
-                    At every stage, they ask
-                </span>
+                <span className={TYPE.label}>At every stage, they ask</span>
                 {questions.map((q) => (
                     <span
                         key={q}
-                        className="rounded-[14px] bg-white px-[18px] py-3.5 font-serif text-[20px] text-head ring-1 ring-black/[0.07] dark:bg-bg"
+                        className={`rounded-[14px] bg-white px-4 py-3 ring-1 ring-black/[0.07] dark:bg-bg ${TYPE.strong}`}
                     >
                         {q}
                     </span>
@@ -306,7 +178,6 @@ export function RiderCard({
     );
 }
 
-// one part of the solution walk-through
 export function Solution({
     id,
     label,
@@ -325,18 +196,17 @@ export function Solution({
     figure?: ReactNode;
 }) {
     return (
-        <div id={id} className="grid min-w-0 scroll-mt-16 gap-3.5 pt-9">
-            <Eyebrow>{label}</Eyebrow>
-            <h3 className="font-serif text-[24px] leading-[1.2] text-head md:text-[28px]">
-                {title}
-            </h3>
-            <Body>{children}</Body>
+        <div id={id} className="grid min-w-0 scroll-mt-12 gap-4 pt-10">
+            <div className="grid gap-2">
+                <Eyebrow className="!text-[var(--cs-text)]">{label}</Eyebrow>
+                <h3 className={TYPE.heading}>{title}</h3>
+                <Body>{children}</Body>
+            </div>
             {figure ?? <Fig name={fig} alt={alt} />}
         </div>
     );
 }
 
-// a design decision: number, title, principle, why, then her figure on a canvas with "The call"
 export function Decision({
     id,
     n,
@@ -356,22 +226,18 @@ export function Decision({
     children: ReactNode;
     fig?: string;
     alt?: string;
-    // a live figure (e.g. the hub merge) instead of an image
     figure?: ReactNode;
-    // a second container under the figure (e.g. the flow as screens)
     extra?: ReactNode;
     call: ReactNode;
 }) {
     return (
-        <div id={id} className="grid min-w-0 scroll-mt-16 gap-4">
-            <Eyebrow>Design decision #{n}</Eyebrow>
-            <h3 className="font-serif text-[28px] leading-[1.18] text-head md:text-[32px]">
-                {title}
-            </h3>
-            <p className="font-serif text-[19px] leading-7 text-muted-foreground italic md:text-[21px]">
-                {principle}
-            </p>
-            <Body>{children}</Body>
+        <div id={id} className="grid min-w-0 scroll-mt-12 gap-4">
+            <div className="grid gap-2">
+                <Eyebrow className="!text-[var(--cs-text)]">Design decision #{n}</Eyebrow>
+                <h3 className={TYPE.heading}>{title}</h3>
+                <p className={TYPE.strong}>{principle}</p>
+                <Body>{children}</Body>
+            </div>
             <div className="grid gap-4">
                 {figure ?? (
                     <Image
@@ -388,64 +254,14 @@ export function Decision({
                 <div
                     className={`${SKEU} flex flex-col gap-2 rounded-[14px] px-5 py-4 sm:flex-row sm:gap-4`}
                 >
-                    <span className="shrink-0 pt-0.5 font-mono text-[12px] tracking-[0.14em] text-[#c8553b] uppercase">
-                        The call
-                    </span>
-                    <span className="printed text-[15px] leading-6 text-ink">{call}</span>
+                    <span className={`shrink-0 pt-0.5 ${TYPE.label}`}>The call</span>
+                    <span className={`printed ${TYPE.body}`}>{call}</span>
                 </div>
             </div>
         </div>
     );
 }
 
-export function Chips({ items }: { items: string[] }) {
-    return (
-        <div className="flex flex-wrap gap-2">
-            {items.map((c) => (
-                <span
-                    key={c}
-                    className={`${SKEU} rounded-full px-3.5 py-2 font-mono text-[13px] text-ink`}
-                >
-                    {c}
-                </span>
-            ))}
-        </div>
-    );
-}
-
-export function QuoteCard({ children, by }: { children: ReactNode; by: string }) {
-    return (
-        <figure className="grid gap-[18px] rounded-[24px] bg-[#f3d6cc] px-6 py-8 sm:px-10 sm:pt-10 sm:pb-9 dark:bg-[#3a2622]">
-            <blockquote className="font-serif text-[21px] leading-[1.35] text-pretty text-head md:text-[26px]">
-                “{children}”
-            </blockquote>
-            <figcaption className="font-mono text-[12px] tracking-[0.14em] text-ink uppercase">
-                {by}
-            </figcaption>
-        </figure>
-    );
-}
-
-// numbered takeaways in two columns, each under a hairline
-export function Takeaways({ items }: { items: [string, string][] }) {
-    return (
-        <ol className="grid gap-x-8 sm:grid-cols-2">
-            {items.map(([a, b], i) => (
-                <li key={a} className="grid content-start gap-2 border-t border-line pt-5 pb-6">
-                    <span className="font-mono text-[12px] tracking-[0.1em] text-muted-foreground">
-                        {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-serif text-[20px] leading-[26px] text-head">{a}</span>
-                    <span className="printed text-[14px] leading-[22px] text-muted-foreground">
-                        {b}
-                    </span>
-                </li>
-            ))}
-        </ol>
-    );
-}
-
-// "Live on Google Play" as a quiet text link with the Play logo, for the Platform fact
 export function PlayLink() {
     return (
         <a
@@ -468,8 +284,6 @@ export function PlayLink() {
     );
 }
 
-// the whole old journey vs the new one, as a Figma canvas: an "Old app" and a green "New app" section, each step a small
-// frame with its screen count, blue prototype arrows between them, and New / Moved here / Removed tags (Figma v5, The big move)
 type Kind = "kept" | "removed" | "new" | "moved";
 const KIND: Record<Kind, { stroke: string; tag?: [string, string] }> = {
     kept: { stroke: "#dcdcdc" },
@@ -600,11 +414,7 @@ export function FlowCompare({ caption }: { caption?: string }) {
                     ))}
                 </div>
             </div>
-            {caption && (
-                <figcaption className="printed text-[13px] leading-[20px] text-muted-foreground">
-                    {caption}
-                </figcaption>
-            )}
+            {caption && <figcaption className={`printed ${TYPE.body}`}>{caption}</figcaption>}
         </figure>
     );
 }

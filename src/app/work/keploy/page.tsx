@@ -1,14 +1,15 @@
 import { type LucideIcon, Megaphone, PenTool, Share2, Users } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 
-import { CaseStudyFrame, P, Section, type TocItem } from "@/components/casestudy/Margin";
+import { BackLink, Body, CaseHeader, Section, Sub } from "@/components/casestudy/chapter";
+import { CaseStudyFrame, type TocItem } from "@/components/casestudy/Margin";
 import { Mark } from "@/components/casestudy/Mark";
-import { Ticket } from "@/components/casestudy/pieces";
 import { Testimonial } from "@/components/casestudy/Testimonial";
+import { TYPE } from "@/components/casestudy/type";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+import { ToolList } from "@/components/Tools";
 
 export const metadata: Metadata = {
     title: "Keploy · Sanskriti",
@@ -27,13 +28,53 @@ const k = (name: string, w: number, h: number, alt: string): Img => ({
 const TOC: TocItem[] = [
     { id: "about", label: "Working for Keploy" },
     { id: "worked-on", label: "What I worked on" },
-    { id: "product", label: "Product design" },
-    { id: "illustrations", label: "Custom illustrations" },
-    { id: "website", label: "Website illustrations" },
-    { id: "email", label: "E-mail graphics" },
-    { id: "marketing", label: "Marketing graphics" },
+    {
+        id: "product",
+        label: "Product design",
+        sub: [
+            { id: "vscode", label: "#1 VS Code screens" },
+            { id: "signup", label: "#2 Sign-up screen" },
+        ],
+    },
+    {
+        id: "illustrations",
+        label: "Custom illustrations",
+        sub: [
+            { id: "card-art", label: "#1 Card illustrations" },
+            { id: "sketches", label: "#2 Initial sketches" },
+            { id: "ideation-1", label: "#3 First ideation" },
+            { id: "ideation-2", label: "#4 Second ideation" },
+            { id: "final", label: "#5 Final ideations" },
+        ],
+    },
+    {
+        id: "website",
+        label: "Website illustrations",
+        sub: [
+            { id: "bento", label: "#1 For bento sections" },
+            { id: "other-sections", label: "#2 For other sections" },
+            { id: "graphics", label: "#3 The graphics" },
+        ],
+    },
+    {
+        id: "email",
+        label: "E-mail graphics",
+        sub: [
+            { id: "email-banners", label: "#1 E-mail banners" },
+            { id: "email-flyers", label: "#2 E-mail flyers" },
+        ],
+    },
+    {
+        id: "marketing",
+        label: "Marketing graphics",
+        sub: [
+            { id: "pitch-deck", label: "#1 Pitch deck for clients" },
+            { id: "web-ads", label: "#2 Website ads" },
+            { id: "linkedin-ads", label: "#3 LinkedIn ads" },
+        ],
+    },
     { id: "social", label: "Social media assets" },
-    { id: "vectors", label: "Other vector illustrations" },
+    { id: "vectors", label: "Other vectors" },
     { id: "words", label: "Kind words" },
 ];
 
@@ -68,22 +109,6 @@ const WORKED_ON: [string, string[]][] = [
             "Built design templates to streamline future assets.",
         ],
     ],
-];
-
-const TOOLS = [
-    {
-        name: "Adobe Illustrator",
-        logo: "/assets/tools/illustrator.svg",
-        w: 240,
-        h: 234,
-    },
-    {
-        name: "Adobe Photoshop",
-        logo: "/assets/tools/photoshop.svg",
-        w: 240,
-        h: 234,
-    },
-    { name: "Figma", logo: "/assets/tools/figma.svg", w: 200, h: 300 },
 ];
 
 const SKETCH_NOTES: [string, string, string][] = [
@@ -190,10 +215,6 @@ function Grid({ items, cols = "sm:grid-cols-2" }: { items: Img[]; cols?: string 
     );
 }
 
-function Sub({ children }: { children: React.ReactNode }) {
-    return <h3 className="mt-4 font-serif text-h1m text-head">{children}</h3>;
-}
-
 export default function Keploy() {
     return (
         <div
@@ -204,62 +225,35 @@ export default function Keploy() {
                     "--marker-height": "13px",
                 } as React.CSSProperties
             }
-            className="w-full [&_article>section>.label:first-child]:flex [&_article>section>.label:first-child]:items-center [&_article>section>.label:first-child]:gap-2.5 [&_article>section>.label:first-child]:font-mono [&_article>section>.label:first-child]:!text-[14px] [&_article>section>.label:first-child]:font-bold [&_article>section>.label:first-child]:!tracking-[0.14em] [&_article>section>.label:first-child]:!text-(--cs-accent) [&_article>section>.label:first-child]:before:content-[''] [&_article>section>.label:first-child]:before:size-[7px] [&_article>section>.label:first-child]:before:shrink-0 [&_article>section>.label:first-child]:before:rounded-full [&_article>section>.label:first-child]:before:bg-(--cs-accent) [&_article>section>.label:first-child]:before:shadow-[0_0_0_3px_color-mix(in_srgb,var(--cs-accent)_35%,transparent)] [&_nav[aria-label=Contents]]:font-serif [&_nav[aria-label=Contents]_.label]:text-[15px] [&_nav[aria-label=Contents]_.label]:tracking-normal [&_nav[aria-label=Contents]_.label]:normal-case [&_nav[aria-label=Contents]_a]:text-[15px]"
+            className="w-full"
         >
             <div className="mx-auto max-w-[826px] px-6">
                 <Nav />
             </div>
 
             <CaseStudyFrame
-                layout="sheet"
                 accent="#F8904A"
+                accentText="#C2560C"
                 toc={TOC}
+                back={{ href: "/work#early", label: "Work", current: "Keploy" }}
                 header={
-                    <header>
-                        <Link
-                            href="/work#early"
-                            className="label !text-ink underline-offset-4 hover:underline"
-                        >
-                            ← All work
-                        </Link>
-                        <span className="label mt-8 block">Early career · Freelance</span>
-                        <h1 className="mt-3 font-serif text-h2 text-head">Keploy</h1>
-                        <p className="mt-3 max-w-[34ch] font-worn text-h1 text-balance text-head">
-                            Open-source test case generation for developers.
-                        </p>
-                        <div className="mt-8">
-                            <Ticket
-                                kicker="Product and visual designer"
-                                text="Keploy is an open-source end-to-end test case generation platform that allows developers to generate tests straight from their API calls, without writing them manually."
-                                meta={[
-                                    { k: "My role", v: "Product and visual designer" },
-                                    { k: "Duration", v: "3 months" },
-                                    { k: "Scope", v: "Product, marketing, social, brand" },
-                                ]}
-                            />
-                        </div>
-                        <div className="mt-8">
-                            <span className="label">Tools I used day to day</span>
-                            <ul className="mt-3 flex flex-wrap gap-3">
-                                {TOOLS.map((t) => (
-                                    <li
-                                        key={t.name}
-                                        className="skeu flex items-center gap-2.5 rounded-full py-2 pr-4 pl-2.5"
-                                    >
-                                        <Image
-                                            src={t.logo}
-                                            alt=""
-                                            width={t.w}
-                                            height={t.h}
-                                            unoptimized
-                                            className="h-6 w-auto"
-                                        />
-                                        <span className="text-sm text-head">{t.name}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                        <div className="mt-10">
+                    <CaseHeader
+                        href="/work#early"
+                        label="Early career · Freelance"
+                        title="Keploy"
+                        tagline="Open-source test case generation for developers."
+                        about="Keploy is an open-source end-to-end test case generation platform that allows developers to generate tests straight from their API calls, without writing them manually."
+                        facts={[
+                            { k: "My role", v: "Product and visual designer" },
+                            { k: "Duration", v: "3 months" },
+                            { k: "Scope", v: "Product, marketing, social, brand" },
+                            {
+                                k: "Tools",
+                                v: <ToolList tools={["illustrator", "photoshop", "figma"]} />,
+                            },
+                        ]}
+                    >
+                        <div className="mt-10 overflow-hidden rounded-[20px]">
                             <Shot
                                 src="/assets/cases/early-keploy.webp"
                                 w={1800}
@@ -267,23 +261,24 @@ export default function Keploy() {
                                 alt="Keploy work at a glance"
                             />
                         </div>
-                    </header>
+                    </CaseHeader>
                 }
             >
                 <Section
                     id="about"
-                    label="Working for Keploy"
-                    title="Built for speed, reliability, and a seamless developer experience."
+                    icon="computer"
+                    eyebrow="Working for Keploy"
+                    headline="Built for speed, reliability, and a seamless developer experience."
                 >
-                    <P>
+                    <Body>
                         Keploy is an open-source end-to-end test case generation platform that
                         allows developers to generate tests straight from their API calls, without
                         writing them manually. It&apos;s built for speed, reliability, and making
                         testing a seamless part of the developer experience.
-                    </P>
+                    </Body>
                     <div className="skeu rounded-2xl p-6">
                         <span className="label">Overall challenges</span>
-                        <p className="printed mt-3 text-sm leading-relaxed">
+                        <p className={`printed mt-3 ${TYPE.body}`}>
                             Designing for developer-facing tools was{" "}
                             <Mark type="marker">no easy feat</Mark>.{" "}
                             <span className="text-[#F8904A]">
@@ -304,7 +299,7 @@ export default function Keploy() {
                                 is about.
                             </span>
                         </p>
-                        <p className="printed mt-3 text-sm leading-relaxed">
+                        <p className={`printed mt-3 ${TYPE.body}`}>
                             Understanding technical workflows and translating them into intuitive,
                             visually engaging interfaces{" "}
                             <Mark type="marker">pushed me out of my comfort zone</Mark>, but in the
@@ -319,17 +314,18 @@ export default function Keploy() {
 
                 <Section
                     id="worked-on"
-                    label="What I worked on"
-                    title="Product, marketing, social and brand."
+                    icon="form"
+                    eyebrow="What I worked on"
+                    headline="Product, marketing, social and brand."
                 >
                     <ul className="grid gap-4 sm:grid-cols-2">
                         {WORKED_ON.map(([head, items]) => (
                             <li key={head} className="skeu rounded-2xl p-5">
                                 <span className="flex items-center gap-3">
                                     <WorkIcon head={head} />
-                                    <span className="font-serif text-h1m text-head">{head}</span>
+                                    <span className={TYPE.heading}>{head}</span>
                                 </span>
-                                <ul className="printed mt-3 grid gap-1.5 text-sm leading-relaxed">
+                                <ul className={`printed mt-3 grid gap-1.5 ${TYPE.body}`}>
                                     {items.map((t) => (
                                         <li key={t} className="flex gap-2">
                                             <span aria-hidden="true" className="text-[#e8833a]">
@@ -344,7 +340,12 @@ export default function Keploy() {
                     </ul>
                 </Section>
 
-                <Section id="product" label="Product design" title="VS Code extension and sign-up.">
+                <Section
+                    id="product"
+                    icon="browser"
+                    eyebrow="Product design"
+                    headline="VS Code extension and sign-up."
+                >
                     <div className="max-w-[560px]">
                         <Shot
                             {...k(
@@ -355,216 +356,269 @@ export default function Keploy() {
                             )}
                         />
                     </div>
-                    <Sub>VS Code screens · dark mode + light mode</Sub>
-                    <Shot {...k("vscode-1", 1348, 708, "Keploy VS Code extension, dark mode")} />
-                    <Grid
-                        items={[
-                            k("vscode-2", 1337, 708, "Keploy VS Code extension, dark mode"),
-                            k("vscode-3", 1337, 708, "Keploy VS Code extension, light mode"),
-                        ]}
-                    />
-                    <Sub>Sign-up screen</Sub>
-                    <Shot {...k("signup", 1315, 750, "Welcome to Keploy Console sign-up screen")} />
+                    <Sub id="vscode" title="VS Code screens · dark mode + light mode">
+                        <Shot
+                            {...k("vscode-1", 1348, 708, "Keploy VS Code extension, dark mode")}
+                        />
+                        <Grid
+                            items={[
+                                k("vscode-2", 1337, 708, "Keploy VS Code extension, dark mode"),
+                                k("vscode-3", 1337, 708, "Keploy VS Code extension, light mode"),
+                            ]}
+                        />
+                    </Sub>
+                    <Sub id="signup" title="Sign-up screen">
+                        <Shot
+                            {...k("signup", 1315, 750, "Welcome to Keploy Console sign-up screen")}
+                        />
+                    </Sub>
                 </Section>
 
                 <Section
                     id="illustrations"
-                    label="Custom illustrations"
-                    title="Technical accuracy, visual clarity."
+                    icon="pencil"
+                    eyebrow="Custom illustrations"
+                    headline="Technical accuracy, visual clarity."
                 >
-                    <P>
+                    <Body>
                         <strong className="font-normal text-head [-webkit-text-stroke:0.45px_currentColor]">
                             One of the most challenging yet rewarding tasks was crafting custom
                             illustrations for the website.
                         </strong>
-                    </P>
-                    <P>
+                    </Body>
+                    <Body>
                         Designing for Keploy, a developer-focused tool, meant I had to strike{" "}
                         <Mark type="marker">
                             the right balance between technical accuracy and visual clarity
                         </Mark>
                         , all while ensuring the illustrations aligned with our brand aesthetics and
                         tone.
-                    </P>
-                    <Sub>Card illustrations</Sub>
-                    <Shot
-                        {...k(
-                            "card-illustrations",
-                            1179,
-                            837,
-                            "Card illustrations: Ease your testing journey",
-                        )}
-                    />
-
-                    <Sub>Initial sketches</Sub>
-                    <div className="grid items-start gap-4 sm:grid-cols-2">
-                        {[
-                            k("sketch-1", 401, 161, "Sketch: API testing"),
-                            k("sketch-2", 401, 164, "Sketch: API testing"),
-                            k("sketch-3", 359, 204, "Sketch: Unit testing"),
-                            k("sketch-4", 339, 204, "Sketch: Integration testing"),
-                        ].map((s, i) => (
-                            <figure key={s.src} className="grid gap-2">
-                                <Shot {...s} />
-                                <figcaption className="printed text-sm leading-relaxed">
-                                    <strong className="font-normal text-head">
-                                        {SKETCH_NOTES[i][0]}:
-                                    </strong>{" "}
-                                    <MarkedNote
-                                        note={SKETCH_NOTES[i][1]}
-                                        mark={SKETCH_NOTES[i][2]}
-                                    />
-                                </figcaption>
-                            </figure>
-                        ))}
-                    </div>
-
-                    <Sub>First ideation</Sub>
-                    <Grid
-                        cols="grid-cols-1 sm:grid-cols-3"
-                        items={[
-                            k("idea-a", 417, 311, "First ideation"),
-                            k("idea-b", 417, 311, "First ideation"),
-                            k("idea-c", 417, 311, "First ideation"),
-                        ]}
-                    />
-                    <Sub>Second ideation</Sub>
-                    <Grid
-                        cols="grid-cols-1 sm:grid-cols-3"
-                        items={[
-                            k("idea2-api", 422, 315, "Second ideation: API testing"),
-                            k("idea2-unit", 422, 315, "Second ideation: Unit testing"),
-                            k(
-                                "idea2-integration",
-                                422,
-                                315,
-                                "Second ideation: Integration testing",
-                            ),
-                        ]}
-                    />
-                    <Sub>Final ideations</Sub>
-                    <Shot {...k("final-api", 2054, 2368, "Final: API testing")} />
-                    <Shot {...k("final-unit", 2054, 2368, "Final: Unit testing")} />
-                    <Shot {...k("final-integration", 2054, 2276, "Final: Integration testing")} />
+                    </Body>
+                    <Sub id="card-art" title="Card illustrations">
+                        <Shot
+                            {...k(
+                                "card-illustrations",
+                                1179,
+                                837,
+                                "Card illustrations: Ease your testing journey",
+                            )}
+                        />
+                    </Sub>
+                    <Sub id="sketches" title="Initial sketches">
+                        <div className="grid items-start gap-4 sm:grid-cols-2">
+                            {[
+                                k("sketch-1", 401, 161, "Sketch: API testing"),
+                                k("sketch-2", 401, 164, "Sketch: API testing"),
+                                k("sketch-3", 359, 204, "Sketch: Unit testing"),
+                                k("sketch-4", 339, 204, "Sketch: Integration testing"),
+                            ].map((s, i) => (
+                                <figure key={s.src} className="grid gap-2">
+                                    <Shot {...s} />
+                                    <figcaption className={`printed ${TYPE.body}`}>
+                                        <strong className="font-normal text-head">
+                                            {SKETCH_NOTES[i][0]}:
+                                        </strong>{" "}
+                                        <MarkedNote
+                                            note={SKETCH_NOTES[i][1]}
+                                            mark={SKETCH_NOTES[i][2]}
+                                        />
+                                    </figcaption>
+                                </figure>
+                            ))}
+                        </div>
+                    </Sub>
+                    <Sub id="ideation-1" title="First ideation">
+                        <Grid
+                            cols="grid-cols-1 sm:grid-cols-3"
+                            items={[
+                                k("idea-a", 417, 311, "First ideation"),
+                                k("idea-b", 417, 311, "First ideation"),
+                                k("idea-c", 417, 311, "First ideation"),
+                            ]}
+                        />
+                    </Sub>
+                    <Sub id="ideation-2" title="Second ideation">
+                        <Grid
+                            cols="grid-cols-1 sm:grid-cols-3"
+                            items={[
+                                k("idea2-api", 422, 315, "Second ideation: API testing"),
+                                k("idea2-unit", 422, 315, "Second ideation: Unit testing"),
+                                k(
+                                    "idea2-integration",
+                                    422,
+                                    315,
+                                    "Second ideation: Integration testing",
+                                ),
+                            ]}
+                        />
+                    </Sub>
+                    <Sub id="final" title="Final ideations">
+                        <Shot {...k("final-api", 2054, 2368, "Final: API testing")} />
+                        <Shot {...k("final-unit", 2054, 2368, "Final: Unit testing")} />
+                        <Shot
+                            {...k("final-integration", 2054, 2276, "Final: Integration testing")}
+                        />
+                    </Sub>
                 </Section>
 
                 <Section
                     id="website"
-                    label="Other website illustrations"
-                    title="For bento sections and beyond."
+                    icon="picture"
+                    eyebrow="Other website illustrations"
+                    headline="For bento sections and beyond."
                 >
-                    <Sub>For bento sections</Sub>
-                    <Shot
-                        {...k(
-                            "web-1",
-                            1189,
-                            966,
-                            "Bento section: trusted, secure, community-driven",
-                        )}
-                    />
-                    <Shot {...k("web-2", 1190, 371, "Graphic: security and compliance badges")} />
-                    <Shot {...k("web-bento", 1191, 894, "Graphic: Keploy trending on GitHub")} />
-                    <Shot {...k("web-other", 1143, 571, "Graphic: programs and recognitions")} />
-                    <Sub>For other sections</Sub>
-                    <Shot
-                        {...k(
-                            "web-3",
-                            1148,
-                            604,
-                            "Section: Confident. Scalable. Reliable. Testing with AI for all scenarios",
-                        )}
-                    />
-                    <Sub>The graphics</Sub>
-                    <Shot
-                        {...k(
-                            "graphic-1",
-                            1325,
-                            939,
-                            "Section illustration: Keploy test agent in a pull request",
-                        )}
-                    />
-                    <Shot
-                        {...k(
-                            "graphic-2",
-                            1324,
-                            943,
-                            "Section illustration: Keploy test dashboard",
-                        )}
-                    />
-                    <Shot
-                        {...k(
-                            "graphic-3",
-                            1325,
-                            899,
-                            "Section illustration: Keploy coverage analytics",
-                        )}
-                    />
+                    <Sub id="bento" title="For bento sections">
+                        <Shot
+                            {...k(
+                                "web-1",
+                                1189,
+                                966,
+                                "Bento section: trusted, secure, community-driven",
+                            )}
+                        />
+                        <Shot
+                            {...k("web-2", 1190, 371, "Graphic: security and compliance badges")}
+                        />
+                        <Shot
+                            {...k("web-bento", 1191, 894, "Graphic: Keploy trending on GitHub")}
+                        />
+                        <Shot
+                            {...k("web-other", 1143, 571, "Graphic: programs and recognitions")}
+                        />
+                    </Sub>
+                    <Sub id="other-sections" title="For other sections">
+                        <Shot
+                            {...k(
+                                "web-3",
+                                1148,
+                                604,
+                                "Section: Confident. Scalable. Reliable. Testing with AI for all scenarios",
+                            )}
+                        />
+                    </Sub>
+                    <Sub id="graphics" title="The graphics">
+                        <Shot
+                            {...k(
+                                "graphic-1",
+                                1325,
+                                939,
+                                "Section illustration: Keploy test agent in a pull request",
+                            )}
+                        />
+                        <Shot
+                            {...k(
+                                "graphic-2",
+                                1324,
+                                943,
+                                "Section illustration: Keploy test dashboard",
+                            )}
+                        />
+                        <Shot
+                            {...k(
+                                "graphic-3",
+                                1325,
+                                899,
+                                "Section illustration: Keploy coverage analytics",
+                            )}
+                        />
+                    </Sub>
                 </Section>
 
-                <Section id="email" label="E-mail graphics" title="Banners and flyers.">
-                    <Sub>E-mail banners</Sub>
-                    <Shot
-                        {...k(
-                            "email-banner-1",
-                            1308,
-                            347,
-                            "E-mail banner: Record & mock live traffic",
-                        )}
-                    />
-                    <Shot
-                        {...k(
-                            "email-banner-2",
-                            1308,
-                            347,
-                            "E-mail banner: Record & mock live traffic",
-                        )}
-                    />
-                    <Sub>E-mail flyers</Sub>
-                    <Grid
-                        items={[
-                            k("email-flyer-1", 642, 1161, "E-mail flyer: You're out of credits"),
-                            k("email-flyer-2", 643, 681, "E-mail flyer: Credits added"),
-                        ]}
-                    />
+                <Section
+                    id="email"
+                    icon="envelope"
+                    eyebrow="E-mail graphics"
+                    headline="Banners and flyers."
+                >
+                    <Sub id="email-banners" title="E-mail banners">
+                        <Shot
+                            {...k(
+                                "email-banner-1",
+                                1308,
+                                347,
+                                "E-mail banner: Record & mock live traffic",
+                            )}
+                        />
+                        <Shot
+                            {...k(
+                                "email-banner-2",
+                                1308,
+                                347,
+                                "E-mail banner: Record & mock live traffic",
+                            )}
+                        />
+                    </Sub>
+                    <Sub id="email-flyers" title="E-mail flyers">
+                        <Grid
+                            items={[
+                                k(
+                                    "email-flyer-1",
+                                    642,
+                                    1161,
+                                    "E-mail flyer: You're out of credits",
+                                ),
+                                k("email-flyer-2", 643, 681, "E-mail flyer: Credits added"),
+                            ]}
+                        />
+                    </Sub>
                 </Section>
 
                 <Section
                     id="marketing"
-                    label="Marketing graphics"
-                    title="Pitch decks and advertisements."
+                    icon="megaphone"
+                    eyebrow="Marketing graphics"
+                    headline="Pitch decks and advertisements."
                 >
-                    <Sub>Pitch deck for clients</Sub>
-                    <Shot
-                        {...k(
-                            "pitch-deck",
-                            1344,
-                            866,
-                            "Pitch deck for clients (confidential, blurred)",
-                        )}
-                        caption="Confidential 🔐"
-                    />
-                    <Sub>Website advertisements</Sub>
-                    <Grid
-                        items={[
-                            k("web-ad-light", 1278, 2342, "Website ad: Get to 90% coverage fast"),
-                            k(
-                                "web-ad-dark",
-                                1306,
-                                2340,
-                                "Website ad: 90% coverage, zero manual effort",
-                            ),
-                        ]}
-                    />
-                    <Sub>LinkedIn advertisements</Sub>
-                    <Grid
-                        items={[
-                            k("linkedin-1", 1273, 1273, "LinkedIn ad: 100+ working API tests"),
-                            k("linkedin-2", 1271, 1271, "LinkedIn ad: Get to 90% coverage fast"),
-                        ]}
-                    />
+                    <Sub id="pitch-deck" title="Pitch deck for clients">
+                        <Shot
+                            {...k(
+                                "pitch-deck",
+                                1344,
+                                866,
+                                "Pitch deck for clients (confidential, blurred)",
+                            )}
+                            caption="Confidential 🔐"
+                        />
+                    </Sub>
+                    <Sub id="web-ads" title="Website advertisements">
+                        <Grid
+                            items={[
+                                k(
+                                    "web-ad-light",
+                                    1278,
+                                    2342,
+                                    "Website ad: Get to 90% coverage fast",
+                                ),
+                                k(
+                                    "web-ad-dark",
+                                    1306,
+                                    2340,
+                                    "Website ad: 90% coverage, zero manual effort",
+                                ),
+                            ]}
+                        />
+                    </Sub>
+                    <Sub id="linkedin-ads" title="LinkedIn advertisements">
+                        <Grid
+                            items={[
+                                k("linkedin-1", 1273, 1273, "LinkedIn ad: 100+ working API tests"),
+                                k(
+                                    "linkedin-2",
+                                    1271,
+                                    1271,
+                                    "LinkedIn ad: Get to 90% coverage fast",
+                                ),
+                            ]}
+                        />
+                    </Sub>
                 </Section>
 
-                <Section id="social" label="Social media assets" title="Community milestones.">
+                <Section
+                    id="social"
+                    icon="heart"
+                    eyebrow="Social media assets"
+                    headline="Community milestones."
+                >
                     <Grid
                         items={[
                             k("social-1", 1263, 747, "VS Code extension crossed 255K+ installs"),
@@ -585,7 +639,7 @@ export default function Keploy() {
                     <Shot {...k("social-5", 1257, 707, "Keploy picked up G2 Spring 2025 badges")} />
                 </Section>
 
-                <Section id="vectors" label="Other vector illustrations">
+                <Section id="vectors" icon="palette" headline="Other vector illustrations">
                     <Grid
                         items={[
                             k("vector-2", 759, 629, "Vector: Keploy savings"),
@@ -594,7 +648,7 @@ export default function Keploy() {
                     />
                 </Section>
 
-                <Section id="words" label="Kind words">
+                <Section id="words" icon="speech" headline="Kind words">
                     <Testimonial
                         pull={
                             <>
@@ -620,12 +674,7 @@ export default function Keploy() {
                         product mindset, collaborates seamlessly with engineering, and takes
                         feedback exceptionally well.
                     </Testimonial>
-                    <Link
-                        href="/work#early"
-                        className="label mt-6 w-fit !text-ink underline-offset-4 hover:underline"
-                    >
-                        ← Back to all work
-                    </Link>
+                    <BackLink href="/work#early" />
                 </Section>
             </CaseStudyFrame>
 

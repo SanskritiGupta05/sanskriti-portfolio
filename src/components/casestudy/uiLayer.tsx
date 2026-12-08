@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { TYPE } from "./type";
+
 const ILL = "/assets/cases/bounce/v5/ill";
 const RED = "#c8553b";
 
@@ -53,9 +55,7 @@ export function UiBento() {
                     <Ill k="not-in-city" className="max-h-[260px] w-auto" />
                 </div>
                 <div>
-                    <p className="font-serif text-[19px] leading-tight text-head">
-                        Every state gets a picture
-                    </p>
+                    <p className={TYPE.strong}>Every state gets a picture</p>
                     <p className="mt-1 text-[12px] leading-snug text-muted-foreground">
                         So riders who read little still know what happened.
                     </p>
@@ -87,15 +87,12 @@ export function TakeStatements({ items }: { items: { a: string; key: string; b: 
                 return (
                     <li
                         key={a}
-                        className="grid gap-2 border-t border-line py-6 md:grid-cols-[44px_1.25fr_1fr] md:gap-6"
+                        className="grid gap-2 border-t border-line py-4 md:grid-cols-[24px_1fr_1.25fr] md:gap-6"
                     >
-                        <span
-                            className="grid size-8 place-items-center rounded-full text-[12px] font-semibold text-white"
-                            style={{ background: RED }}
-                        >
-                            {i + 1}
+                        <span className={`pt-0.5 ${TYPE.label}`}>
+                            {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span className="font-serif text-[22px] leading-[1.25] text-head md:text-[24px]">
+                        <span className={TYPE.strong}>
                             {at >= 0 ? (
                                 <>
                                     {a.slice(0, at)}
@@ -106,9 +103,7 @@ export function TakeStatements({ items }: { items: { a: string; key: string; b: 
                                 a
                             )}
                         </span>
-                        <span className="printed text-[13.5px] leading-relaxed text-muted-foreground md:pt-1.5">
-                            {b}
-                        </span>
+                        <span className={`printed ${TYPE.body}`}>{b}</span>
                     </li>
                 );
             })}

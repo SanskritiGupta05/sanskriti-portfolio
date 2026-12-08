@@ -319,7 +319,7 @@ const SPRITES = {
 
 export type PixelName = keyof typeof SPRITES;
 
-function shapes(rows: string[], only?: number[]) {
+export function shapes(rows: string[], only?: number[]) {
     const byColor = new Map<string, string>();
     rows.forEach((row, y) => {
         if (only && !only.includes(y)) return;

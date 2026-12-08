@@ -309,12 +309,7 @@ export function OffScreen() {
                             </p>
                         </Torn>
                         <div className="ending">
-                            <SakuraButtonLink
-                                href="/playground"
-                                tone="paper"
-                                finish="raised"
-                                arrow="up-right"
-                            >
+                            <SakuraButtonLink href="/playground" tone="paper" finish="raised">
                                 Take a look at what I&apos;m making
                             </SakuraButtonLink>
                             <p>

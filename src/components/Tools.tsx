@@ -35,22 +35,16 @@ function Logo({ id, className }: { id: ToolId; className: string }) {
     );
 }
 
-export function ToolRow({ tools, label = "Tools I used" }: { tools: ToolId[]; label?: string }) {
+export function ToolList({ tools }: { tools: ToolId[] }) {
     return (
-        <div>
-            <span className="label">{label}</span>
-            <ul className="mt-3 flex flex-wrap gap-3">
-                {tools.map((id) => (
-                    <li
-                        key={id}
-                        className="skeu flex items-center gap-2.5 rounded-full py-2 pr-4 pl-2.5"
-                    >
-                        <Logo id={id} className="h-6 w-auto" />
-                        <span className="text-sm text-head">{TOOLS[id].name}</span>
-                    </li>
-                ))}
-            </ul>
-        </div>
+        <span className="flex flex-wrap gap-x-4 gap-y-1.5">
+            {tools.map((id) => (
+                <span key={id} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <Logo id={id} className="h-4 w-auto" />
+                    {TOOLS[id].name}
+                </span>
+            ))}
+        </span>
     );
 }
 

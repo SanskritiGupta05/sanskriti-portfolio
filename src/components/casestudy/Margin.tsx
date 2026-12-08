@@ -3,10 +3,13 @@
 import { motion, type MotionValue, useScroll } from "motion/react";
 import { Figtree } from "next/font/google";
 import Image from "next/image";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { Paperclip } from "@/components/PaperStack";
 import { revealOnScroll } from "@/components/Reveal";
+
+import { Folder, PaperEdge } from "./Folder";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-read", display: "swap" });
 
@@ -92,20 +95,125 @@ function BackToTop({
     );
 }
 
+function BracketNav({
+    toc,
+    active,
+    activeSub,
+    back,
+}: {
+    toc: TocItem[];
+    active?: string;
+    activeSub?: string;
+    back: { href: string; label: string; current: string };
+}) {
+    const list = useRef<HTMLOListElement>(null);
+    const tops = useRef<number[]>([]);
+
+    useLayoutEffect(() => {
+        const rows = [...(list.current?.children ?? [])] as HTMLElement[];
+        const next = rows.map((row) => row.offsetTop);
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!still) {
+            rows.forEach((row, i) => {
+                const shift = (tops.current[i] ?? next[i]) - next[i];
+                if (!shift) return;
+                row.animate(
+                    [{ transform: `translateY(${shift}px)` }, { transform: "translateY(0)" }],
+                    { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+                );
+            });
+        }
+        tops.current = next;
+    }, [active]);
+
+    return (
+        <nav
+            aria-label="Contents"
+            className={`font-mono hidden md:sticky md:top-0 md:block md:max-h-dvh md:overflow-y-auto md:pr-4 md:pb-12 [scrollbar-width:none] [-webkit-text-stroke:0.5px_currentColor] md:pl-[max(24px,3vw)] md:pt-12`}
+        >
+            <p className="mb-6 text-[13px] leading-6 tracking-[0.04em] text-head uppercase">
+                <Link
+                    href={back.href}
+                    className="inline-block origin-left text-muted-foreground transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-head active:scale-[0.97] motion-reduce:transition-none"
+                >
+                    ← {back.label}
+                </Link>{" "}
+                / <span className="text-[var(--cs-text)]">{back.current}</span>
+            </p>
+            <ol ref={list} className="relative grid">
+                {toc.map((s) => {
+                    const on = active === s.id;
+                    return (
+                        <li key={s.id}>
+                            <a
+                                href={`#${s.id}`}
+                                aria-current={on ? "location" : undefined}
+                                className={`flex w-fit origin-left gap-2 text-[13px] leading-6 tracking-[0.04em] uppercase transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:transition-none ${on ? "text-head" : "text-muted-foreground hover:text-head"}`}
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    className="relative flex w-[3ch] shrink-0 justify-between"
+                                >
+                                    <span>[</span>
+                                    <span
+                                        className={`absolute top-1/2 left-1/2 -mt-0.5 -ml-0.5 size-1 rounded-full bg-[var(--cs-text)] transition-[scale,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${on ? "scale-100 opacity-100" : "scale-50 opacity-0"}`}
+                                    />
+                                    <span>]</span>
+                                </span>
+                                <span>{s.label}</span>
+                            </a>
+                            {on && s.sub && (
+                                <ol className="grid gap-1 pt-1 pb-3 pl-[32px] text-[12px] leading-[18px] transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none starting:-translate-y-1 starting:opacity-0">
+                                    {s.sub.map((p) => {
+                                        const here = activeSub === p.id;
+                                        const [, n, text] = p.label.match(/^#(\d+) (.+)$/) ?? [
+                                            "",
+                                            "+",
+                                            p.label,
+                                        ];
+                                        return (
+                                            <li key={p.id}>
+                                                <a
+                                                    href={`#${p.id}`}
+                                                    aria-current={here ? "location" : undefined}
+                                                    className={`grid origin-left grid-cols-[2ch_1fr] py-0.5 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:transition-none ${here ? "text-head" : "text-muted-foreground hover:text-head"}`}
+                                                >
+                                                    <span
+                                                        className={
+                                                            here ? "text-[var(--cs-text)]" : ""
+                                                        }
+                                                    >
+                                                        {n}
+                                                    </span>
+                                                    <span>{text}</span>
+                                                </a>
+                                            </li>
+                                        );
+                                    })}
+                                </ol>
+                            )}
+                        </li>
+                    );
+                })}
+            </ol>
+        </nav>
+    );
+}
+
 export function CaseStudyFrame({
     toc,
     header,
     children,
-    layout = "column",
-    contentClassName = "",
     accent = "#c8553b",
+    accentText = accent,
+    back,
 }: {
     toc: TocItem[];
     header: ReactNode;
     children: ReactNode;
-    layout?: "column" | "sheet";
-    contentClassName?: string;
     accent?: string;
+    accentText?: string;
+    back: { href: string; label: string; current: string };
 }) {
     const box = useRef<HTMLDivElement>(null);
     const head = useRef<HTMLDivElement>(null);
@@ -175,79 +283,23 @@ export function CaseStudyFrame({
         </>
     );
 
-    if (layout === "sheet") {
-        return (
-            <div
-                ref={box}
-                className="relative"
-                style={{ "--cs-accent": accent } as React.CSSProperties}
-            >
-                {bar}
-                <div className="md:grid md:grid-cols-[minmax(220px,22vw)_1fr] md:items-start">
-                    <nav
-                        aria-label="Contents"
-                        className="hidden md:block md:sticky md:top-0 md:pt-24 md:pr-6 md:pl-[max(24px,3vw)]"
-                    >
-                        <span className="label mb-5 block tracking-[0.18em]">Contents</span>
-                        <ol className="grid gap-3.5">
-                            {toc.map((s, i) => {
-                                const on = active === s.id;
-                                return (
-                                    <li key={s.id}>
-                                        <a
-                                            href={`#${s.id}`}
-                                            className={`flex items-center gap-3 text-sm transition-colors ${on ? "text-[var(--cs-accent)]" : "text-muted-foreground hover:text-ink"}`}
-                                        >
-                                            <span
-                                                className={`size-1.5 shrink-0 rounded-full transition-[scale,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${on ? "scale-125 bg-[var(--cs-accent)]" : "bg-line"}`}
-                                            />
-                                            <span className="tabular-nums">
-                                                {String(i + 1).padStart(2, "0")}
-                                            </span>
-                                            <span>·</span>
-                                            <span>{s.label}</span>
-                                        </a>
-                                        {s.sub && (
-                                            <div
-                                                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
-                                            >
-                                                <ol
-                                                    className="ml-[22px] grid gap-2 overflow-hidden border-l border-line pl-[22px]"
-                                                    aria-hidden={!on}
-                                                >
-                                                    {s.sub.map((p, j) => (
-                                                        <li
-                                                            key={p.id}
-                                                            className={
-                                                                j === 0
-                                                                    ? "pt-3"
-                                                                    : j === s.sub!.length - 1
-                                                                      ? "pb-1"
-                                                                      : ""
-                                                            }
-                                                        >
-                                                            <a
-                                                                href={`#${p.id}`}
-                                                                tabIndex={on ? 0 : -1}
-                                                                className={`block !text-[14px] leading-snug transition-colors ${activeSub === p.id ? "text-[var(--cs-accent)]" : "text-muted-foreground hover:text-ink"}`}
-                                                            >
-                                                                {p.label}
-                                                            </a>
-                                                        </li>
-                                                    ))}
-                                                </ol>
-                                            </div>
-                                        )}
-                                    </li>
-                                );
-                            })}
-                        </ol>
-                    </nav>
-                    <div className="relative mt-4 rounded-t-[22px] rounded-bl-[22px] border border-line bg-bg shadow-[0_-10px_50px_-24px_rgba(60,40,20,0.35)] md:mt-0 md:rounded-tr-none md:border-r-0">
-                        <Paperclip className="absolute -top-6 left-6 z-10 !h-[70px] !w-6 rotate-[18deg]" />
+    return (
+        <div
+            ref={box}
+            className="relative [--cs-text:var(--cs-brand)] dark:[--cs-text:color-mix(in_oklab,var(--cs-brand),white_40%)]"
+            style={{ "--cs-accent": accent, "--cs-brand": accentText } as React.CSSProperties}
+        >
+            {bar}
+            <div className="md:grid md:grid-cols-[minmax(220px,22vw)_1fr] md:items-start">
+                <BracketNav toc={toc} active={active} activeSub={activeSub} back={back} />
+                <div className="relative mt-6 ml-3 md:mt-5 md:ml-[60px]">
+                    <Folder />
+                    <div className="relative">
+                        <PaperEdge />
+                        <Paperclip className="absolute -top-6 z-10 !h-[70px] !w-6 rotate-[18deg] left-2 sm:-left-1.5" />
                         <span
                             aria-hidden="true"
-                            className="absolute top-0 left-16 z-10 hidden w-[34px] rotate-180 rounded-t-[2px] px-[9px] py-5 font-mono text-[12px] font-bold tracking-[0.2em] text-[#f6e4d8] uppercase [writing-mode:vertical-rl] [text-shadow:0_1px_0_rgba(90,20,15,0.45)] sm:block md:left-12"
+                            className="absolute top-0 z-10 hidden w-[34px] rotate-180 rounded-t-[2px] px-[9px] py-5 font-mono text-[12px] font-bold tracking-[0.2em] text-[#f6e4d8] uppercase [writing-mode:vertical-rl] [text-shadow:0_1px_0_rgba(90,20,15,0.45)] sm:block left-[18px]"
                             style={{
                                 backgroundColor: "#c64a40",
                                 backgroundImage:
@@ -259,12 +311,12 @@ export function CaseStudyFrame({
                             Case study
                         </span>
                         <div
-                            className={`${figtree.variable} [font-family:var(--font-read),system-ui,sans-serif] [&_:where(.label)]:[font-family:var(--font-mono)] max-w-[1040px] px-6 pt-12 pb-24 sm:pr-10 sm:pl-24 md:pl-[104px] [&_h2]:max-w-[44ch] [&_p.printed]:max-w-[82ch] [&_.printed]:[filter:none] [&_.printed]:[text-shadow:none] [&_.printed]:[-webkit-text-stroke:0] ${contentClassName}`}
+                            className={`relative ${figtree.variable} [font-family:var(--font-read),system-ui,sans-serif] [&_:where(.label)]:[font-family:var(--font-mono)] [&_:where(.label)]:[-webkit-text-stroke:0.5px_currentColor] max-w-[1040px] px-6 pt-12 pb-24 sm:pr-10 sm:pl-[68px] [&_h2]:max-w-[44ch] [&_p.printed]:max-w-[82ch] [&_.printed]:[filter:none] [&_.printed]:[text-shadow:none] [&_.printed]:[-webkit-text-stroke:0]`}
                         >
                             {intro}
                             <article
                                 ref={body}
-                                className={`mt-24 grid min-w-0 gap-28 ${HIDE_BODY}`}
+                                className={`mt-12 grid min-w-0 gap-16 ${HIDE_BODY}`}
                             >
                                 {children}
                             </article>
@@ -272,74 +324,7 @@ export function CaseStudyFrame({
                     </div>
                 </div>
             </div>
-        );
-    }
-
-    return (
-        <div
-            ref={box}
-            className="relative"
-            style={{ "--cs-accent": accent } as React.CSSProperties}
-        >
-            {bar}
-            {intro}
-            <div className="mt-20 grid gap-12 md:grid-cols-[180px_1fr]">
-                <nav aria-label="Contents" className="hidden md:block">
-                    <div className="sticky top-10 grid gap-2.5">
-                        <span className="label mb-1">Contents</span>
-                        {toc.map((s) => (
-                            <a
-                                key={s.id}
-                                href={`#${s.id}`}
-                                className={`flex items-center gap-2 text-sm leading-snug transition-colors ${active === s.id ? "text-head" : "text-muted-foreground hover:text-ink"}`}
-                            >
-                                <span
-                                    className={`size-1.5 shrink-0 rounded-full transition-[scale,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${active === s.id ? "scale-125 bg-[var(--cs-accent)]" : "bg-line"}`}
-                                />
-                                {s.label}
-                            </a>
-                        ))}
-                    </div>
-                </nav>
-                <article ref={body} className={`grid min-w-0 gap-28 ${HIDE_BODY}`}>
-                    {children}
-                </article>
-            </div>
         </div>
-    );
-}
-
-export function Section({
-    id,
-    label,
-    title,
-    children,
-}: {
-    id: string;
-    label?: string;
-    title?: ReactNode;
-    children?: ReactNode;
-}) {
-    return (
-        <section id={id} className="grid scroll-mt-16 gap-6">
-            {label && <span className="label">{label}</span>}
-            {title && (
-                <h2 className="max-w-[32ch] font-serif text-h1 text-balance text-head">{title}</h2>
-            )}
-            {children}
-        </section>
-    );
-}
-
-export function P({ children }: { children: ReactNode }) {
-    return <p className="printed max-w-[64ch] text-pretty">{children}</p>;
-}
-
-export function Quote({ children }: { children: ReactNode }) {
-    return (
-        <blockquote className="max-w-[28ch] font-worn text-h2m text-balance text-head md:text-h2">
-            {children}
-        </blockquote>
     );
 }
 
@@ -431,7 +416,7 @@ export function Note({
                 className="absolute -top-2.5 left-1/2 h-5 w-16 -translate-x-1/2 rotate-[-3deg] bg-[#f4c7bd]/80"
             />
             {label && <span className="label mb-1 block">{label}</span>}
-            <p className="font-serif text-lg text-ink">{children}</p>
+            <p className="font-serif text-[16px] leading-[1.5] text-ink">{children}</p>
         </div>
     );
 }

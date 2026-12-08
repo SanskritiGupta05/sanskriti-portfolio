@@ -1,58 +1,61 @@
+import { CreditCard, House, ListChecks, Palette, Repeat, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { Nav } from "@/components/Nav";
+
+import {
+    CheckoutStory,
+    KycCardsStory,
+    PlansStory,
+    RenewStory,
+    RideStory,
+    ScooterStory,
+} from "@/components/casestudy/bounceAnims";
 import {
     Benchmark,
     FeatureTestimonial,
     MarkerBand,
     OutcomeCards,
 } from "@/components/casestudy/bounceOutcome";
-import { Footer } from "@/components/Footer";
-import { CaseStudyFrame, type TocItem } from "@/components/casestudy/Margin";
 import {
     BigStats,
-    Body,
     Cards,
     Decision,
-    Eyebrow,
-    Facts,
     Fig,
     FlowCompare,
     PlayLink,
     RiderCard,
-    Section,
     Solution,
-    Tags,
 } from "@/components/casestudy/bounceStory";
-import { Mark } from "@/components/casestudy/Mark";
-import { KycFlowScreens } from "@/components/casestudy/kycFlow";
-import { TakeStatements, UiBento } from "@/components/casestudy/uiLayer";
-import { HubMergeFigma } from "@/components/casestudy/HubMergeFigma";
 import {
-    CheckoutStory,
-    RideStory,
-    RenewStory,
-    KycCardsStory,
-    PlansStory,
-    ScooterStory,
-} from "@/components/casestudy/bounceAnims";
-import { CreditCard, House, ListChecks, Palette, Repeat, Sparkles } from "lucide-react";
+    BackLink,
+    Body,
+    CaseHeader,
+    ChapterTitle,
+    Closing,
+    Eyebrow,
+    Section,
+} from "@/components/casestudy/chapter";
+import { HubMergeFigma } from "@/components/casestudy/HubMergeFigma";
+import { KycFlowScreens } from "@/components/casestudy/kycFlow";
+import { CaseStudyFrame, type TocItem } from "@/components/casestudy/Margin";
+import { Mark } from "@/components/casestudy/Mark";
+import { TYPE } from "@/components/casestudy/type";
+import { TakeStatements, UiBento } from "@/components/casestudy/uiLayer";
+import { Footer } from "@/components/Footer";
+import { Nav } from "@/components/Nav";
 
-// a key fact inside body text: bold, in the heading ink
 function B({ children }: { children: React.ReactNode }) {
-    return <strong className="font-bold text-head">{children}</strong>;
+    return <strong className="font-medium text-head">{children}</strong>;
 }
 
-// short pointers with a small red bullet, in the body type
 function Pointers({ items }: { items: React.ReactNode[] }) {
     return (
-        <ul className="grid gap-3">
+        <ul className="grid gap-2">
             {items.map((it, i) => (
-                <li key={i} className="printed flex gap-3 text-[16px] leading-[26px] text-ink">
+                <li key={i} className={`printed flex gap-3 ${TYPE.body}`}>
                     <span
                         aria-hidden="true"
-                        className="mt-[10px] size-1.5 shrink-0 rounded-full bg-[#c8553b]"
+                        className="mt-[10px] size-1 shrink-0 rounded-full bg-[#c8553b] md:mt-[9px]"
                     />
                     <span className="min-w-0">{it}</span>
                 </li>
@@ -65,10 +68,6 @@ export const metadata: Metadata = {
     title: "Bounce Daily · Sanskriti",
     description: "From a document wall to a rider journey: redesigning the Bounce Daily rider app.",
 };
-
-// Bounce Daily case study v5. Mirrors her Figma frame "Bounce Daily · case study v5 (Qmentis structure)"
-// (file eJ4fYjVQ…, page "Case study · web page", frame 1337:10605); outline in docs/bounce-daily-case-study-v5.md.
-// Change the Figma first, then mirror it here. Decisions are hers; Aum is named only in the Team fact.
 
 const TOC: TocItem[] = [
     { id: "context", label: "Context" },
@@ -106,87 +105,61 @@ const TOC: TocItem[] = [
 
 export default function BounceDaily() {
     return (
-        // the contents list is in Redaction, like every header on this page
-        <div className="w-full [&_nav[aria-label=Contents]]:font-serif [&_nav[aria-label=Contents]_.label]:text-[15px] [&_nav[aria-label=Contents]_.label]:tracking-normal [&_nav[aria-label=Contents]_.label]:normal-case [&_nav[aria-label=Contents]_a]:text-[15px]">
+        <div className="w-full">
             <div className="mx-auto max-w-[826px] px-6">
                 <Nav />
             </div>
 
             <CaseStudyFrame
-                layout="sheet"
-                contentClassName="[&_.printed]:[filter:none] [&_.printed]:[text-shadow:none] [&_.printed]:[-webkit-text-stroke:0] [&_.label]:font-serif [&_.label]:text-[16px] [&_.label]:leading-snug [&_.label]:tracking-normal [&_.label]:normal-case"
                 toc={TOC}
+                accent="#E8252D"
+                back={{ href: "/#work", label: "Work", current: "Bounce Daily" }}
                 header={
-                    <header>
-                        <Link
-                            href="/#work"
-                            className="label !text-ink underline-offset-4 hover:underline"
-                        >
-                            ← All work
-                        </Link>
-                        <div className="relative mt-8">
+                    <CaseHeader
+                        href="/#work"
+                        label="2025 · Shipped · Consumer app · Android"
+                        title="Bounce Daily"
+                        tagline="Redesigning an EV scooter rental app for delivery riders, so they see hubs, scooters and prices before the app asks anything of them."
+                        art={
                             <Image
                                 src="/assets/cases/bounce/overview.svg"
                                 alt=""
                                 width={203}
                                 height={167}
-                                className="pointer-events-none absolute -top-6 right-0 hidden h-auto w-44 lg:block"
+                                className="pointer-events-none mr-16 hidden h-auto w-28 shrink-0 self-end lg:block"
                                 aria-hidden="true"
                             />
-                            <span className="label">Case study · 2025</span>
-                            <div className="mt-3">
-                                <Tags items={["Shipped", "Consumer app", "Android"]} />
-                            </div>
-                            <h1 className="mt-4 font-serif text-[clamp(44px,6vw,72px)] leading-[1.02] text-head">
-                                Bounce Daily
-                            </h1>
-                            <p className="mt-4 max-w-[720px] font-serif text-[clamp(19px,1.9vw,22px)] leading-[1.4] text-pretty text-muted-foreground">
-                                Redesigning an EV scooter rental app for delivery riders, so they
-                                see hubs, scooters and prices before the app asks anything of them.
-                            </p>
-                        </div>
-                        <div className="mt-8">
-                            <Facts
-                                items={[
-                                    { k: "Company", v: "DreamLaunch · Client: Bounce Daily" },
-                                    {
-                                        k: "Team",
-                                        v: (
-                                            <span className="inline-flex flex-wrap items-center">
-                                                Aum Vats (PM @
-                                                <Image
-                                                    src="/assets/cases/bounce/bounce-daily-logo.svg"
-                                                    alt="Bounce Daily"
-                                                    width={77}
-                                                    height={67}
-                                                    className="mx-1 inline-block h-[22px] w-auto"
-                                                />
-                                                ) · Developers
-                                            </span>
-                                        ),
-                                        sub: "My role: product designer, the app's first UI designer, dev handoffs",
-                                    },
-                                    { k: "Timeline", v: "3 months, 2025" },
-                                    {
-                                        k: "Platform",
-                                        v: (
-                                            <span className="inline-flex flex-wrap items-center gap-x-2.5">
-                                                Android rider app
-                                                <span
-                                                    aria-hidden="true"
-                                                    className="text-muted-foreground"
-                                                >
-                                                    ·
-                                                </span>
-                                                <span className="text-[16px] text-muted-foreground">
-                                                    <PlayLink />
-                                                </span>
-                                            </span>
-                                        ),
-                                    },
-                                ]}
-                            />
-                        </div>
+                        }
+                        facts={[
+                            { k: "Company", v: "DreamLaunch · Client: Bounce Daily" },
+                            {
+                                k: "Team",
+                                v: (
+                                    <>
+                                        <span className="whitespace-nowrap">
+                                            Aum Vats (PM @
+                                            <Image
+                                                src="/assets/cases/bounce/bounce-daily-logo.svg"
+                                                alt="Bounce Daily"
+                                                width={77}
+                                                height={67}
+                                                className="mx-1 inline-block h-4 w-auto align-[-3px]"
+                                            />
+                                            )
+                                        </span>{" "}
+                                        · Developers
+                                    </>
+                                ),
+                                sub: "My role: product designer, the app's first UI designer, dev handoffs",
+                            },
+                            { k: "Timeline", v: "3 months, 2025" },
+                            {
+                                k: "Platform",
+                                v: "Android rider app",
+                                sub: <PlayLink />,
+                            },
+                        ]}
+                    >
                         <div className="mt-10">
                             <Image
                                 src="/assets/cases/bounce/v5/hero.webp"
@@ -199,14 +172,14 @@ export default function BounceDaily() {
                                 unoptimized
                             />
                         </div>
-                    </header>
+                    </CaseHeader>
                 }
             >
                 <Section
                     id="context"
+                    icon="form"
                     eyebrow="Context"
                     headline="The app asked for everything before it gave anything."
-                    size="lg"
                 >
                     <Body>
                         Bounce Daily rents EV scooters by the day, week or month to delivery and gig
@@ -243,10 +216,9 @@ export default function BounceDaily() {
 
                 <Section
                     id="challenge"
+                    icon="eye"
                     eyebrow="The challenge"
                     headline="Everything visible, nothing overwhelming."
-                    tone="red"
-                    size="lg"
                 >
                     <Body>
                         <B>Many riders have low literacy.</B> They want every detail before they
@@ -289,6 +261,7 @@ export default function BounceDaily() {
 
                 <Section
                     id="rider"
+                    icon="scooter"
                     eyebrow="The rider"
                     headline="Riders don't read their way through an app. They glance at it between deliveries."
                 >
@@ -338,6 +311,7 @@ export default function BounceDaily() {
 
                 <Section
                     id="move"
+                    icon="swap"
                     eyebrow="Insight to design"
                     headline="Before touching a single screen, I changed the order."
                 >
@@ -352,6 +326,7 @@ export default function BounceDaily() {
 
                 <Section
                     id="solution"
+                    icon="pin"
                     eyebrow="The solution"
                     headline="Follow one rider, from first open to renewal."
                 >
@@ -400,14 +375,11 @@ export default function BounceDaily() {
                     </Solution>
                 </Section>
 
-                <section id="decisions" className="grid min-w-0 scroll-mt-16 gap-[72px]">
-                    <div className="grid gap-5">
-                        <Eyebrow>Design decisions</Eyebrow>
-                        <h2 className="font-serif text-[28px] leading-[1.15] text-balance text-head md:text-[36px]">
-                            Every decision was judged against one test: can a rider who reads little
-                            get it at a glance?
-                        </h2>
-                    </div>
+                <section id="decisions" className="grid min-w-0 gap-14 border-t border-line pt-12">
+                    <ChapterTitle icon="signpost" eyebrow="Design decisions">
+                        Every decision was judged against one test: can a rider who reads little get
+                        it at a glance?
+                    </ChapterTitle>
 
                     <Decision
                         id="d1"
@@ -515,11 +487,11 @@ export default function BounceDaily() {
                         recall).
                     </Decision>
 
-                    <div id="more" className="grid scroll-mt-16 gap-5">
-                        <Eyebrow>Also</Eyebrow>
-                        <h3 className="font-serif text-[24px] leading-[1.2] text-head md:text-[28px]">
-                            More calls, at a glance
-                        </h3>
+                    <div id="more" className="grid scroll-mt-12 gap-4">
+                        <div className="grid gap-2">
+                            <Eyebrow>Also</Eyebrow>
+                            <h3 className={TYPE.heading}>More calls, at a glance</h3>
+                        </div>
                         <Cards
                             items={[
                                 {
@@ -565,6 +537,7 @@ export default function BounceDaily() {
 
                 <Section
                     id="errors"
+                    icon="warning"
                     eyebrow="Error states"
                     headline="A sold-out hub is a lost day for the rider it happens to."
                 >
@@ -583,6 +556,7 @@ export default function BounceDaily() {
 
                 <Section
                     id="edge"
+                    icon="compass"
                     eyebrow="Edge cases"
                     headline="Riders don't always take the path we drew."
                 >
@@ -599,7 +573,12 @@ export default function BounceDaily() {
                     />
                 </Section>
 
-                <Section id="ui" eyebrow="The UI layer" headline="Calm enough to read at a glance.">
+                <Section
+                    id="ui"
+                    icon="palette"
+                    eyebrow="The UI layer"
+                    headline="Calm enough to read at a glance."
+                >
                     <Body>
                         Custom illustrations carry availability, verification and service states, so
                         riders don&apos;t have to rely on text. A loyalty programme with four tiers,
@@ -611,6 +590,7 @@ export default function BounceDaily() {
 
                 <Section
                     id="real"
+                    icon="flow"
                     eyebrow="Making it real"
                     headline="Every screen connected, every state accounted for."
                 >
@@ -630,11 +610,10 @@ export default function BounceDaily() {
 
                 <Section
                     id="learnings"
+                    icon="bulb"
                     eyebrow="Learnings and reflections"
                     headline="Shipped on Android in 3 months."
                 >
-                    {/* the product manager's testimonial (words and photo from her Framer testimonial card), in a warm
-              featured card; then his benchmark line, and what shipped / what moved */}
                     <FeatureTestimonial
                         pull={
                             <>
@@ -667,9 +646,7 @@ export default function BounceDaily() {
                         for every designer who works on the app after me.
                     </Benchmark>
                     <OutcomeCards />
-                    <h3 className="pt-6 font-serif text-[24px] leading-[1.2] text-head md:text-[28px]">
-                        What I&apos;m taking with me
-                    </h3>
+                    <h3 className={`pt-6 ${TYPE.heading}`}>What I&apos;m taking with me</h3>
                     <TakeStatements
                         items={[
                             {
@@ -699,19 +676,14 @@ export default function BounceDaily() {
                             },
                         ]}
                     />
-                    <div className="mt-4 grid gap-3 border-t border-line pt-8">
-                        <span className="label">Closing thought</span>
-                        <p className="font-serif text-[28px] leading-[1.25] text-balance text-head md:text-[34px]">
+                    <div className="mt-4 grid gap-2 border-t border-line pt-8">
+                        <span className={TYPE.label}>Closing thought</span>
+                        <Closing>
                             I started out simplifying a scooter rental app. I finished designing
                             around the people who depend on it every day.
-                        </p>
+                        </Closing>
                     </div>
-                    <Link
-                        href="/#work"
-                        className="label mt-8 w-fit !text-ink underline-offset-4 hover:underline"
-                    >
-                        ← Back to all work
-                    </Link>
+                    <BackLink href="/#work" />
                 </Section>
             </CaseStudyFrame>
 

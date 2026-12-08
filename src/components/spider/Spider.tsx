@@ -255,7 +255,9 @@ export function ProcessChart() {
                             )}
                         </span>
                         <span className="label mt-1">{s.tool}</span>
-                        <span className="font-serif text-lg leading-tight text-head">{s.t}</span>
+                        <span className="text-[16px] leading-[1.35] font-medium text-head">
+                            {s.t}
+                        </span>
                         <span className="text-sm leading-snug text-muted-foreground">{s.d}</span>
                     </motion.li>
                 ))}
@@ -441,7 +443,9 @@ export function RevealTimeline() {
                     ].map((p) => (
                         <li key={p.t} className="grid gap-0.5">
                             <span className="flex items-baseline gap-2">
-                                <span className="font-serif text-lg text-head">{p.t}</span>
+                                <span className="text-[16px] leading-[1.35] font-medium text-head">
+                                    {p.t}
+                                </span>
                                 {p.ms > 0 && <span className="label">{p.ms}ms</span>}
                             </span>
                             <span className="text-sm leading-snug text-muted-foreground">

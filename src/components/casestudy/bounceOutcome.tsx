@@ -1,6 +1,8 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
+import { TYPE } from "./type";
+
 const RED = "#c8553b";
 
 export function FeatureTestimonial({
@@ -30,19 +32,15 @@ export function FeatureTestimonial({
             <div className="grid content-start gap-5">
                 <span
                     aria-hidden="true"
-                    className="block h-8 font-serif text-[72px] leading-[0.85]"
+                    className="block h-4 font-serif text-[40px] leading-[0.85]"
                     style={{ color: RED }}
                 >
                     &ldquo;
                 </span>
                 <blockquote className="m-0">
-                    <p className="max-w-[24ch] font-serif text-[26px] leading-[1.25] text-balance text-head sm:text-[32px]">
-                        {pull}
-                    </p>
+                    <p className={`max-w-[40ch] text-balance ${TYPE.chapter}`}>{pull}</p>
                 </blockquote>
-                <p className="printed m-0 max-w-[62ch] text-[14px] leading-[1.75] text-ink">
-                    {children}
-                </p>
+                <p className={`printed m-0 ${TYPE.body}`}>{children}</p>
             </div>
             <figcaption className="skeu grid content-start gap-3 self-start rounded-2xl p-4 md:mt-12">
                 <span className="flex items-center gap-3">
@@ -55,16 +53,14 @@ export function FeatureTestimonial({
                         className="size-12 rounded-full object-cover ring-2 ring-white shadow-[0_4px_10px_-4px_rgba(60,40,20,0.4)]"
                     />
                     <span className="grid">
-                        <span className="font-serif text-lg leading-tight text-head">{name}</span>
+                        <span className={TYPE.strong}>{name}</span>
                         <span className="text-[12px] leading-snug text-muted-foreground">
                             {role}
                         </span>
                     </span>
                 </span>
                 <span className="flex items-center justify-between border-t border-dashed border-line pt-3">
-                    <span className="text-[11px] tracking-[0.12em] text-muted-foreground uppercase">
-                        Worked together
-                    </span>
+                    <span className={TYPE.label}>Worked together</span>
                     <Image
                         src={logo.src}
                         alt={logo.alt}
@@ -91,9 +87,7 @@ export function Benchmark({ children }: { children: ReactNode }) {
             >
                 ★
             </span>
-            <p className="m-0 font-serif text-[20px] leading-[1.4] text-head italic sm:text-[22px]">
-                {children}
-            </p>
+            <p className={`m-0 self-center ${TYPE.strong}`}>{children}</p>
         </div>
     );
 }
@@ -127,15 +121,12 @@ const PLAY = (
 );
 
 export function OutcomeCards() {
-    const label = "text-[12px] font-semibold tracking-[0.14em] uppercase";
     const tile =
         "rounded-xl bg-[#f8f8f8] px-3 py-2.5 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.05)] dark:bg-surface";
     return (
         <div className="grid gap-4 sm:grid-cols-2">
             <div className="skeu flex flex-col gap-4 rounded-2xl p-[22px]">
-                <span className={label} style={{ color: RED }}>
-                    Shipped
-                </span>
+                <span className={TYPE.label}>Shipped</span>
                 <dl className="m-0 grid grid-cols-3 gap-2">
                     {[
                         ["4.8★", "rating"],
@@ -143,8 +134,8 @@ export function OutcomeCards() {
                         ["3 mo", "to ship"],
                     ].map(([n, l]) => (
                         <div key={l} className={`${tile} grid gap-0.5`}>
-                            <dt className="font-serif text-[26px] leading-none text-head">{n}</dt>
-                            <dd className="m-0 text-[11px] text-muted-foreground">{l}</dd>
+                            <dt className={TYPE.number}>{n}</dt>
+                            <dd className="m-0 text-[12px] text-muted-foreground">{l}</dd>
                         </div>
                     ))}
                 </dl>
@@ -156,10 +147,8 @@ export function OutcomeCards() {
                 >
                     {PLAY}
                     <span className="grid leading-tight">
-                        <span className="font-serif text-[16px] text-head">
-                            Bounce Daily · EV Bike Rental
-                        </span>
-                        <span className="text-[11px] text-muted-foreground">
+                        <span className={TYPE.strong}>Bounce Daily · EV Bike Rental</span>
+                        <span className="text-[12px] text-muted-foreground">
                             Live on Google Play
                         </span>
                     </span>
@@ -169,14 +158,12 @@ export function OutcomeCards() {
                 </a>
             </div>
             <div className="skeu flex flex-col gap-4 rounded-2xl p-[22px]">
-                <span className={label} style={{ color: RED }}>
-                    After launch
-                </span>
+                <span className={TYPE.label}>After launch</span>
                 <ul className="m-0 grid list-none gap-2 p-0">
                     {["Rider onboarding", "Plan adoption"].map((x) => (
                         <li key={x} className={`${tile} flex items-center justify-between`}>
-                            <span className="font-serif text-[18px] text-head">{x}</span>
-                            <span className="rounded-full bg-[#e8f6ec] px-2 py-0.5 text-[11px] font-semibold text-[#14794a]">
+                            <span className={TYPE.strong}>{x}</span>
+                            <span className="rounded-full bg-[#e8f6ec] px-2 py-0.5 text-[12px] font-medium text-[#14794a]">
                                 ↑ improved
                             </span>
                         </li>

@@ -157,7 +157,7 @@ export function CategoryGrid() {
                     className="grid gap-2 rounded-2xl border border-line bg-bg p-4"
                 >
                     <div className="flex items-baseline justify-between gap-3">
-                        <span className="flex items-center gap-2 font-serif text-lg text-head">
+                        <span className="flex items-center gap-2 text-[16px] leading-[1.35] font-medium text-head">
                             <span
                                 aria-hidden="true"
                                 className="size-3 rounded-full border border-black/10"
@@ -170,7 +170,9 @@ export function CategoryGrid() {
                         </span>
                         <span className="label">{c.n} laws</span>
                     </div>
-                    <p className="printed text-sm text-muted-foreground">{c.line}</p>
+                    <p className="printed text-pretty text-[15px] leading-[1.6] text-muted-foreground md:text-[14px] md:leading-[1.55]">
+                        {c.line}
+                    </p>
                     <span aria-hidden="true" className="h-1.5 rounded-full bg-surface">
                         <span
                             className="block h-full rounded-full"
@@ -217,7 +219,9 @@ export function LoopChart() {
                                     <span className="label" style={{ color: RED }}>
                                         {s.k}
                                     </span>
-                                    <span className="font-serif text-lg text-head">{s.t}</span>
+                                    <span className="text-[16px] leading-[1.35] font-medium text-head">
+                                        {s.t}
+                                    </span>
                                     <span className="text-sm leading-snug text-muted-foreground">
                                         {s.d}
                                     </span>
@@ -352,8 +356,12 @@ export function Anatomy() {
                             {String(i + 1).padStart(2, "0")}
                         </span>
                         <div>
-                            <span className="font-serif text-lg text-head">{t}</span>
-                            <p className="printed text-sm text-muted-foreground">{d}</p>
+                            <span className="text-[16px] leading-[1.35] font-medium text-head">
+                                {t}
+                            </span>
+                            <p className="printed text-pretty text-[15px] leading-[1.6] text-muted-foreground md:text-[14px] md:leading-[1.55]">
+                                {d}
+                            </p>
                         </div>
                     </li>
                 ))}
@@ -379,8 +387,10 @@ export function LawBehind({
             <span className="label" style={{ color: RED }}>
                 {label}
             </span>
-            <span className="font-serif text-lg text-head">{name}</span>
-            <p className="printed text-sm text-pretty">{children}</p>
+            <span className="text-[16px] leading-[1.35] font-medium text-head">{name}</span>
+            <p className="printed text-pretty text-[15px] leading-[1.6] text-muted-foreground md:text-[14px] md:leading-[1.55]">
+                {children}
+            </p>
         </aside>
     );
 }

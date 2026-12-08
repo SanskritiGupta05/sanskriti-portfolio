@@ -1,19 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 
-import {
-    CaseStudyFrame,
-    Note,
-    P,
-    Quote,
-    Section,
-    type TocItem,
-} from "@/components/casestudy/Margin";
-import { Ticket } from "@/components/casestudy/pieces";
+import { BackLink, Body, CaseHeader, Closing, Section } from "@/components/casestudy/chapter";
+import { CaseStudyFrame, Note, type TocItem } from "@/components/casestudy/Margin";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
-import { ToolRow } from "@/components/Tools";
+import { ToolList } from "@/components/Tools";
 import {
     Anatomy,
     AppMap,
@@ -72,13 +64,19 @@ const TOC: TocItem[] = [
     { id: "sorting", label: "Organising 106 laws" },
     { id: "loop", label: "The core loop" },
     { id: "map", label: "The app map" },
-    { id: "deck", label: "A deck, not a list" },
-    { id: "illustrated", label: "Every law, illustrated" },
-    { id: "recall", label: "Recall first" },
-    { id: "page", label: "One law, one page" },
-    { id: "listen", label: "Read it, or hear it" },
-    { id: "play", label: "Then test it" },
-    { id: "keep", label: "Saved & search" },
+    {
+        id: "deck",
+        label: "Design decisions",
+        sub: [
+            { id: "deck", label: "#1 A deck, not a list" },
+            { id: "illustrated", label: "#2 Every law, illustrated" },
+            { id: "recall", label: "#3 Recall first" },
+            { id: "page", label: "#4 One law, one page" },
+            { id: "listen", label: "#5 Read it, or hear it" },
+            { id: "play", label: "#6 Then test it" },
+            { id: "keep", label: "#7 Saved & search" },
+        ],
+    },
     { id: "figma", label: "From the Figma file" },
     { id: "details", label: "The small things" },
     { id: "next", label: "What's next" },
@@ -86,73 +84,61 @@ const TOC: TocItem[] = [
 
 export default function UxLaws() {
     return (
-        <div className="w-full [&_nav[aria-label=Contents]]:font-serif [&_nav[aria-label=Contents]_.label]:text-[15px] [&_nav[aria-label=Contents]_.label]:tracking-normal [&_nav[aria-label=Contents]_.label]:normal-case [&_nav[aria-label=Contents]_a]:text-[15px] [&_article>section>.label:first-child]:flex [&_article>section>.label:first-child]:items-center [&_article>section>.label:first-child]:gap-2.5 [&_article>section>.label:first-child]:font-mono [&_article>section>.label:first-child]:!text-[14px] [&_article>section>.label:first-child]:font-bold [&_article>section>.label:first-child]:!tracking-[0.14em] [&_article>section>.label:first-child]:!text-(--cs-accent) [&_article>section>.label:first-child]:before:content-[''] [&_article>section>.label:first-child]:before:size-[7px] [&_article>section>.label:first-child]:before:shrink-0 [&_article>section>.label:first-child]:before:rounded-full [&_article>section>.label:first-child]:before:bg-(--cs-accent) [&_article>section>.label:first-child]:before:shadow-[0_0_0_3px_color-mix(in_srgb,var(--cs-accent)_35%,transparent)]">
+        <div className="w-full">
             <div className="mx-auto max-w-[826px] px-6">
                 <Nav />
             </div>
 
             <CaseStudyFrame
-                layout="sheet"
                 toc={TOC}
+                back={{ href: "/work#vibe", label: "Work", current: "UXie" }}
                 header={
-                    <header className="pt-6">
-                        <Link
-                            href="/work#vibe"
-                            className="label !text-ink underline-offset-4 hover:underline"
-                        >
-                            ← All work
-                        </Link>
-                        <div className="mt-8 flex items-center gap-4">
+                    <CaseHeader
+                        href="/work#vibe"
+                        label="Personal project · Design + build"
+                        title="UXie"
+                        tagline="106 UX laws, made playful. The psychology behind better design."
+                        about="An iOS app that turns UX laws into a deck of illustrated cards. Swipe through them, try to remember what you've learned, listen to an explanation or test yourself with a quick quiz."
+                        art={
                             <Image
                                 src="/assets/cases/uxie/uxie-logo.webp"
                                 alt="UXie logo"
                                 width={1137}
                                 height={1140}
                                 sizes="64px"
-                                className="size-16"
+                                className="absolute right-0 -top-14 size-12 shrink-0 sm:static sm:size-16 md:mr-16 md:self-end"
                             />
-                            <span className="label">Personal project · Design + build</span>
-                        </div>
-                        <h1 className="mt-4 font-serif text-h2 text-head">UXie</h1>
-                        <p className="mt-3 max-w-[30ch] font-worn text-h1 text-balance text-head">
-                            106 UX laws, made playful. The psychology behind better design.
-                        </p>
-                        <div className="mt-8">
-                            <Ticket
-                                kicker="Personal project · Design + build"
-                                text="An iOS app that turns UX laws into a deck of illustrated cards. Swipe through them, try to remember what you've learned, listen to an explanation or test yourself with a quick quiz."
-                                meta={[
-                                    { k: "My role", v: "Product Design & Development" },
-                                    { k: "Platform", v: "iOS · SwiftUI" },
-                                    { k: "Content", v: "106 UX laws · 8 categories" },
-                                ]}
-                            />
-                        </div>
-                        <div className="mt-8">
-                            <ToolRow tools={["figma", "claude", "xcode"]} />
-                        </div>
+                        }
+                        facts={[
+                            { k: "My role", v: "Product Design & Development" },
+                            { k: "Platform", v: "iOS · SwiftUI" },
+                            { k: "Content", v: "106 UX laws · 8 categories" },
+                            { k: "Tools", v: <ToolList tools={["figma", "claude", "xcode"]} /> },
+                        ]}
+                    >
                         <div className="mt-10">
                             <Reel />
                         </div>
-                    </header>
+                    </CaseHeader>
                 }
             >
                 <Section
                     id="why"
-                    label="The starting point"
-                    title="I kept reading UX laws. I kept forgetting them."
+                    icon="bulb"
+                    eyebrow="The starting point"
+                    headline="I kept reading UX laws. I kept forgetting them."
                 >
-                    <P>
+                    <Body>
                         Hick&apos;s Law, the Zeigarnik Effect, the Peak-End Rule. Every designer
                         comes across these names, usually as a long list on a website or a poster on
                         a wall. You read them, save them, and then quietly forget them right when
                         you need one.
-                    </P>
-                    <P>
+                    </Body>
+                    <Body>
                         I wanted something I could carry around and spend a few minutes with. Not
                         another reference to search, but a little deck to play with.
-                    </P>
-                    <P>So I started building UXie.</P>
+                    </Body>
+                    <Body>So I started building UXie.</Body>
                     <Note label="The brief" tilt={-1.5}>
                         Make it feel like a game of cards, not a textbook. Every law gets a picture,
                         a plain-language explanation and a way to test yourself.
@@ -161,23 +147,24 @@ export default function UxLaws() {
 
                 <Section
                     id="sorting"
-                    label="Organising 106 laws"
-                    title="First, 106 laws had to fit into eight drawers."
+                    icon="drawers"
+                    eyebrow="Organising 106 laws"
+                    headline="First, 106 laws had to fit into eight drawers."
                 >
-                    <P>
+                    <Body>
                         A flat list of 106 was the very thing I wanted to escape. So the first real
                         design work was sorting.
-                    </P>
-                    <P>
+                    </Body>
+                    <Body>
                         I grouped the laws by the questions they answer for a designer: what do
                         people notice, what do they remember, what do they trust, what brings them
                         back? That gave me eight categories, each with a one-line description.
-                    </P>
+                    </Body>
                     <CategoryGrid />
-                    <P>
+                    <Body>
                         Many laws answer more than one question. That&apos;s why some ideas
                         naturally connect across categories.
-                    </P>
+                    </Body>
                     <LawBehind name="Chunking">
                         Grouping related information into smaller, meaningful sets makes a large
                         collection easier to approach. Instead of starting with 106 individual laws,
@@ -187,45 +174,52 @@ export default function UxLaws() {
 
                 <Section
                     id="loop"
-                    label="The core loop"
-                    title="See it. Try to remember it. Learn it. Test it."
+                    icon="swap"
+                    eyebrow="The core loop"
+                    headline="See it. Try to remember it. Learn it. Test it."
                 >
-                    <P>
+                    <Body>
                         Before drawing screens, I wrote down how a law should travel from
                         &ldquo;never heard of it&rdquo; to &ldquo;I can use this.&rdquo; Each step
                         became part of the app, and each one leads into the next.
-                    </P>
+                    </Body>
                     <LoopChart />
-                    <P>
+                    <Body>
                         The idea was to make learning feel like a small loop rather than a one-way
                         reading experience.
-                    </P>
+                    </Body>
                 </Section>
 
                 <Section
                     id="map"
-                    label="The app map"
-                    title="Four ways in, and they all lead to the same page."
+                    icon="signpost"
+                    eyebrow="The app map"
+                    headline="Four ways in, and they all lead to the same page."
                 >
-                    <P>
+                    <Body>
                         From the home deck, users can dive into a category, jump into a quiz, open
                         their saved laws or search for something specific. However they arrive, they
                         land on the same law page, so there&apos;s always one place to get right.
-                    </P>
+                    </Body>
                     <AppMap />
                 </Section>
 
-                <Section id="deck" label="Decision 01" title="A deck, not a list.">
+                <Section
+                    id="deck"
+                    icon="cards"
+                    eyebrow="Decision 01"
+                    headline="A deck, not a list."
+                >
                     <Beat clip="explore" label="Recording · exploring the deck">
-                        <P>
+                        <Body>
                             The home screen is a stack of category cards you can swipe through. Each
                             one has its own colour and illustration. It makes 106 laws feel like
                             eight friendly places to explore instead of a wall of text.
-                        </P>
-                        <P>
+                        </Body>
+                        <Body>
                             Inside a category, the laws sit in a grid of cards that you can drag in
                             any direction. It never runs out, like a table covered in flashcards.
-                        </P>
+                        </Body>
                         <LawBehind name="Hick's Law">
                             Too many choices can make decisions harder. Starting with eight
                             categories gives users a more manageable way into the collection before
@@ -243,19 +237,20 @@ export default function UxLaws() {
 
                 <Section
                     id="illustrated"
-                    label="Decision 02"
-                    title="Every law gets its own picture."
+                    icon="palette"
+                    eyebrow="Decision 02"
+                    headline="Every law gets its own picture."
                 >
-                    <P>
+                    <Body>
                         A name like &ldquo;Serial Position Effect&rdquo; is hard to hold on to. A
                         picture of it is much easier.
-                    </P>
-                    <P>
+                    </Body>
+                    <Body>
                         I drew a flat illustration for every one of the 106 laws, then varied each
                         card&apos;s colour and composition. The illustrations give each concept
                         something visual to hold on to, while the category colour tells you where it
                         belongs before you read a word.
-                    </P>
+                    </Body>
                     <div className="grid gap-4 sm:grid-cols-2 sm:items-start">
                         <Shot
                             {...img("perception-six-cards", 1600, 1367)}
@@ -284,16 +279,21 @@ export default function UxLaws() {
                     </LawBehind>
                 </Section>
 
-                <Section id="recall" label="Decision 03" title="Ask before you tell.">
+                <Section
+                    id="recall"
+                    icon="question"
+                    eyebrow="Decision 03"
+                    headline="Ask before you tell."
+                >
                     <Beat clip="recall" label="Recording · think you remember?">
-                        <P>
+                        <Body>
                             Tapping a card doesn&apos;t open the answer straight away. It asks,
                             &ldquo;Think you remember?&rdquo; first, and you flip the card to check.
-                        </P>
-                        <P>
+                        </Body>
+                        <Body>
                             Trying to recall something, even when you get it wrong, makes it stick
                             far better than simply rereading it.
-                        </P>
+                        </Body>
                         <LawBehind name="Testing Effect">
                             Actively trying to retrieve information helps reinforce learning. The
                             card makes that attempt part of the interaction, rather than giving away
@@ -310,14 +310,15 @@ export default function UxLaws() {
 
                 <Section
                     id="page"
-                    label="Decision 04"
-                    title="One law, one page, always in the same order."
+                    icon="form"
+                    eyebrow="Decision 04"
+                    headline="One law, one page, always in the same order."
                 >
-                    <P>
+                    <Body>
                         Every law page has the same anatomy, so after two or three, you know exactly
                         where to look. It starts with the idea in one sentence and gets deeper as
                         you scroll, so a quick look and a long read both work.
-                    </P>
+                    </Body>
                     <Anatomy />
                     <LawBehind name="Consistency">
                         Keeping the same structure across all 106 pages means users don&apos;t have
@@ -325,17 +326,22 @@ export default function UxLaws() {
                     </LawBehind>
                 </Section>
 
-                <Section id="listen" label="Decision 05" title="Read it, or hear it.">
+                <Section
+                    id="listen"
+                    icon="headphones"
+                    eyebrow="Decision 05"
+                    headline="Read it, or hear it."
+                >
                     <Beat clip="read" label="Recording · read-aloud">
-                        <P>
+                        <Body>
                             Some people learn better by listening, and sometimes your eyes are busy.
                             Every law can be read aloud, with each word highlighting as it&apos;s
                             spoken.
-                        </P>
-                        <P>
+                        </Body>
+                        <Body>
                             Tap any word to jump there, skip ten seconds either way, or change the
                             speed.
-                        </P>
+                        </Body>
                         <LawBehind
                             label="The design thinking"
                             name="Multiple ways to consume information"
@@ -352,14 +358,19 @@ export default function UxLaws() {
                     />
                 </Section>
 
-                <Section id="play" label="Decision 06" title="Then put it to the test.">
+                <Section
+                    id="play"
+                    icon="gamepad"
+                    eyebrow="Decision 06"
+                    headline="Then put it to the test."
+                >
                     <Beat clip="play" label="Recording · a round of Play">
-                        <P>
+                        <Body>
                             Play is a quick five-question quiz. Every answer gets an instant
                             &ldquo;Correct!&rdquo; or &ldquo;Not quite!&rdquo;, and a
                             &ldquo;Why?&rdquo; so a wrong answer still teaches you something.
-                        </P>
-                        <P>At the end you see your score and the laws worth another look.</P>
+                        </Body>
+                        <Body>At the end you see your score and the laws worth another look.</Body>
                         <LawBehind name="Testing Effect">
                             A quiz turns learning into an active attempt to remember. The instant
                             explanation also gives users a chance to understand what they missed.
@@ -385,17 +396,18 @@ export default function UxLaws() {
 
                 <Section
                     id="keep"
-                    label="Decision 07"
-                    title="Keep the ones you like. Find any of them fast."
+                    icon="bookmark"
+                    eyebrow="Decision 07"
+                    headline="Keep the ones you like. Find any of them fast."
                 >
-                    <P>
+                    <Body>
                         Bookmark a law and file it into folders, so the ones you keep reaching for
                         are always one tap away.
-                    </P>
-                    <P>
+                    </Body>
+                    <Body>
                         And when you already know the law you want, search gets you there without
                         browsing the whole deck.
-                    </P>
+                    </Body>
                     <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
                         <Clip src="saved" label="Recording · saved" />
                         <Screen name="saved" caption="Saved" />
@@ -410,18 +422,19 @@ export default function UxLaws() {
 
                 <Section
                     id="figma"
-                    label="From the Figma file"
-                    title="Every flow, laid out end to end."
+                    icon="flow"
+                    eyebrow="From the Figma file"
+                    headline="Every flow, laid out end to end."
                 >
-                    <P>
+                    <Body>
                         I designed the app in Figma first and kept every flow on one board, from the
                         home deck through reading, listening, search and play, down to the
                         components they share.
-                    </P>
-                    <P>
+                    </Body>
+                    <Body>
                         It was my map while building. Having everything laid out together made it
                         easier to see how one interaction connected to the next.
-                    </P>
+                    </Body>
                     <Shot
                         {...img("flowboard", 1547, 2400)}
                         alt="The full flow board from the UX laws Figma file"
@@ -429,15 +442,20 @@ export default function UxLaws() {
                     />
                 </Section>
 
-                <Section id="details" label="The small things" title="Room for everyone.">
-                    <P>
+                <Section
+                    id="details"
+                    icon="eye"
+                    eyebrow="The small things"
+                    headline="Room for everyone."
+                >
+                    <Body>
                         Text scales up for anyone who needs it larger, and the screens work with
                         VoiceOver.
-                    </P>
-                    <P>
+                    </Body>
+                    <Body>
                         A dark mode is also in progress, with the illustrations and category colours
                         finding their way into a different setting.
-                    </P>
+                    </Body>
                     <div className="grid gap-4 sm:grid-cols-2 sm:items-start">
                         <Shot
                             {...img("accessibility-preview", 1266, 934)}
@@ -452,24 +470,21 @@ export default function UxLaws() {
                     </div>
                 </Section>
 
-                <Section id="next" label="What's next">
-                    <P>
+                <Section id="next" icon="flag" headline="What's next">
+                    <Body>
                         I built UXie in SwiftUI myself, so every decision above had to work beyond
                         the Figma file. The 106 vector illustrations, the endless card grid, a
                         read-aloud that keeps pace word by word, and the little interactions all had
                         to come together in a working app.
-                    </P>
-                    <P>
+                    </Body>
+                    <Body>
                         I&apos;m still refining dark mode and getting the experience ready for more
                         people to use.
-                    </P>
-                    <Quote>The best way to learn UX laws is to start designing with them.</Quote>
-                    <Link
-                        href="/work#vibe"
-                        className="label mt-6 w-fit !text-ink underline-offset-4 hover:underline"
-                    >
-                        ← Back to all work
-                    </Link>
+                    </Body>
+                    <Closing>
+                        The best way to learn UX laws is to start designing with them.
+                    </Closing>
+                    <BackLink href="/work#vibe" />
                 </Section>
             </CaseStudyFrame>
 

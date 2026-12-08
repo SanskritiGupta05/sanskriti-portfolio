@@ -1,6 +1,8 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
+import { TYPE } from "./type";
+
 export function Testimonial({
     pull,
     children,
@@ -28,10 +30,8 @@ export function Testimonial({
                 &ldquo;
             </span>
             <blockquote className="relative grid gap-5">
-                <p className="max-w-[30ch] font-serif text-h1 text-balance text-head sm:text-[28px] sm:leading-snug">
-                    {pull}
-                </p>
-                <p className="printed max-w-[64ch] text-sm leading-relaxed">{children}</p>
+                <p className={`max-w-[40ch] text-balance ${TYPE.chapter}`}>{pull}</p>
+                <p className={`printed ${TYPE.body}`}>{children}</p>
             </blockquote>
             <figcaption className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-line pt-5">
                 <span className="flex items-center gap-3">
@@ -44,7 +44,7 @@ export function Testimonial({
                         className="size-12 rounded-full object-cover ring-2 ring-white shadow-[0_4px_10px_-4px_rgba(60,40,20,0.4)]"
                     />
                     <span className="grid">
-                        <span className="font-serif text-lg leading-tight text-head">{name}</span>
+                        <span className={TYPE.strong}>{name}</span>
                         <span className="text-sm text-muted-foreground">{role}</span>
                     </span>
                 </span>

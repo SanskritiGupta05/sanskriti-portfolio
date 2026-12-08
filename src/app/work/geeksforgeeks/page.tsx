@@ -8,20 +8,14 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 
-import {
-    CaseStudyFrame,
-    Note,
-    P,
-    Quote,
-    Section,
-    type TocItem,
-} from "@/components/casestudy/Margin";
+import { BackLink, Body, CaseHeader, Closing, Section } from "@/components/casestudy/chapter";
+import { CaseStudyFrame, Note, type TocItem } from "@/components/casestudy/Margin";
 import { Mark } from "@/components/casestudy/Mark";
-import { Ticket } from "@/components/casestudy/pieces";
+import { TYPE } from "@/components/casestudy/type";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+import { ToolList } from "@/components/Tools";
 
 export const metadata: Metadata = {
     title: "GeeksforGeeks · Sanskriti",
@@ -35,8 +29,14 @@ const TOC: TocItem[] = [
     { id: "working", label: "Working at GFG" },
     { id: "portfolio", label: "What I contributed" },
     { id: "ads", label: "Google ads" },
-    { id: "banners", label: "Article banners" },
-    { id: "banners-other", label: "More article banners" },
+    {
+        id: "banners",
+        label: "Article banners",
+        sub: [
+            { id: "banners", label: "#1 Design and UX/UI" },
+            { id: "banners-other", label: "#2 Other topics" },
+        ],
+    },
     { id: "thumbnails", label: "YouTube thumbnails" },
 ];
 
@@ -238,16 +238,10 @@ function CardIcon({ name }: { name: string }) {
     );
 }
 
-const TOOLS = [
-    { name: "Adobe Photoshop", logo: "/assets/tools/photoshop.svg", w: 240, h: 234 },
-    { name: "Adobe Illustrator", logo: "/assets/tools/illustrator.svg", w: 240, h: 234 },
-    { name: "Figma", logo: "/assets/tools/figma.svg", w: 200, h: 300 },
-];
-
 export default function GeeksforGeeks() {
     return (
         <div
-            className="w-full [&_nav[aria-label=Contents]]:font-serif [&_nav[aria-label=Contents]_.label]:text-[15px] [&_nav[aria-label=Contents]_.label]:tracking-normal [&_nav[aria-label=Contents]_.label]:normal-case [&_nav[aria-label=Contents]_a]:text-[15px] [&_article>section>.label:first-child]:flex [&_article>section>.label:first-child]:items-center [&_article>section>.label:first-child]:gap-2.5 [&_article>section>.label:first-child]:font-mono [&_article>section>.label:first-child]:!text-[14px] [&_article>section>.label:first-child]:font-bold [&_article>section>.label:first-child]:!tracking-[0.14em] [&_article>section>.label:first-child]:!text-(--cs-accent) [&_article>section>.label:first-child]:before:content-[''] [&_article>section>.label:first-child]:before:size-[7px] [&_article>section>.label:first-child]:before:shrink-0 [&_article>section>.label:first-child]:before:rounded-full [&_article>section>.label:first-child]:before:bg-(--cs-accent) [&_article>section>.label:first-child]:before:shadow-[0_0_0_3px_color-mix(in_srgb,var(--cs-accent)_35%,transparent)]"
+            className="w-full"
             style={
                 {
                     "--scribble": "#2F8D46",
@@ -261,55 +255,27 @@ export default function GeeksforGeeks() {
             </div>
 
             <CaseStudyFrame
-                layout="sheet"
                 accent="#2F8D46"
                 toc={TOC}
+                back={{ href: "/work#early", label: "Work", current: "GeeksforGeeks" }}
                 header={
-                    <header>
-                        <Link
-                            href="/work#early"
-                            className="label !text-ink underline-offset-4 hover:underline"
-                        >
-                            ← All work
-                        </Link>
-                        <span className="label mt-8 block">Early career · 2024</span>
-                        <h1 className="mt-3 font-serif text-h2 text-head">GeeksforGeeks</h1>
-                        <p className="mt-3 max-w-[34ch] font-worn text-h1 text-balance text-head">
-                            Designing for growth at GeeksforGeeks, a game-changer in ed-tech.
-                        </p>
-                        <div className="mt-8">
-                            <Ticket
-                                kicker="Graphic design intern"
-                                text="During my time at GeeksforGeeks, I worked on a diverse range of design projects that allowed me to explore my creativity and hone my skills."
-                                meta={[
-                                    { k: "My role", v: "Graphic design intern" },
-                                    { k: "Duration", v: "6 months" },
-                                    { k: "Scope", v: "Thumbnails, banners, ads" },
-                                ]}
-                            />
-                        </div>
-                        <div className="mt-8">
-                            <span className="label">Tools I used day to day</span>
-                            <ul className="mt-3 flex flex-wrap gap-3">
-                                {TOOLS.map((t) => (
-                                    <li
-                                        key={t.name}
-                                        className="skeu flex items-center gap-2.5 rounded-full py-2 pr-4 pl-2.5"
-                                    >
-                                        <Image
-                                            src={t.logo}
-                                            alt=""
-                                            width={t.w}
-                                            height={t.h}
-                                            unoptimized
-                                            className="h-6 w-auto"
-                                        />
-                                        <span className="text-sm text-head">{t.name}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                        <div className="mt-10">
+                    <CaseHeader
+                        href="/work#early"
+                        label="Early career · 2024"
+                        title="GeeksforGeeks"
+                        tagline="Designing for growth at GeeksforGeeks, a game-changer in ed-tech."
+                        about="During my time at GeeksforGeeks, I worked on a diverse range of design projects that allowed me to explore my creativity and hone my skills."
+                        facts={[
+                            { k: "My role", v: "Graphic design intern" },
+                            { k: "Duration", v: "6 months" },
+                            { k: "Scope", v: "Thumbnails, banners, ads" },
+                            {
+                                k: "Tools",
+                                v: <ToolList tools={["photoshop", "illustrator", "figma"]} />,
+                            },
+                        ]}
+                    >
+                        <div className="mt-10 overflow-hidden rounded-[20px]">
                             <Shot
                                 src="/assets/cases/gfg/cover.webp"
                                 w={2128}
@@ -317,26 +283,31 @@ export default function GeeksforGeeks() {
                                 alt="Designing for growth at GeeksforGeeks"
                             />
                         </div>
-                    </header>
+                    </CaseHeader>
                 }
             >
-                <Section id="working" label="Working at GeeksforGeeks" title="From tech to design.">
+                <Section
+                    id="working"
+                    icon="briefcase"
+                    eyebrow="Working at GeeksforGeeks"
+                    headline="From tech to design."
+                >
                     <div className="grid gap-4">
-                        <P>
+                        <Body>
                             Shifting from{" "}
                             <span className="text-[#2F8D46]">&ldquo;Tech to Design&rdquo;</span> was
                             no easy feat, but I&apos;m incredibly thankful for{" "}
                             <Mark type="marker">the head start GFG provided</Mark>. It&apos;s been
                             an amazing experience working on diverse creatives &amp; ideas.
-                        </P>
-                        <P>
+                        </Body>
+                        <Body>
                             I&apos;ve gained so much knowledge from the team,{" "}
                             <Mark type="marker">
                                 lessons I&apos;ll carry with me moving forward
                             </Mark>
                             . Grateful to have collaborated with such passionate and creative
                             individuals there!
-                        </P>
+                        </Body>
                     </div>
                     <Board columns={BOARD_WIDE} className="hidden sm:flex" />
                     <Board columns={BOARD_NARROW} className="flex sm:hidden" />
@@ -344,16 +315,17 @@ export default function GeeksforGeeks() {
 
                 <Section
                     id="portfolio"
-                    label="What's in my GFG portfolio?"
-                    title="A diverse range of design projects."
+                    icon="palette"
+                    eyebrow="What's in my GFG portfolio?"
+                    headline="A diverse range of design projects."
                 >
-                    <P>
+                    <Body>
                         During my tenure at GeeksforGeeks, I was responsible, as an intern, for{" "}
                         <Mark type="marker">all the visual design and the thinking behind it</Mark>:
                         what each banner needed to communicate, and making sure it looked visually
                         appealing too.
-                    </P>
-                    <P>Here&apos;s a summary of what I contributed:</P>
+                    </Body>
+                    <Body>Here&apos;s a summary of what I contributed:</Body>
                     <ul className="grid gap-4 sm:grid-cols-2">
                         {CONTRIBUTIONS.map(([k, v]) => (
                             <li
@@ -365,9 +337,9 @@ export default function GeeksforGeeks() {
                             >
                                 <span className="flex items-center gap-3">
                                     <CardIcon name={k} />
-                                    <span className="font-serif text-h1m text-head">{k}</span>
+                                    <span className={TYPE.heading}>{k}</span>
                                 </span>
-                                <p className="printed mt-2 text-sm leading-relaxed">{v}</p>
+                                <p className={`printed mt-2 ${TYPE.body}`}>{v}</p>
                             </li>
                         ))}
                     </ul>
@@ -375,14 +347,15 @@ export default function GeeksforGeeks() {
 
                 <Section
                     id="ads"
-                    label="Google advertisements"
-                    title="Promoting courses and premium offerings."
+                    icon="megaphone"
+                    eyebrow="Google advertisements"
+                    headline="Promoting courses and premium offerings."
                 >
-                    <P>
+                    <Body>
                         These designs were{" "}
                         <Mark type="marker">created from scratch in Photoshop</Mark> to promote
                         GeeksforGeeks&apos; courses and premium offerings.
-                    </P>
+                    </Body>
                     <div className="grid grid-cols-2 items-start justify-items-start gap-4 sm:grid-cols-4">
                         {ADS.map((s) => (
                             <Shot key={s.src} {...s} native />
@@ -392,10 +365,11 @@ export default function GeeksforGeeks() {
 
                 <Section
                     id="banners"
-                    label="Article banners"
-                    title="Making complex concepts more approachable."
+                    icon="picture"
+                    eyebrow="Article banners"
+                    headline="Making complex concepts more approachable."
                 >
-                    <P>
+                    <Body>
                         Designing article banners was{" "}
                         <Mark type="marker">one of my core responsibilities</Mark> at GeeksforGeeks.
                         Each banner was crafted to visually complement the article&apos;s topic,
@@ -403,7 +377,7 @@ export default function GeeksforGeeks() {
                             making complex concepts more approachable and engaging
                         </Mark>
                         .
-                    </P>
+                    </Body>
                     {BANNERS.map((b) => (
                         <Shot key={b.src} {...b} />
                     ))}
@@ -419,10 +393,11 @@ export default function GeeksforGeeks() {
 
                 <Section
                     id="banners-other"
-                    label="Article banners"
-                    title="Beyond design and UX/UI."
+                    icon="newspaper"
+                    eyebrow="Article banners"
+                    headline="Beyond design and UX/UI."
                 >
-                    <P>Article banners for topics other than the design and UX/UI domain.</P>
+                    <Body>Article banners for topics other than the design and UX/UI domain.</Body>
                     {BANNERS_OTHER.map((b) => (
                         <Shot key={b.src} {...b} />
                     ))}
@@ -430,34 +405,30 @@ export default function GeeksforGeeks() {
 
                 <Section
                     id="thumbnails"
-                    label="YouTube thumbnails"
-                    title="Grab attention, say what the video is about."
+                    icon="play"
+                    eyebrow="YouTube thumbnails"
+                    headline="Grab attention, say what the video is about."
                 >
-                    <P>
+                    <Body>
                         YouTube thumbnails were designed to{" "}
                         <Mark type="marker">
                             grab attention &amp; communicate the video&apos;s content effectively
                         </Mark>
                         . Each thumbnail is tailored to the topic, featuring bold typography,
                         vibrant colors, &amp; relevant visuals to ensure clarity and engagement.
-                    </P>
+                    </Body>
                     <Shot {...THUMBS[0]} />
                     {THUMBS.slice(1).map((t) => (
                         <Shot key={t.src} {...t} />
                     ))}
                 </Section>
 
-                <Section id="closing">
-                    <Quote>
+                <section id="closing" className="grid gap-4 border-t border-line pt-12">
+                    <Closing>
                         &ldquo;I&apos;m incredibly thankful for the head start GFG provided.&rdquo;
-                    </Quote>
-                    <Link
-                        href="/work#early"
-                        className="label mt-6 w-fit !text-ink underline-offset-4 hover:underline"
-                    >
-                        ← Back to all work
-                    </Link>
-                </Section>
+                    </Closing>
+                    <BackLink href="/work#early" />
+                </section>
             </CaseStudyFrame>
 
             <div className="mx-auto max-w-[826px]">
