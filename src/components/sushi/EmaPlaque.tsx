@@ -56,32 +56,93 @@ function Roof() {
     );
 }
 
-// braided red cord with a knot and two tassels, and a gold bell, at the peak
-function Cord() {
+// braided red cord with a knot and two tassels, and a gold bell, at the peak. The cord is drawn soft
+// and a little uneven (real cord never hangs perfectly), the whole knot sways slightly from where it
+// hangs, the tassels ripple along their length in the breeze, and the bell swings a touch from the knot.
+const WIND = {
+    duration: 5.2,
+    repeat: Infinity,
+    repeatType: "mirror" as const,
+    ease: "easeInOut" as const,
+};
+
+function Braid({
+    d,
+    to,
+    w = 6,
+    delay = 0,
+}: {
+    d: string;
+    to?: string;
+    w?: number;
+    delay?: number;
+}) {
     const still = useReducedMotion();
-    const braid = (d: string, w = 6) => (
+    const layers = [
+        { stroke: "#c23128", width: w, dash: undefined, opacity: 1 },
+        { stroke: "#8c1d17", width: w, dash: "1.6 3.2", opacity: 0.55 },
+        { stroke: "#f08a73", width: 1.2, dash: "2 4.4", opacity: 0.6 },
+    ];
+    return (
         <>
-            <path d={d} fill="none" stroke="#c23128" strokeWidth={w} strokeLinecap="round" />
-            <path
-                d={d}
-                fill="none"
-                stroke="#8c1d17"
-                strokeWidth={w}
-                strokeLinecap="round"
-                strokeDasharray="1.6 3.2"
-                opacity="0.55"
-            />
-            <path
-                d={d}
-                fill="none"
-                stroke="#f08a73"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-                strokeDasharray="2 4.4"
-                opacity="0.6"
-            />
+            {layers.map((l, i) => (
+                <motion.path
+                    key={i}
+                    d={d}
+                    animate={to && !still ? { d: [d, to] } : undefined}
+                    transition={{ ...WIND, duration: 3.4, delay }}
+                    fill="none"
+                    stroke={l.stroke}
+                    strokeWidth={l.width}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeDasharray={l.dash}
+                    opacity={l.opacity}
+                />
+            ))}
         </>
     );
+}
+
+function Tassel({
+    from,
+    to,
+    angle,
+    delay,
+}: {
+    from: [number, number];
+    to: [number, number];
+    angle: [number, number];
+    delay: number;
+}) {
+    const still = useReducedMotion();
+    return (
+        <motion.g
+            initial={{ x: from[0], y: from[1], rotate: angle[0] }}
+            animate={
+                still
+                    ? undefined
+                    : { x: [from[0], to[0]], y: [from[1], to[1]], rotate: [angle[0], angle[1]] }
+            }
+            transition={{ ...WIND, duration: 3.4, delay }}
+        >
+            <rect x="-3" y="-5" width="9" height="10" rx="2.5" fill="#8c1d17" />
+            {[-4, -2, 0, 2, 4].map((dy) => (
+                <path
+                    key={dy}
+                    d={`M5 ${dy} Q 13 ${dy * 1.3 + 1}, 21 ${dy * 1.8}`}
+                    stroke="#c23128"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    fill="none"
+                />
+            ))}
+        </motion.g>
+    );
+}
+
+function Cord() {
+    const still = useReducedMotion();
     return (
         <svg viewBox="0 0 220 150" aria-hidden="true" className="block size-full overflow-visible">
             <defs>
@@ -91,58 +152,65 @@ function Cord() {
                     <stop offset="1" stopColor="#a8701a" />
                 </radialGradient>
             </defs>
-            {/* the hanging loop over the top */}
-            {braid("M98 78 C 82 34, 96 6, 110 6 C 124 6, 138 34, 122 78")}
-            {/* the two bows of the knot */}
-            {braid("M104 84 C 72 62, 44 76, 52 98 C 60 118, 92 104, 106 90")}
-            {braid("M116 84 C 148 62, 176 76, 168 98 C 160 118, 128 104, 114 90")}
-            {/* the tassels, trailing off to the right and swaying a little */}
+            {/* everything sways a little from the top of the hanging loop */}
             <motion.g
-                style={{ originX: "118px", originY: "86px" }}
-                animate={still ? undefined : { rotate: [0, 3, -2, 0] }}
-                transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
+                style={{ originX: "110px", originY: "8px" }}
+                animate={still ? undefined : { rotate: [-1.4, 1.2] }}
+                transition={WIND}
             >
-                {braid("M118 84 C 146 66, 170 52, 190 40", 5)}
-                {braid("M120 88 C 150 82, 172 84, 196 76", 5)}
-                {[
-                    [190, 40, -32],
-                    [196, 76, -12],
-                ].map(([x, y, r]) => (
-                    <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}>
-                        <rect x="-3" y="-5" width="9" height="10" rx="2" fill="#8c1d17" />
-                        {[-4, -2, 0, 2, 4].map((dy) => (
-                            <path
-                                key={dy}
-                                d={`M5 ${dy} L22 ${dy * 1.7}`}
-                                stroke="#c23128"
-                                strokeWidth="1.6"
-                                strokeLinecap="round"
-                            />
-                        ))}
-                    </g>
-                ))}
+                {/* the hanging loop over the top, a little lopsided */}
+                <Braid d="M100 82 C 84 56, 88 14, 107 8 C 126 3, 138 40, 121 82" />
+                {/* the two bows of the knot, soft and uneven */}
+                <Braid d="M104 88 C 84 72, 52 62, 45 82 C 39 102, 68 112, 104 94" />
+                <Braid d="M116 88 C 132 68, 166 64, 173 85 C 179 106, 148 114, 116 95" />
+                {/* the tassels ripple along their length */}
+                <Braid
+                    w={5}
+                    d="M118 90 C 140 98, 154 78, 172 82 C 182 84, 190 90, 198 88"
+                    to="M118 90 C 138 92, 156 88, 172 94 C 182 97, 190 94, 198 98"
+                />
+                <Braid
+                    w={5}
+                    delay={0.6}
+                    d="M113 94 C 124 112, 146 110, 158 120 C 166 126, 172 132, 182 136"
+                    to="M113 94 C 128 106, 140 118, 154 124 C 164 128, 173 129, 185 130"
+                />
+                <Tassel from={[198, 88]} to={[198, 98]} angle={[-14, 6]} delay={0} />
+                <Tassel from={[182, 136]} to={[185, 130]} angle={[24, 8]} delay={0.6} />
+                {/* the knot */}
+                <circle cx="110" cy="89" r="10" fill="#b12a22" />
+                <path
+                    d="M101 85 Q110 79 119 85 M101 93 Q110 99 119 93"
+                    stroke="#e0685a"
+                    strokeWidth="1.6"
+                    fill="none"
+                    opacity="0.7"
+                />
+                {/* the bell swings a touch from the knot */}
+                <motion.g
+                    style={{ originX: "110px", originY: "96px" }}
+                    animate={still ? undefined : { rotate: [-6, 5] }}
+                    transition={{ ...WIND, duration: 2.8, delay: 0.3 }}
+                >
+                    <path d="M110 96 V102" stroke="#8c1d17" strokeWidth="3" strokeLinecap="round" />
+                    <circle
+                        cx="110"
+                        cy="116"
+                        r="15"
+                        fill="url(#ema-bell)"
+                        stroke="#8a5a12"
+                        strokeWidth="1.2"
+                    />
+                    <path d="M96 114 H124" stroke="#9a6614" strokeWidth="1.4" />
+                    <circle cx="110" cy="121" r="3" fill="#5a3a0c" />
+                    <path
+                        d="M110 122 V130"
+                        stroke="#5a3a0c"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                    />
+                </motion.g>
             </motion.g>
-            {/* the knot */}
-            <circle cx="110" cy="84" r="10" fill="#b12a22" />
-            <path
-                d="M101 80 Q110 74 119 80 M101 88 Q110 94 119 88"
-                stroke="#e0685a"
-                strokeWidth="1.6"
-                fill="none"
-                opacity="0.7"
-            />
-            {/* the bell */}
-            <circle
-                cx="110"
-                cy="112"
-                r="15"
-                fill="url(#ema-bell)"
-                stroke="#8a5a12"
-                strokeWidth="1.2"
-            />
-            <path d="M96 110 H124" stroke="#9a6614" strokeWidth="1.4" />
-            <circle cx="110" cy="117" r="3" fill="#5a3a0c" />
-            <path d="M110 118 V126" stroke="#5a3a0c" strokeWidth="2" strokeLinecap="round" />
         </svg>
     );
 }
