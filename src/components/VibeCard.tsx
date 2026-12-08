@@ -208,15 +208,13 @@ export function VibeCard({ project: p, index }: { project: VibeProject; index: n
                 href={p.href}
                 {...(p.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                 onPointerEnter={measure}
-                className={`group relative flex flex-col gap-5 rounded-[20px] border bg-bg p-3 text-head transition-[scale,border-color,box-shadow] duration-200 active:scale-[0.97] motion-reduce:active:scale-100 sm:flex-row sm:items-stretch ${EASE} ${
-                    phase === "done"
-                        ? "border-line shadow-[0_18px_36px_-26px_rgba(60,40,20,0.35)]"
-                        : "border-transparent"
+                className={`group relative flex flex-col gap-5 border-[1.5px] border-dotted bg-bg p-3 text-head transition-[scale,border-color,box-shadow] duration-200 active:scale-[0.97] motion-reduce:active:scale-100 sm:flex-row sm:items-stretch ${EASE} ${
+                    phase === "done" ? "border-[#bfae95]" : "border-transparent"
                 }`}
             >
                 <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute -inset-px rounded-[20px] border border-dashed border-[#2f6fed]/55 bg-[linear-gradient(rgb(47_111_237/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(47_111_237/0.08)_1px,transparent_1px)] bg-size-[12px_12px] transition-opacity duration-200 ${EASE} ${
+                    className={`pointer-events-none absolute -inset-px border border-dashed border-[#2f6fed]/55 bg-[linear-gradient(rgb(47_111_237/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(47_111_237/0.08)_1px,transparent_1px)] bg-size-[12px_12px] transition-opacity duration-200 ${EASE} ${
                         blueprint ? "" : "opacity-0"
                     }`}
                 />
@@ -226,7 +224,7 @@ export function VibeCard({ project: p, index }: { project: VibeProject; index: n
                     label={`img · ${size.image}`}
                     className="aspect-[4/3] shrink-0 sm:w-[240px]"
                 >
-                    <span className="relative block h-full overflow-hidden rounded-[14px]">
+                    <span className="relative block h-full overflow-hidden">
                         <Image
                             ref={image}
                             src={p.img}
@@ -244,7 +242,7 @@ export function VibeCard({ project: p, index }: { project: VibeProject; index: n
                         />
                         <span
                             aria-hidden="true"
-                            className={`absolute inset-x-2 bottom-2 overflow-hidden rounded-md bg-[#141318]/90 px-2 py-1.5 text-[11px] leading-snug whitespace-nowrap text-[#e8e6e1] transition-opacity duration-200 ${EASE} ${
+                            className={`absolute inset-x-2 bottom-2 overflow-hidden bg-[#141318]/90 px-2 py-1.5 text-[11px] leading-snug whitespace-nowrap text-[#e8e6e1] transition-opacity duration-200 ${EASE} ${
                                 logging ? "" : "opacity-0"
                             }`}
                         >
@@ -291,7 +289,7 @@ export function VibeCard({ project: p, index }: { project: VibeProject; index: n
                                 {p.tags.map((t) => (
                                     <span
                                         key={t}
-                                        className="rounded-full bg-[#fde7e1] px-3 py-1 text-sm text-[#b53424]"
+                                        className="border border-dotted border-[#e9a99a] bg-[#fdf0ec] px-3 py-1 text-sm text-[#b53424]"
                                     >
                                         {t}
                                     </span>
@@ -304,9 +302,9 @@ export function VibeCard({ project: p, index }: { project: VibeProject; index: n
                 {phase === "done" && (
                     <span
                         aria-hidden="true"
-                        className={`pointer-events-none absolute -inset-px rounded-[20px] border-[13px] border-[#93c47d]/40 bg-[#6fa8dc]/15 bg-clip-padding opacity-0 transition-opacity duration-150 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100 ${EASE}`}
+                        className={`pointer-events-none absolute -inset-px border-[13px] border-[#93c47d]/40 bg-[#6fa8dc]/15 bg-clip-padding opacity-0 transition-opacity duration-150 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100 ${EASE}`}
                     >
-                        <span className="absolute bottom-[calc(100%+19px)] -left-[13px] rounded-md bg-[#1c1b19] px-2.5 py-1.5 text-[11px] leading-normal whitespace-nowrap text-[#e8e6e1]">
+                        <span className="absolute bottom-[calc(100%+19px)] -left-[13px] bg-[#1c1b19] px-2.5 py-1.5 text-[11px] leading-normal whitespace-nowrap text-[#e8e6e1]">
                             <span className="block">
                                 <span className="text-[#d19aff]">a.vibe-card</span> {size.card}
                             </span>
