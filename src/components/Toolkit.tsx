@@ -138,19 +138,6 @@ const EXTRA = {
 
 type Tool = { name: string; icon: React.ReactNode };
 
-function Icon({ tool, size }: { tool: Tool; size: number }) {
-    return (
-        <span className="relative block shrink-0" style={{ width: size, height: size }}>
-            <span
-                className="absolute top-0 left-0 origin-top-left"
-                style={{ transform: `scale(${size / 40})` }}
-            >
-                {tool.icon}
-            </span>
-        </span>
-    );
-}
-
 function NameTag({ name }: { name: string }) {
     return (
         <span className="pointer-events-none absolute -top-8 left-1/2 z-10 -translate-x-1/2 translate-y-1 rounded-md bg-[#2b2a28] px-2 py-1 text-xs whitespace-nowrap text-white opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100">
@@ -172,16 +159,16 @@ type Cap =
 
 const TONES = {
     cream: {
-        skirt: "#e3d8c8",
-        face: "linear-gradient(#fffdf8,#f3ebdf)",
-        edge: "#c3b49e",
-        text: "#6b5d4c",
+        skirt: "#ededed",
+        face: "linear-gradient(#ffffff,#f7f7f7)",
+        edge: "#d2d2d2",
+        text: "#6f6f6f",
     },
     mod: {
-        skirt: "#d6c9b6",
-        face: "linear-gradient(#f1e8db,#e6dbcb)",
-        edge: "#b5a58d",
-        text: "#6b5d4c",
+        skirt: "#e2e2e2",
+        face: "linear-gradient(#f6f6f6,#ececec)",
+        edge: "#c6c6c6",
+        text: "#6f6f6f",
     },
     red: {
         skirt: "#b8362a",
@@ -211,23 +198,20 @@ function Keycap({ cap, pressed }: { cap: Exclude<Cap, { kind: "knob" }>; pressed
                 style={{
                     background: t.skirt,
                     boxShadow: pressed
-                        ? `0 1px 0 ${t.edge}, 0 2px 3px rgba(40,25,10,0.25)`
-                        : `0 4px 0 ${t.edge}, 0 7px 10px -3px rgba(40,25,10,0.35)`,
+                        ? `0 1px 0 ${t.edge}, 0 2px 3px rgba(0,0,0,0.12)`
+                        : `0 4px 0 ${t.edge}, 0 7px 10px -3px rgba(0,0,0,0.16)`,
                 }}
             >
                 <span
-                    className="absolute inset-x-[4px] top-[2px] bottom-[6px] grid place-items-center overflow-hidden rounded-[7px] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),inset_0_-2px_4px_rgba(60,40,20,0.12)] sm:inset-x-[7px] sm:top-[3px] sm:bottom-[9px] sm:rounded-[9px]"
+                    className="absolute inset-x-[4px] top-[2px] bottom-[6px] grid place-items-center overflow-hidden rounded-[7px] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),inset_0_-2px_4px_rgba(0,0,0,0.06)] sm:inset-x-[7px] sm:top-[3px] sm:bottom-[9px] sm:rounded-[9px]"
                     style={{ background: t.face }}
                 >
                     {cap.kind === "tool" ? (
-                        <>
-                            <span className="sm:hidden">
-                                <Icon tool={cap.tool} size={24} />
+                        <span className="relative block size-6 shrink-0 [--s:0.6] sm:size-11 sm:[--s:1.1]">
+                            <span className="absolute top-0 left-0 origin-top-left [transform:scale(var(--s))]">
+                                {cap.tool.icon}
                             </span>
-                            <span className="hidden sm:block">
-                                <Icon tool={cap.tool} size={44} />
-                            </span>
-                        </>
+                        </span>
                     ) : (
                         <span
                             className={`absolute text-[8px] tracking-wider lowercase sm:text-[11px] ${
@@ -255,11 +239,11 @@ function Knob({ span }: { span: number }) {
             aria-hidden="true"
         >
             <motion.span
-                className="relative block size-9 rounded-full bg-[conic-gradient(from_0deg,#cfc3b1,#f6efe4,#cfc3b1,#efe6d8,#cfc3b1)] shadow-[0_4px_0_#a8987f,0_7px_10px_-3px_rgba(40,25,10,0.4)] sm:size-14"
+                className="relative block size-9 rounded-full bg-[conic-gradient(from_0deg,#d4d4d4,#fbfbfb,#d4d4d4,#f2f2f2,#d4d4d4)] shadow-[0_4px_0_#bdbdbd,0_7px_10px_-3px_rgba(0,0,0,0.18)] sm:size-14"
                 animate={reduce ? undefined : { rotate: [0, 40, -20, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             >
-                <span className="absolute top-1 left-1/2 h-2 w-0.5 -translate-x-1/2 rounded-full bg-[#8a7a64] sm:h-3" />
+                <span className="absolute top-1 left-1/2 h-2 w-0.5 -translate-x-1/2 rounded-full bg-[#9a9a9a] sm:h-3" />
             </motion.span>
         </li>
     );
@@ -325,8 +309,8 @@ function Keyboard() {
         };
     }, [reduce]);
     return (
-        <div className="rounded-[18px] bg-[linear-gradient(#f1e9dd,#e2d6c5)] p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),inset_0_-3px_0_rgba(120,95,65,0.18),0_22px_36px_-20px_rgba(70,45,20,0.6)] sm:rounded-[26px] sm:p-4">
-            <div className="rounded-[12px] bg-[#cdbfac] p-1.5 shadow-[inset_0_2px_6px_rgba(60,40,20,0.35)] sm:rounded-[16px] sm:p-2.5">
+        <div className="rounded-[18px] bg-[linear-gradient(#ffffff,#f1f1f1)] p-2 shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-3px_0_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.05),0_22px_36px_-20px_rgba(0,0,0,0.28)] sm:rounded-[26px] sm:p-4">
+            <div className="rounded-[12px] bg-[#e4e4e4] p-1.5 shadow-[inset_0_2px_6px_rgba(0,0,0,0.12)] sm:rounded-[16px] sm:p-2.5">
                 <ul
                     aria-label="Tools I use day to day and tech I know"
                     className="grid grid-cols-[repeat(36,minmax(0,1fr))] gap-1 sm:gap-2"
