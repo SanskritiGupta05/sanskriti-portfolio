@@ -179,7 +179,7 @@ export default function AppX() {
                         tagline="Building and refining digital experiences across the AppX ecosystem, from the apps learners use every day to the tools creators run them with."
                         facts={[
                             { k: "Company", v: "AppX (YC'21)" },
-                            { k: "My role", v: "Product designer" },
+                            { k: "My role", v: "Product designer (November 2025 to present)" },
                             {
                                 k: "Verticals",
                                 v: "4",
