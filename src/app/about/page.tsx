@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 
-import { Emaki } from "@/components/about/Emaki";
+import { AboutCollage, OPENING } from "@/components/about/AboutCollage";
+import { HOLDS, Journey } from "@/components/about/Journey";
+import { BY_HAND, OffScreen } from "@/components/about/OffScreen";
+import { Trail } from "@/components/about/Trail";
 import { ImageZoom } from "@/components/casestudy/ImageZoom";
 import { Footer } from "@/components/Footer";
+import { Nav } from "@/components/Nav";
 
 export const metadata: Metadata = {
     title: "About · Sanskriti",
@@ -10,10 +14,17 @@ export const metadata: Metadata = {
         "Who Sanskriti is: the kid who drew, now a product designer who builds what she designs.",
 };
 
+const holds = [OPENING, ...Object.values(HOLDS), BY_HAND];
+const beats = holds.reduce((sum, hold) => sum + hold + 1, -1);
+
 export default function AboutPage() {
     return (
         <>
-            <Emaki />
+            <Trail nav={<Nav />} scenes={holds.length} beats={beats}>
+                <AboutCollage />
+                <Journey />
+                <OffScreen />
+            </Trail>
             <div className="mx-auto w-full max-w-[874px] px-6">
                 <Footer />
             </div>

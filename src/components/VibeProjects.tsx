@@ -1,19 +1,11 @@
-import Image from "next/image";
-
-import { Reveal, Stagger, StaggerItem } from "./Reveal";
+import { Reveal } from "./Reveal";
 import { Tamagotchi } from "./Tamagotchi";
-import { ToolIcons, type ToolId } from "./Tools";
+import { VibeCard, type VibeProject } from "./VibeCard";
 
-const PROJECTS: {
-    name: string;
-    line: string;
-    tags: string[];
-    img: string;
-    href: string;
-    tools: ToolId[];
-}[] = [
+const PROJECTS: VibeProject[] = [
     {
         name: "Spider-Verse Interaction",
+        slug: "spider-verse",
         line: "What if a mystery card could come to life? An interactive Spider-Verse-inspired experiment with a little cinematic magic.",
         tags: ["Creative Coding", "AI"],
         tools: ["chatgpt", "figma", "cursor", "xcode"],
@@ -22,6 +14,7 @@ const PROJECTS: {
     },
     {
         name: "UX Laws: Learn Design Psychology",
+        slug: "ux-laws",
         line: "An interactive way to explore UX laws, understand the psychology behind better design and make it easier to remember.",
         tags: ["Learning Experience", "AI"],
         tools: ["figma", "claude", "xcode"],
@@ -30,6 +23,7 @@ const PROJECTS: {
     },
     {
         name: "Little Lights",
+        slug: "little-lights",
         line: "A Diwali-inspired experiment exploring light, interaction and the joy of making something just for this occasion.",
         tags: ["Creative Experiment", "Diwali"],
         tools: ["figma", "claude"],
@@ -70,68 +64,11 @@ export function VibeProjects() {
                 </p>
             </Reveal>
 
-            <Stagger as="ul" className="mt-10 grid gap-4">
-                {PROJECTS.map((p) => {
-                    const live = Boolean(p.href);
-                    const Card = live ? "a" : "div";
-                    return (
-                        <StaggerItem as="li" key={p.name}>
-                            <Card
-                                {...(live
-                                    ? {
-                                          href: p.href!,
-                                          ...(p.href!.startsWith("http")
-                                              ? { target: "_blank", rel: "noreferrer" }
-                                              : {}),
-                                      }
-                                    : {})}
-                                className="group flex flex-col gap-5 rounded-[20px] border border-line bg-bg p-3 text-head shadow-[0_18px_36px_-26px_rgba(60,40,20,0.35)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_26px_44px_-26px_rgba(60,40,20,0.42)] sm:flex-row sm:items-stretch"
-                            >
-                                <span className="relative block aspect-[4/3] shrink-0 overflow-hidden rounded-[14px] sm:w-[240px]">
-                                    <Image
-                                        src={p.img}
-                                        alt=""
-                                        fill
-                                        sizes="(min-width: 640px) 240px, 100vw"
-                                        className="object-cover transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04]"
-                                    />
-                                </span>
-                                <span className="flex flex-1 flex-col gap-3 py-1 pr-2">
-                                    <span className="flex items-start justify-between gap-3">
-                                        <span className="font-serif text-h1m leading-tight md:text-h1">
-                                            {p.name}
-                                        </span>
-                                        {live && (
-                                            <span
-                                                aria-hidden="true"
-                                                className="mt-1 text-base text-[#c8553b] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                            >
-                                                ↗
-                                            </span>
-                                        )}
-                                    </span>
-                                    <span className="printed max-w-[52ch] text-sm leading-relaxed">
-                                        {p.line}
-                                    </span>
-                                    <span className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-1">
-                                        <span className="flex flex-wrap gap-2">
-                                            {p.tags.map((t) => (
-                                                <span
-                                                    key={t}
-                                                    className="rounded-full bg-[#fde7e1] px-3 py-1 text-sm text-[#b53424]"
-                                                >
-                                                    {t}
-                                                </span>
-                                            ))}
-                                        </span>
-                                        <ToolIcons tools={p.tools} />
-                                    </span>
-                                </span>
-                            </Card>
-                        </StaggerItem>
-                    );
-                })}
-            </Stagger>
+            <ul className="mt-10 grid gap-4">
+                {PROJECTS.map((p, i) => (
+                    <VibeCard key={p.slug} project={p} index={i} />
+                ))}
+            </ul>
         </section>
     );
 }

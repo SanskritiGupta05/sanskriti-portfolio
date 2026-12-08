@@ -64,7 +64,7 @@ function ToolkitStub() {
 function FooterStub() {
     return (
         <div className="pointer-events-none grid justify-items-center gap-3 border-t border-line pt-14 text-center opacity-40">
-            <span className="label">— One last thing —</span>
+            <span className="label">One last thing</span>
             <p className="font-serif text-h1m text-head md:text-h1">
                 Hire me, so I can fund my dream <span className="text-[#c8553b]">Japan trip.</span>
             </p>

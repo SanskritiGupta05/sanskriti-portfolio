@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import { BottomBlur } from "@/components/BottomBlur";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { LazyVideo } from "@/components/playground/LazyVideo";
@@ -148,6 +149,7 @@ export default function PlaygroundPage() {
                 </div>
             </main>
             <Footer />
+            <BottomBlur />
             <Lightbox />
         </div>
     );

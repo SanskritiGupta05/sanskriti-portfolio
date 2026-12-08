@@ -6,8 +6,14 @@ export const hand = Nothing_You_Could_Do({
     display: "swap",
 });
 
-export const printPhoto =
-    "transition duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] grayscale contrast-[1.05] group-hover:grayscale-0";
+export function Pin() {
+    return (
+        <span
+            aria-hidden="true"
+            className="absolute -top-1.5 left-1/2 z-10 size-3 -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#f08a72,#c8553b_55%,#8f3524)] shadow-[0_2px_3px_rgba(60,20,10,0.45)]"
+        />
+    );
+}
 
 const HI = {
     yellow: "#ffe27a",
