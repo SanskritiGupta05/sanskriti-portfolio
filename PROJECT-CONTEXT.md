@@ -897,3 +897,4 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 - **2026-12-09:** AppX header facts are now Company, My role, **Verticals: 4** and **Worked across: Mobile, Web, CMS, TeachX** (CreatorX left out, her ask; timeline removed). The section and nav read "The verticals", with the headline "Four verticals, one ecosystem.", and the card label is "4 verticals". The dummy CreatorX card is still in the grid.
 - **2026-12-09:** AppX header: My role is now "Product designer (November 2025 to present)" (her ask).
 - **2026-12-09:** AppX: CMS comes first, in the "Worked across" line (CMS, Mobile, Web, TeachX) and as the first card (her ask).
+- **2026-12-09:** AppX: "CMS" now reads "AppX CMS" in Worked across and on its card.

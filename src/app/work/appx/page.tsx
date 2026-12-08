@@ -35,7 +35,7 @@ const PROJECTS: Project[] = [
     {
         id: "cms",
         icon: "drawers",
-        name: "CMS",
+        name: "AppX CMS",
         kind: "Creator dashboard",
         line: "The panel where creators set up and run their app, including AI agents they can shape and publish.",
         points: [
@@ -184,7 +184,7 @@ export default function AppX() {
                                 k: "Verticals",
                                 v: "4",
                             },
-                            { k: "Worked across", v: "CMS, Mobile, Web, TeachX" },
+                            { k: "Worked across", v: "AppX CMS, Mobile, Web, TeachX" },
                         ]}
                     >
                         <div className="mt-10 overflow-hidden rounded-[20px]">
