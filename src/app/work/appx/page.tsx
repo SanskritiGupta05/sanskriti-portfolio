@@ -187,7 +187,7 @@ export default function AppX() {
                             { k: "Worked across", v: "AppX CMS, Mobile, Web, TeachX" },
                         ]}
                     >
-                        <div className="mt-10 overflow-hidden rounded-[20px]">
+                        <div className="mt-10 overflow-hidden rounded-[20px] border border-line">
                             <Image
                                 src="/assets/cases/appx-banner.webp"
                                 alt="AppX screens across the learner app and web"

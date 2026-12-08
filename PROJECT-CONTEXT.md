@@ -898,3 +898,4 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 - **2026-12-09:** AppX header: My role is now "Product designer (November 2025 to present)" (her ask).
 - **2026-12-09:** AppX: CMS comes first, in the "Worked across" line (CMS, Mobile, Web, TeachX) and as the first card (her ask).
 - **2026-12-09:** AppX: "CMS" now reads "AppX CMS" in Worked across and on its card.
+- **2026-12-09:** AppX hero image has a subtle 1px `border-line` outline (her ask).
