@@ -84,8 +84,8 @@ export function Venn() {
             className="venn-box"
         >
             <svg aria-hidden="true" viewBox="0 0 360 212" className="venn">
-                <Circle cx={TECH} at={0.3} color="#3f8fc4" angle={-0.75} />
-                <Circle cx={DESIGN} at={1.2} color="#e2607a" angle={0.75} />
+                <Circle cx={TECH} at={0.3} color="#1a8fe3" angle={-0.75} />
+                <Circle cx={DESIGN} at={1.2} color="#f53d6b" angle={0.75} />
             </svg>
             <div aria-hidden="true" className="venn-words">
                 <span data-mark={0.6} style={{ left: "21%" }}>

@@ -1,3 +1,4 @@
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 
 import aohBanner from "../../../public/assets/about/aoh-banner.jpg";
@@ -14,7 +15,6 @@ import majorProject from "../../../public/assets/about/major-project.jpg";
 import wisteria from "../../../public/assets/about/painting-wisteria.jpg";
 import swans from "../../../public/assets/about/pastel-swans.jpg";
 import cardProcess from "../../../public/assets/about/pokemon-card-process.jpg";
-import cardSilver from "../../../public/assets/about/pokemon-card-silver.jpg";
 import siteAppx from "../../../public/assets/about/site-appx.webp";
 import siteDreamlaunch from "../../../public/assets/about/site-dreamlaunch.webp";
 import sketchDemonSlayer from "../../../public/assets/about/sketch-demon-slayer.jpg";
@@ -34,44 +34,63 @@ import gfgLogoWall from "../../../public/assets/cases/gfg/office-logo-wall.webp"
 import gfgSelfie from "../../../public/assets/cases/gfg/office-selfie.webp";
 import keployCards from "../../../public/assets/cases/keploy/card-illustrations.webp";
 import keployGraphic from "../../../public/assets/cases/keploy/graphic-2.webp";
+import logoAppx from "../../../public/assets/work/logos/appx-mark.webp";
+import logoDreamlaunch from "../../../public/assets/work/logos/dreamlaunch.webp";
+import logoDualite from "../../../public/assets/work/logos/dualite-mark.webp";
+import logoGfg from "../../../public/assets/work/logos/gfg.webp";
+import logoKeploy from "../../../public/assets/work/logos/keploy-mark.webp";
 import { Computer } from "./Computer";
 import { DREAM, Dream } from "./Dream";
 import { Mark, Slip } from "./mark";
-import { Pixel } from "./pixel";
+import { Pixel, Sticker, type StickerProps } from "./pixel";
 import { Card, Cue, Film, Line, Note, Say, Scene, Snap } from "./scrap";
 
-export const HOLDS = { dad: 2.8, art: 6.6, cards: 6.2, film: 5.1, work: 5.8, build: DREAM };
+export const HOLDS = { dad: 2.8, art: 5.6, cards: 6.2, film: 5.1, work: 5.8, build: DREAM };
 
 const workStops: {
     role: string;
     place: string;
+    logo: StaticImageData;
     when: string;
     href?: string;
 }[] = [
     {
         role: "Graphic design intern",
         place: "GeeksforGeeks",
+        logo: logoGfg,
         when: "May to Oct 2024",
         href: "/work/geeksforgeeks",
     },
     {
         role: "Freelance product designer",
         place: "Keploy",
+        logo: logoKeploy,
         when: "Freelance",
         href: "/work/keploy",
     },
     {
         role: "Freelance designer",
         place: "Dualite",
+        logo: logoDualite,
         when: "Freelance",
         href: "/work/dualite",
     },
     {
         role: "Product designer",
         place: "DreamLaunch",
+        logo: logoDreamlaunch,
         when: "Jan to Oct 2025",
     },
-    { role: "Product designer", place: "AppX (YC'21)", when: "Nov 2025 to now" },
+    { role: "Product designer", place: "AppX (YC'21)", logo: logoAppx, when: "Nov 2025 to now" },
+];
+
+const stickers: StickerProps[] = [
+    { name: "computer", x: 34, y: -206, w: 96, turn: -8 },
+    { name: "coffee", x: 48, y: 108, w: 78, turn: -7 },
+    { name: "briefcase", x: 184, y: 92, w: 96, turn: 8 },
+    { name: "pencil", x: 172, y: -176, w: 72, turn: 6 },
+    { name: "sparkle", x: 268, y: -222, w: 50, turn: 0 },
+    { name: "heart", x: 138, y: 196, w: 42, turn: -10 },
 ];
 
 const drawings = [
@@ -128,15 +147,6 @@ const drawings = [
         y: 40,
         w: 500,
         tilt: 1.5,
-    },
-    {
-        src: cardSilver,
-        alt: "Sanskriti's silver holo Pokémon card design featuring Pikachu",
-        caption: "the finished card",
-        x: 100,
-        y: 0,
-        w: 330,
-        tilt: -2,
     },
 ];
 
@@ -266,7 +276,7 @@ export function Journey() {
                         <Card
                             at={0}
                             id="milestones"
-                            color="#bfd9e6"
+                            color="#9cdbff"
                             tilt={-1.5}
                             label="As I grew up"
                             title="I decided to pursue a B.Tech in Computer Science"
@@ -279,7 +289,7 @@ export function Journey() {
                         />
                         <Card
                             at={1.1}
-                            color="#fbd75b"
+                            color="#ffd52e"
                             tilt={-2}
                             label="During college"
                             title="100 Days of Code"
@@ -295,7 +305,7 @@ export function Journey() {
                         />
                         <Card
                             at={2.5}
-                            color="#f3c3b4"
+                            color="#ffb19b"
                             tilt={-1}
                             label="During college"
                             title="My first technical session"
@@ -308,7 +318,7 @@ export function Journey() {
                         />
                         <Card
                             at={3.9}
-                            color="#a9cfb4"
+                            color="#8fe2a8"
                             tilt={1.5}
                             label="During college"
                             title="Open Source Lead"
@@ -400,7 +410,9 @@ export function Journey() {
                         <Slip tilt={-0.8}>
                             <ul aria-label="Events" className="slip-events">
                                 <li>
-                                    <Mark at={0.1}>DevFest 2023, New Delhi</Mark>
+                                    <Mark at={0.1} kind="green">
+                                        DevFest 2023, New Delhi
+                                    </Mark>
                                 </li>
                                 <li>
                                     <Mark at={1.6} kind="pink">
@@ -483,9 +495,16 @@ export function Journey() {
                             title="Then a design studio, and now AppX"
                             sub="I was a product designer at DreamLaunch. Today I design products at AppX (YC'21)."
                         />
-                        <Say at={5} title="All of it, in order.">
-                            <Visit href="/work" name="all my work" />
-                        </Say>
+                        <Line at={5}>
+                            <Note at={5} title="All of it, in order.">
+                                <Visit href="/work" name="all my work" />
+                            </Note>
+                            <div aria-hidden="true" className="stickers">
+                                {stickers.map((k) => (
+                                    <Sticker key={k.name} {...k} />
+                                ))}
+                            </div>
+                        </Line>
                     </>
                 }
             >
@@ -640,20 +659,29 @@ export function Journey() {
                         {workStops.map((w, i) => {
                             const row = (
                                 <>
-                                    <span className="flex items-baseline justify-between gap-3">
-                                        <span className="font-serif text-lg leading-snug text-head">
-                                            {w.place}
+                                    <Image
+                                        src={w.logo}
+                                        alt=""
+                                        unoptimized
+                                        className="h-7 w-9 shrink-0 object-contain max-md:w-[30px]"
+                                    />
+                                    <span className="min-w-0 flex-1">
+                                        <span className="flex items-baseline justify-between gap-3">
+                                            <span className="font-serif text-lg leading-snug text-head max-[379px]:text-base">
+                                                {w.place}
+                                            </span>
+                                            <span className="text-sm whitespace-nowrap text-ink max-md:text-[13px] max-[379px]:text-xs">
+                                                {w.when}
+                                            </span>
                                         </span>
-                                        <span className="text-sm whitespace-nowrap text-ink">
-                                            {w.when}
+                                        <span className="block text-sm text-muted-foreground">
+                                            {w.role}
                                         </span>
-                                    </span>
-                                    <span className="block text-sm text-muted-foreground">
-                                        {w.role}
                                     </span>
                                 </>
                             );
-                            const line = "block py-[max(4px,calc(9*var(--f)))]";
+                            const line =
+                                "flex items-center gap-3.5 max-md:gap-2.5 py-[max(4px,calc(9*var(--f)))]";
                             return (
                                 <li key={w.place} className={i ? "border-t border-line" : ""}>
                                     {w.href ? (
@@ -671,6 +699,9 @@ export function Journey() {
                             );
                         })}
                     </ol>
+                    <div aria-hidden="true" className="stickers">
+                        <Sticker name="code" x={404} y={172} w={84} turn={10} />
+                    </div>
                 </Cue>
             </Scene>
             <Dream />

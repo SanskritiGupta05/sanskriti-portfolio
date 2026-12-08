@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 
 import { Doodle } from "./doodles";
+import { Pixel, type PixelName } from "./pixel";
 import { Tape } from "./scrap";
 
 type Spot = [x: number, y: number, w?: number];
@@ -73,6 +74,16 @@ export function Draw({ name, turn, ...place }: Place & { name: string; turn?: nu
     return (
         <Bit {...place}>
             <Doodle name={name} turn={turn} />
+        </Bit>
+    );
+}
+
+export function Stick({ name, turn, ...place }: Place & { name: PixelName; turn: number }) {
+    return (
+        <Bit {...place}>
+            <span aria-hidden="true" className="sticker" style={{ rotate: `${turn}deg` }}>
+                <Pixel name={name} className="size-full" />
+            </span>
         </Bit>
     );
 }

@@ -63,7 +63,7 @@ export function Cat() {
                         key={pets}
                         className="cat-heart"
                         d="M47 17c-9-6-4-12 0-7 4-5 9 1 0 7z"
-                        fill="#e8676a"
+                        fill="#ff4f58"
                         strokeWidth="1.2"
                     />
                 )}
