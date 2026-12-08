@@ -6,30 +6,36 @@ import { Reveal, Stagger, StaggerItem } from "./Reveal";
 const PROJECTS: {
     name: string;
     line: string;
-    tags: string[];
+    label: string;
+    logo: "bounce" | "appx" | "eight";
     img: string;
-    aspect?: string;
+    size: [number, number];
     href?: string;
 }[] = [
     {
         name: "Bounce Daily",
         line: "Rethinking the end-to-end scooter rental experience, making it easier for people to discover, book and get moving.",
-        tags: ["Product Design", "2025"],
+        label: "2025",
+        logo: "bounce",
         img: "/assets/cases/bounce-daily-v2.webp",
-        aspect: "aspect-[1440/1024]",
+        size: [2880, 2048],
         href: "/work/bounce-daily",
     },
     {
         name: "AppX (YC'21)",
         line: "Building and refining digital experiences across the AppX ecosystem, from product interfaces to design systems and brand experiences.",
-        tags: ["Product Design", "Coming soon"],
-        img: "/assets/cases/appx.webp",
+        label: "Coming soon",
+        logo: "appx",
+        img: "/assets/cases/appx-banner.webp",
+        size: [1440, 868],
     },
     {
         name: "eight.money",
         line: "Exploring the digital experience of a fintech product through thoughtful interfaces and product design.",
-        tags: ["Product Design", "0 → 1"],
-        img: "/assets/cases/eight-money.webp",
+        label: "0 → 1",
+        logo: "eight",
+        img: "/assets/cases/eight-banner.webp",
+        size: [1440, 976],
         href: "/work/eight-money",
     },
 ];
@@ -57,63 +63,58 @@ export function CaseStudies() {
                 </p>
             </Reveal>
 
-            <Stagger as="ul" className="mt-12 grid gap-4 md:grid-cols-2">
+            <Stagger
+                as="ul"
+                className="mx-auto mt-12 grid max-w-sm gap-8 md:max-w-none md:grid-cols-3 md:gap-5"
+            >
                 {PROJECTS.map((p, i) => {
-                    const lead = i === 0;
+                    const flip = i % 2 === 1;
                     const Card = p.href ? "a" : "div";
+                    const meta = (
+                        <span className="flex items-center justify-between gap-3">
+                            <Logo name={p.logo} />
+                            <span className="font-serif text-[32px] leading-[1.3] tabular-nums">
+                                {String(i + 1).padStart(2, "0")}
+                            </span>
+                        </span>
+                    );
                     return (
-                        <StaggerItem as="li" key={p.name} className={lead ? "md:col-span-2" : ""}>
+                        <StaggerItem as="li" key={p.name}>
                             <Card
                                 {...(p.href ? { href: p.href } : {})}
-                                className={`group flex h-full flex-col rounded-[20px] ${lead ? "md:flex-row md:items-stretch" : ""} border border-line bg-bg p-2 text-head shadow-[0_18px_36px_-26px_rgba(60,40,20,0.35)] transition duration-300 ${p.href ? "hover:-translate-y-1.5 hover:shadow-[0_26px_44px_-26px_rgba(60,40,20,0.42)]" : "cursor-default"}`}
+                                className={`group stamp-line block h-full transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${p.href ? "active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-1.5" : "cursor-default"}`}
                             >
                                 <span
-                                    className={`relative block ${p.aspect ?? "aspect-[2880/1546]"} shrink-0 overflow-hidden rounded-[14px] ${lead ? "md:w-[58%]" : ""}`}
+                                    className={`stamp flex h-full text-head md:min-h-[529px] ${flip ? "flex-col-reverse" : "flex-col"}`}
                                 >
-                                    <Image
-                                        src={p.img}
-                                        alt=""
-                                        fill
-                                        sizes={
-                                            lead
-                                                ? "(min-width: 768px) 480px, 100vw"
-                                                : "(min-width: 768px) 410px, 100vw"
-                                        }
-                                        className={`object-cover transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${p.href ? "group-hover:scale-[1.04]" : ""}`}
-                                    />
-                                </span>
-                                <span
-                                    className={`flex flex-1 flex-col gap-3 px-3 pt-4 pb-3 ${lead ? "md:px-6 md:pt-5" : ""}`}
-                                >
-                                    <span className="flex items-start justify-between gap-3">
-                                        <span className="font-serif text-h1m leading-tight md:text-h1">
+                                    <span
+                                        className={`flex flex-1 flex-col gap-2 px-6 ${flip ? "pt-6 pb-7" : "pt-7 pb-6"}`}
+                                    >
+                                        {!flip && meta}
+                                        <span
+                                            className={`font-serif text-h1m leading-tight md:text-h1 ${flip ? "" : "mt-8"}`}
+                                        >
                                             {p.name.includes("YC") ? (
                                                 <WithYC name={p.name} />
                                             ) : (
                                                 p.name
                                             )}
                                         </span>
-                                        {p.href && (
-                                            <span
-                                                aria-hidden="true"
-                                                className="mt-1 text-base text-[#c8553b] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                            >
-                                                ↗
-                                            </span>
-                                        )}
+                                        <span className="label">{p.label}</span>
+                                        <span className="printed text-sm leading-relaxed">
+                                            {p.line}
+                                        </span>
+                                        {flip && <span className="mt-auto pt-8">{meta}</span>}
                                     </span>
-                                    <span className="printed text-sm leading-relaxed">
-                                        {p.line}
-                                    </span>
-                                    <span className="mt-auto flex flex-wrap gap-2 pt-1">
-                                        {p.tags.map((t) => (
-                                            <span
-                                                key={t}
-                                                className="rounded-full border border-line bg-surface/60 px-3 py-1 text-sm text-ink"
-                                            >
-                                                {t}
-                                            </span>
-                                        ))}
+                                    <span className="block shrink-0 overflow-hidden">
+                                        <Image
+                                            src={p.img}
+                                            alt=""
+                                            width={p.size[0]}
+                                            height={p.size[1]}
+                                            sizes="(min-width: 768px) 280px, 384px"
+                                            className={`block h-auto w-full transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${p.href ? "[@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]" : ""}`}
+                                        />
                                     </span>
                                 </span>
                             </Card>
@@ -141,6 +142,44 @@ function WithYC({ name }: { name: string }) {
                 />
             </svg>
             YC{after}
+        </span>
+    );
+}
+
+function Logo({ name }: { name: "bounce" | "appx" | "eight" }) {
+    if (name === "bounce")
+        return (
+            <Image
+                src="/assets/cases/logos/bounce.svg"
+                alt=""
+                width={43}
+                height={37}
+                className="h-[37.48px] w-[42.63px]"
+            />
+        );
+    if (name === "appx")
+        return (
+            <span className="relative block h-10 w-[85px] shrink-0 overflow-hidden">
+                <Image
+                    src="/assets/cases/logos/appx.png"
+                    alt=""
+                    width={439}
+                    height={216}
+                    className="absolute top-[-16.67%] left-[-12.05%] h-[133.33%] w-[126.7%] max-w-none"
+                />
+            </span>
+        );
+    return (
+        <span className="grid size-10 shrink-0 place-items-center rounded-[6.2px] bg-linear-to-b from-[#784bea] to-[#4620a5]">
+            <span className="relative block h-[20.26px] w-[12.93px]">
+                <Image
+                    src="/assets/cases/logos/eight-mark.svg"
+                    alt=""
+                    width={63}
+                    height={96}
+                    className="absolute top-[-0.22%] left-[-3.78%] h-[104.83%] w-[107.56%] max-w-none"
+                />
+            </span>
         </span>
     );
 }

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Nav } from "@/components/Nav";
-import { Footer } from "@/components/Footer";
-import { AboutCollage } from "@/components/about/AboutCollage";
-import { Journey } from "@/components/about/Journey";
-import { OffScreen } from "@/components/about/OffScreen";
+
+import { AboutCollage, OPENING } from "@/components/about/AboutCollage";
+import { HOLDS, Journey } from "@/components/about/Journey";
+import { BY_HAND, OffScreen } from "@/components/about/OffScreen";
+import { Trail } from "@/components/about/Trail";
 import { ImageZoom } from "@/components/casestudy/ImageZoom";
+import { Footer } from "@/components/Footer";
+import { Nav } from "@/components/Nav";
 
 export const metadata: Metadata = {
     title: "About · Sanskriti",
@@ -12,19 +14,21 @@ export const metadata: Metadata = {
         "Who Sanskriti is: the kid who drew, now a product designer who builds what she designs.",
 };
 
-// The About page. More sections will follow the opening collage.
+const holds = [OPENING, ...Object.values(HOLDS), BY_HAND];
+const beats = holds.reduce((sum, hold) => sum + hold + 1, -1);
+
 export default function AboutPage() {
     return (
-        <div className="mx-auto w-full max-w-[874px] px-6">
-            <Nav />
-            <main>
+        <>
+            <Trail nav={<Nav />} scenes={holds.length} beats={beats}>
                 <AboutCollage />
                 <Journey />
                 <OffScreen />
-            </main>
-            <Footer />
-            {/* tap any photo on the page to see it in a popup (same viewer as the case studies) */}
+            </Trail>
+            <div className="mx-auto w-full max-w-[874px] px-6">
+                <Footer />
+            </div>
             <ImageZoom within="main" minWidth={60} fullSize={false} />
-        </div>
+        </>
     );
 }

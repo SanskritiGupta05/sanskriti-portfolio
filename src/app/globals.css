@@ -12,6 +12,7 @@
     --line: #e2e2e2;
     --dot: #dcd7cf;
     --surface: #f4f2ee;
+    --stamp: #f8f8f8;
 
     --background: var(--bg);
     --foreground: var(--ink);
@@ -41,6 +42,7 @@
     --line: #2f2d37;
     --dot: #34313d;
     --surface: #23212b;
+    --stamp: #24222c;
     --destructive: #e07a62;
 }
 
@@ -106,6 +108,40 @@
     -webkit-text-stroke: 0.25px currentColor;
 }
 
+@utility stamp {
+    --hole: 5px;
+    --pitch: 16px;
+    background-color: var(--stamp);
+    -webkit-mask:
+        linear-gradient(#000 0 0) center / calc(100% - 2 * var(--hole)) calc(100% - 2 * var(--hole))
+            no-repeat,
+        radial-gradient(circle at 50% 0, #0000 var(--hole), #000 calc(var(--hole) + 0.5px)) top /
+            var(--pitch) calc(2 * var(--hole)) round no-repeat,
+        radial-gradient(circle at 50% 100%, #0000 var(--hole), #000 calc(var(--hole) + 0.5px))
+            bottom / var(--pitch) calc(2 * var(--hole)) round no-repeat,
+        radial-gradient(circle at 0 50%, #0000 var(--hole), #000 calc(var(--hole) + 0.5px)) left /
+            calc(2 * var(--hole)) var(--pitch) no-repeat round,
+        radial-gradient(circle at 100% 50%, #0000 var(--hole), #000 calc(var(--hole) + 0.5px))
+            right / calc(2 * var(--hole)) var(--pitch) no-repeat round;
+    mask:
+        linear-gradient(#000 0 0) center / calc(100% - 2 * var(--hole)) calc(100% - 2 * var(--hole))
+            no-repeat,
+        radial-gradient(circle at 50% 0, #0000 var(--hole), #000 calc(var(--hole) + 0.5px)) top /
+            var(--pitch) calc(2 * var(--hole)) round no-repeat,
+        radial-gradient(circle at 50% 100%, #0000 var(--hole), #000 calc(var(--hole) + 0.5px))
+            bottom / var(--pitch) calc(2 * var(--hole)) round no-repeat,
+        radial-gradient(circle at 0 50%, #0000 var(--hole), #000 calc(var(--hole) + 0.5px)) left /
+            calc(2 * var(--hole)) var(--pitch) no-repeat round,
+        radial-gradient(circle at 100% 50%, #0000 var(--hole), #000 calc(var(--hole) + 0.5px))
+            right / calc(2 * var(--hole)) var(--pitch) no-repeat round;
+}
+
+@utility stamp-line {
+    --stamp-line: color-mix(in srgb, var(--line) 50%, transparent);
+    filter: drop-shadow(1px 0 0 var(--stamp-line)) drop-shadow(-1px 0 0 var(--stamp-line))
+        drop-shadow(0 1px 0 var(--stamp-line)) drop-shadow(0 -1px 0 var(--stamp-line));
+}
+
 @utility label {
     font-size: var(--text-sm);
     line-height: var(--text-sm--line-height);
@@ -127,6 +163,12 @@
         font-size: var(--text-base);
         line-height: var(--text-base--line-height);
         overflow-x: hidden;
+    }
+    @supports (overflow: clip) {
+        html,
+        body {
+            overflow-x: clip;
+        }
     }
     * {
         @apply border-border outline-ring/50;

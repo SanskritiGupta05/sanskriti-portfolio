@@ -8,7 +8,7 @@ import c_hooked from "../../../public/assets/about/books/hooked.jpg";
 import c_ikigai from "../../../public/assets/about/books/ikigai.jpg";
 import c_steal_like_an_artist from "../../../public/assets/about/books/steal-like-an-artist.jpg";
 import c_think_straight from "../../../public/assets/about/books/think-straight.jpg";
-import { hand } from "./paper";
+
 const BOOKS: {
     title: string;
     spine: string;
@@ -17,7 +17,6 @@ const BOOKS: {
     fg: string;
     ar?: number;
     cover?: StaticImageData;
-    font?: "serif" | "sans" | "hand";
     front?: { kicker: string; main: string; sub: string };
 }[] = [
     {
@@ -27,7 +26,6 @@ const BOOKS: {
         author: "Héctor García & Francesc Miralles",
         bg: "#9dd0e1",
         fg: "#1d2b36",
-        font: "serif",
     },
     {
         title: "Your Name.",
@@ -57,7 +55,6 @@ const BOOKS: {
         author: "Darius Foroux",
         bg: "#ff6900",
         fg: "#141414",
-        font: "sans",
     },
     {
         title: "More Days at the Morisaki Bookshop",
@@ -74,7 +71,6 @@ const BOOKS: {
         author: "Satoshi Yagisawa",
         bg: "#2f3d33",
         fg: "#f3ead2",
-        font: "serif",
     },
     {
         title: "The $100 Startup",
@@ -83,7 +79,6 @@ const BOOKS: {
         author: "Chris Guillebeau",
         bg: "#fffdea",
         fg: "#c8392c",
-        font: "sans",
     },
     {
         title: "The Courage to Be Disliked",
@@ -92,7 +87,6 @@ const BOOKS: {
         author: "Ichiro Kishimi & Fumitake Koga",
         bg: "#e6ded3",
         fg: "#2b2a28",
-        font: "serif",
     },
     {
         title: "Steal Like an Artist",
@@ -101,7 +95,6 @@ const BOOKS: {
         author: "Austin Kleon",
         bg: "#000000",
         fg: "#ffffff",
-        font: "hand",
     },
     {
         title: "Hooked",
@@ -110,7 +103,6 @@ const BOOKS: {
         author: "Nir Eyal",
         bg: "#e5e434",
         fg: "#141414",
-        font: "sans",
     },
     {
         title: "Atomic Habits",
@@ -119,17 +111,11 @@ const BOOKS: {
         author: "James Clear",
         bg: "#eee7e1",
         fg: "#9b7b45",
-        font: "sans",
     },
 ];
 
 const box =
     "relative block [--d:96px] [--w:25px] md:[--d:120px] md:[--w:34px] w-[var(--w)] [transform-style:preserve-3d] [transform:translateZ(calc(var(--d)/-2))] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] outline-none group-hover:[transform:translateY(-18px)_translateZ(18px)_rotateY(-90deg)] group-focus-within:[transform:translateY(-18px)_translateZ(18px)_rotateY(-90deg)] motion-reduce:transition-none";
-const spineFont = {
-    serif: "font-serif text-sm font-semibold tracking-wide",
-    sans: "font-[system-ui] text-[13px] font-extrabold tracking-wide",
-    hand: `${hand.className} text-sm`,
-};
 const face = "absolute top-0 h-full [backface-visibility:hidden] ring-1 ring-black/10";
 
 export function Bookshelf() {
@@ -159,7 +145,7 @@ export function Bookshelf() {
                                 style={{ background: b.bg, color: b.fg }}
                             >
                                 <span
-                                    className={`max-h-[90%] rotate-180 overflow-hidden leading-none whitespace-nowrap [writing-mode:vertical-rl] ${b.font ? spineFont[b.font] : "text-[13px] font-bold"}`}
+                                    className={`max-h-[90%] rotate-180 overflow-hidden leading-none whitespace-nowrap [writing-mode:vertical-rl] font-serif text-sm font-semibold tracking-wide`}
                                 >
                                     {b.spine}
                                 </span>

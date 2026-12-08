@@ -1,14 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { NorenMenu } from "./NorenMenu";
 import { VisitorCount } from "./VisitorCount";
 
 const link = "label !text-ink underline-offset-4 hover:underline";
 
 export function Nav() {
     return (
-        <header className="py-8">
-            <nav className="grid grid-cols-[1fr_auto_1fr] items-center gap-10">
+        <header className="max-sm:relative max-sm:z-[15] max-sm:pt-6 max-sm:pb-5 sm:py-8">
+            <NorenMenu />
+            <nav className="hidden grid-cols-[1fr_auto_1fr] items-center gap-10 sm:grid">
                 <div className="flex items-center justify-end gap-8">
                     <Link href="/work" className={link}>
                         Work

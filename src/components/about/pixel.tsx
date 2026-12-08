@@ -1,3 +1,5 @@
+import "./pixel.css";
+
 const PAL: Record<string, string> = {
     k: "#2b2a28",
     w: "#f4efe6",
@@ -267,56 +269,33 @@ const SPRITES = {
 
 export type PixelName = keyof typeof SPRITES;
 
-const CSS = `
-.px-steam{animation:px-steam 2.4s ease-in-out infinite}
-@keyframes px-steam{0%,100%{opacity:.25;transform:translateY(1px)}50%{opacity:1;transform:translateY(-1px)}}
-.px-blink{transform-box:fill-box;transform-origin:center;animation:px-blink 3.6s infinite}
-@keyframes px-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-.px-clap{transform-box:fill-box;transform-origin:0% 100%;animation:px-clap 2.2s infinite}
-@keyframes px-clap{0%,60%,100%{transform:rotate(0)}70%,85%{transform:rotate(-14deg)}}
-.px-twinkle{transform-box:fill-box;transform-origin:center;animation:px-twinkle 1.8s ease-in-out infinite}
-@keyframes px-twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
-.px-all{transform-box:fill-box;transform-origin:center}
-.px-computer{animation:px-bob 2.6s steps(2) infinite}
-@keyframes px-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
-.px-palette{animation:px-wiggle 2.8s steps(3) infinite}
-@keyframes px-wiggle{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-10deg)}85%{transform:rotate(10deg)}}
-.px-pencil{animation:px-scribble 1.6s steps(4) infinite}
-@keyframes px-scribble{0%,100%{transform:translate(0,0)}25%{transform:translate(1px,-1px)}50%{transform:translate(0,0)}75%{transform:translate(1px,1px)}}
-.px-code{animation:px-pulse 2.2s steps(2) infinite}
-@keyframes px-pulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
-.px-mic{transform-origin:50% 100%;animation:px-tilt 2.4s steps(3) infinite}
-@keyframes px-tilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
-.px-book{animation:px-flip 3s steps(3) infinite}
-@keyframes px-flip{0%,70%,100%{transform:scaleX(1)}80%{transform:scaleX(-1)}90%{transform:scaleX(1)}}
-.px-clay{transform-origin:50% 100%;animation:px-squish 2.4s steps(3) infinite}
-@keyframes px-squish{0%,100%{transform:scale(1,1)}50%{transform:scale(1.1,.88)}}
-.px-flower{transform-origin:50% 100%;animation:px-sway 2.8s steps(4) infinite}
-@keyframes px-sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
-.px-heart{animation:px-beat 1.4s steps(2) infinite}
-@keyframes px-beat{0%,40%,100%{transform:scale(1)}20%,60%{transform:scale(1.15)}}
-@media (prefers-reduced-motion:reduce){.px-steam,.px-blink,.px-clap,.px-twinkle,.px-all{animation:none}}
-`;
-
-function rects(rows: string[], only?: number[]) {
-    const out: React.ReactNode[] = [];
+function shapes(rows: string[], only?: number[]) {
+    const byColor = new Map<string, string>();
     rows.forEach((row, y) => {
         if (only && !only.includes(y)) return;
-        [...row].forEach((ch, x) => {
-            if (ch !== "." && PAL[ch])
-                out.push(
-                    <rect
-                        key={`${x}-${y}`}
-                        x={x}
-                        y={y}
-                        width={1.02}
-                        height={1.02}
-                        fill={PAL[ch]}
-                    />,
-                );
-        });
+        for (const run of row.matchAll(/([a-z])\1*/g)) {
+            const w = run[0].length + 0.02;
+            const d = `M${run.index} ${y}h${w}v1.02h-${w}z`;
+            byColor.set(run[1], (byColor.get(run[1]) ?? "") + d);
+        }
     });
-    return out;
+    return [...byColor].map(([c, d]) => <path key={c} d={d} fill={PAL[c]} />);
+}
+
+const token = /(\S* ?:[a-z]+:\S*)/;
+
+export function withPixels(text: string) {
+    return text.split(token).map((part, i) => {
+        if (i % 2 === 0) return part;
+        const [before, name, after] = part.split(":");
+        return (
+            <span key={i} className="whitespace-nowrap">
+                {before}
+                <Pixel name={name as PixelName} />
+                {after}
+            </span>
+        );
+    });
 }
 
 export function Pixel({
@@ -341,9 +320,8 @@ export function Pixel({
             aria-hidden={label ? undefined : true}
             className={`inline-block shrink-0 align-[-0.25em] [filter:none] ${className}`}
         >
-            <style>{CSS}</style>
-            <g className={s.anim ? undefined : `px-all px-${name}`}>{rects(still)}</g>
-            {s.anim && <g className={s.anim.cls}>{rects(s.rows, s.anim.rows)}</g>}
+            <g className={s.anim ? undefined : `px-all px-${name}`}>{shapes(still)}</g>
+            {s.anim && <g className={s.anim.cls}>{shapes(s.rows, s.anim.rows)}</g>}
         </svg>
     );
 }
