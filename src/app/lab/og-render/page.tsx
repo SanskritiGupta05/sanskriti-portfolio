@@ -103,7 +103,7 @@ function Home() {
 function CaseFolder({ title, line, img }: { title: string; line: string; img: string }) {
     return (
         <div className="absolute inset-0 bg-[#f7f3ec]">
-            <div className="absolute top-[92px] right-[60px] bottom-[-40px] left-[110px]">
+            <div className="absolute top-[92px] right-[-40px] bottom-[-40px] left-[110px]">
                 <Folder />
                 <div className="relative h-full">
                     <PaperEdge />
@@ -114,7 +114,7 @@ function CaseFolder({ title, line, img }: { title: string; line: string; img: st
                     >
                         Case study
                     </span>
-                    <div className="relative grid h-[498px] grid-cols-[1fr_400px] gap-12 pt-14 pr-14 pl-[120px]">
+                    <div className="relative grid h-[498px] grid-cols-[1fr_400px] gap-12 pt-14 pr-[156px] pl-[120px]">
                         <div className="flex flex-col">
                             <span className="font-mono text-[18px] tracking-[0.14em] text-[#8a8a8a] uppercase">
                                 Sanskriti Gupta · Portfolio
