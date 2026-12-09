@@ -899,3 +899,4 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 - **2026-12-09:** AppX: CMS comes first, in the "Worked across" line (CMS, Mobile, Web, TeachX) and as the first card (her ask).
 - **2026-12-09:** AppX: "CMS" now reads "AppX CMS" in Worked across and on its card.
 - **2026-12-09:** AppX hero image has a subtle 1px `border-line` outline (her ask).
+- **2026-12-10:** Toolkit: the "Tools I use day to day" headline is removed (her ask); the chip next to the pixel pencil now reads **My toolkit** and is the section's h2.

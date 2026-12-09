@@ -335,23 +335,18 @@ function Keyboard() {
 export function Toolkit() {
     return (
         <section aria-labelledby="toolkit-title" className="pt-20">
-            <Reveal className="mb-4 flex items-center gap-3">
+            <Reveal className="mb-8 flex items-center gap-3">
                 <span
                     aria-hidden="true"
                     className="grid h-11 w-13 rotate-6 place-items-center overflow-hidden rounded-lg border border-[#cfe0ef] bg-[#eef5fb] shadow-[0_3px_0_#cfe0ef]"
                 >
                     <PixelPencil />
                 </span>
-                <span className="label rounded-sm bg-[#e8f1f9] px-2.5 py-1 !text-[#2b5f8c]">
-                    Toolkit
-                </span>
-            </Reveal>
-            <Reveal>
                 <h2
                     id="toolkit-title"
-                    className="mb-8 font-serif text-h2m text-head italic md:text-h2"
+                    className="label rounded-sm bg-[#e8f1f9] px-2.5 py-1 !text-[#2b5f8c]"
                 >
-                    Tools I use day to day
+                    My toolkit
                 </h2>
             </Reveal>
             <Reveal>
