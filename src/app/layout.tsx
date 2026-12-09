@@ -26,6 +26,11 @@ const redaction35 = localFont({
 export const metadata: Metadata = {
     title: "Sanskriti",
     description: "Product designer who builds what she designs.",
+    // Link previews: images come from the `opengraph-image.png` files next to each route
+    // (Pixel Sanskriti site-wide, a case study folder per case study).
+    metadataBase: new URL("https://www.sanskritigupta.in"),
+    openGraph: { siteName: "Sanskriti Gupta", type: "website" },
+    twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
