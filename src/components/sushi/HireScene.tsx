@@ -3,7 +3,8 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 
-import { CASE, GIRL } from "../../../assets/footer/sprites.js";
+import { GIRL } from "../../../assets/footer/sprites.js";
+import { CASE } from "../../../assets/footer/suitcase-figma.js";
 import { EmaPlaque } from "./EmaPlaque";
 
 export type Social = { name: string; href: string; icon: "x" | "linkedin" | "instagram" };
@@ -453,7 +454,7 @@ export function HireScene({
             <EmaPlaque calendly={calendly} />
             <PixelSuitcase
                 links={stickers}
-                className="absolute right-[max(20px,calc(50%-320px))] bottom-[-84px] w-[92px] md:right-[max(24px,calc(50%-320px))] xl:right-auto xl:left-[calc(50%+270px)]"
+                className="absolute right-[max(20px,calc(50%-320px))] bottom-[-74px] w-[92px] md:right-[max(24px,calc(50%-320px))] xl:right-auto xl:left-[calc(50%+270px)]"
             />
             <PixelGirl
                 socials={SOCIAL_ORDER.map((k) =>
