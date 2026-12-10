@@ -41,7 +41,7 @@ void main() {
     pigment = clamp(pigment * (1.0 - rim * 0.12), 0.0, 1.0);
 
     // Night: each part of the scene gets its own night colour, picked from its day hue.
-    // Mist and sakura: moonlight (indigo shadows to silver, a little of their own hue kept).
+    // Mist: moonlight (indigo shadows to silver, a little of its own hue kept).
     // Fuji and the hills (blue): a deep moonlit blue, with only the snow turning pale silver.
     // Temple wood and roofs (red-brown, orange): dusky vermilion lacquer, as if lantern-lit.
     // Paper and lanterns (cream): a warm amber glow, like lit windows.
@@ -57,7 +57,11 @@ void main() {
     vec3 fuji = mix(vec3(0.16, 0.23, 0.46), vec3(0.84, 0.89, 1.0), smoothstep(0.82, 0.95, lum));
     vec3 temple = mix(vec3(0.27, 0.08, 0.11), vec3(0.84, 0.36, 0.26), smoothstep(0.25, 0.8, lum));
     vec3 lamp = mix(vec3(0.62, 0.36, 0.16), vec3(1.0, 0.8, 0.48), smoothstep(0.6, 0.95, lum));
+    // Sakura (pink): a dusky moonlit mauve-rose, softer and cooler than the day pink.
+    float pink = smoothstep(0.08, 0.2, pigment.r - pigment.g) * (1.0 - warm) * (1.0 - cool);
+    vec3 sakura = mix(vec3(0.26, 0.15, 0.27), vec3(0.74, 0.56, 0.72), smoothstep(0.45, 0.92, lum));
     vec3 night = mix(moonlit, fuji, cool);
+    night = mix(night, sakura, pink);
     night = mix(night, temple, warm);
     night = mix(night, lamp, glow);
     pigment = mix(pigment, night, uNight);
