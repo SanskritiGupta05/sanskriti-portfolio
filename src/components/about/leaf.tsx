@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 
-const SCENES = 8;
+const SCENES = 9;
 
 export function Leaf({ n }: { n: number }) {
     return (

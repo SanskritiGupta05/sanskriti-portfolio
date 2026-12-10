@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe projects · technical transitions</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/redaction@5.1.0/index.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  :root { --ink: #2b2a28; --head: #1c1b19; --muted: #77716a; --line: #e2e2e2; --blue: #2f6fed; --ease: cubic-bezier(0.23, 1, 0.32, 1); }
+  body { background: #fff; color: var(--ink); font-family: 'Courier New', Courier, monospace; font-size: 16px; line-height: 1.6; }
+  .wrap { max-width: 840px; margin: 0 auto; padding: 56px 24px 120px; }
+  .eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  h1 { font-family: 'Redaction', Georgia, serif; font-weight: 400; font-size: 40px; color: var(--head); margin: 4px 0 8px; }
+  .intro { color: var(--muted); font-size: 14px; max-width: 60ch; }
+  .demo { margin-top: 72px; }
+  .demo-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
+  .demo h2 { font-family: 'Redaction', Georgia, serif; font-weight: 400; font-size: 28px; color: var(--head); }
+  .demo h2 small { font-family: 'Courier New', monospace; font-size: 13px; color: #b53424; background: #fdece6; padding: 2px 8px; border-radius: 4px; margin-left: 10px; vertical-align: middle; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .note { font-size: 13px; color: var(--muted); margin-bottom: 20px; max-width: 64ch; }
+  .replay { font: inherit; font-size: 13px; border: 1px solid var(--line); background: #fff; color: var(--head); padding: 6px 12px; border-radius: 8px; cursor: pointer; transition: transform .16s var(--ease); white-space: nowrap; }
+  .replay:active { transform: scale(.97); }
+  .stack { display: grid; gap: 16px; }
+
+  .card { position: relative; display: flex; gap: 20px; border: 1px solid var(--line); border-radius: 20px; padding: 12px; background: #fff; color: var(--head); text-decoration: none; transition: transform .2s var(--ease), border-color .2s var(--ease); }
+  .thumb { position: relative; width: 240px; aspect-ratio: 4 / 3; flex-shrink: 0; border-radius: 14px; overflow: hidden; background: #f4f2ee; }
+  .thumb img, .thumb canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .body { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 4px 8px 4px 0; min-width: 0; }
+  .title { font-family: 'Redaction', Georgia, serif; font-size: 26px; line-height: 1.2; }
+  .line { font-size: 14px; line-height: 1.6; color: var(--ink); max-width: 52ch; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { border-radius: 999px; background: #fde7e1; color: #b53424; font-size: 13px; padding: 3px 12px; }
+  .tools { font-size: 12px; color: var(--muted); }
+  @media (max-width: 640px) { .card { flex-direction: column; } .thumb { width: 100%; } }
+
+  .bp { position: absolute; inset: -1px; border-radius: 20px; pointer-events: none; opacity: 0; transition: opacity .2s var(--ease);
+    background-image: linear-gradient(rgba(47,111,237,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(47,111,237,.07) 1px, transparent 1px);
+    background-size: 12px 12px; border: 1px dashed rgba(47,111,237,.55); }
+  .bp.on { opacity: 1; }
+  .box { position: absolute; border: 1px dashed var(--blue); background: rgba(47,111,237,.05); opacity: 0; transform: translateY(4px); transition: opacity .2s var(--ease), transform .2s var(--ease); }
+  .box.on { opacity: 1; transform: none; }
+  .box i { position: absolute; left: -1px; top: -17px; font-style: normal; font-size: 10px; line-height: 16px; padding: 0 4px; background: var(--blue); color: #fff; border-radius: 3px 3px 0 0; white-space: nowrap; }
+  .wire [data-part] { opacity: 0; transform: translateY(4px); transition: opacity .25s var(--ease), transform .25s var(--ease); }
+  .wire [data-part].in { opacity: 1; transform: none; }
+  .wire.building { border-color: transparent; }
+
+  .inspect { position: absolute; inset: -1px; border-radius: 20px; pointer-events: none; opacity: 0; transition: opacity .15s var(--ease); border: 12px solid rgba(147,196,125,.42); }
+  .inspect::after { content: ""; position: absolute; inset: 0; background: rgba(111,168,220,.16); border-radius: 8px; }
+  .tip { position: absolute; left: 0; bottom: calc(100% + 8px); background: #1c1b19; color: #e8e6e1; font-size: 11px; line-height: 1.5; padding: 6px 10px; border-radius: 6px; white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity .15s var(--ease), transform .15s var(--ease); pointer-events: none; z-index: 2; }
+  .tip b { color: #d19aff; font-weight: 400; } .tip em { color: #9aa0a6; font-style: normal; } .tip u { color: #8ab4f8; text-decoration: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .inspectable:hover .inspect, .inspectable:hover .tip { opacity: 1; transform: none; }
+  }
+
+  .log { position: absolute; left: 8px; right: 8px; bottom: 8px; background: rgba(20,19,24,.88); color: #d7f5d0; font-size: 11px; line-height: 1.4; padding: 6px 8px; border-radius: 6px; white-space: nowrap; overflow: hidden; transition: opacity .2s var(--ease); }
+  .log .dim { color: #8a8794; } .log .ok { color: #7ee787; }
+  .log.gone { opacity: 0; }
+
+  .code .thumb pre { position: absolute; inset: 0; margin: 0; padding: 14px; background: #17161e; color: #d4d2dc; font-size: 11px; line-height: 1.55; white-space: pre; overflow: hidden; }
+  .code .thumb pre .k { color: #ff9e8a; } .code .thumb pre .s { color: #a5d6a7; } .code .thumb pre .f { color: #8ab4f8; } .code .thumb pre .c { color: #6f6c7a; }
+  .code .thumb img { transition: transform .25s var(--ease); z-index: 1; box-shadow: 8px 0 24px rgba(0,0,0,.25); border-radius: 14px; }
+  @media (hover: hover) and (pointer: fine) {
+    .code .card:hover .thumb img { transform: translateX(-70%) rotate(-3deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0s !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="eyebrow">Portfolio · home · vibe-coded projects</span>
+  <h1>Technical transitions, four ways</h1>
+  <p class="intro">Each demo uses the real cards. Press Replay to run the scroll-in again, and hover the cards to see the hover state. The code snippets in demo 3 are placeholders.</p>
+
+  <section class="demo" id="d0">
+    <div class="demo-head"><h2>1 + 4 together <small>my pick</small></h2><button class="replay" data-run="combo">Replay</button></div>
+    <p class="note">Blueprint boxes with sizes draw in, the real content renders into them, titles decode. Hover shows a DevTools-style inspect overlay.</p>
+    <div class="stack wire" data-mount="combo"></div>
+  </section>
+
+  <section class="demo" id="d1">
+    <div class="demo-head"><h2>1 · Wireframe → render</h2><button class="replay" data-run="wire">Replay</button></div>
+    <p class="note">The layout appears as a blueprint first, then compiles into the real card. Hover to inspect.</p>
+    <div class="stack wire" data-mount="wire"></div>
+  </section>
+
+  <section class="demo" id="d2">
+    <div class="demo-head"><h2>2 · Build log, then preview</h2><button class="replay" data-run="log">Replay</button></div>
+    <p class="note">A terminal line types out over the thumbnail while the image sharpens from blocky pixels to full detail.</p>
+    <div class="stack" data-mount="log"></div>
+  </section>
+
+  <section class="demo code" id="d3">
+    <div class="demo-head"><h2>3 · Code behind the card</h2></div>
+    <p class="note">Hover a card: the thumbnail slides aside and shows the code underneath. Hover only, so there's nothing to replay.</p>
+    <div class="stack" data-mount="code"></div>
+  </section>
+
+  <section class="demo" id="d4">
+    <div class="demo-head"><h2>4 · Decoding titles</h2><button class="replay" data-run="decode">Replay</button></div>
+    <p class="note">Project names scramble through characters and settle left to right.</p>
+    <div class="stack" data-mount="decode"></div>
+  </section>
+</div>
+
+<script>
+const PROJECTS = [
+  { name: "Spider-Verse Interaction", slug: "spider-verse", line: "What if a mystery card could come to life? An interactive Spider-Verse-inspired experiment with a little cinematic magic.", tags: ["Creative Coding", "AI"], tools: "chatgpt · figma · cursor · xcode", img: "spider-verse.webp", ms: 312,
+    code: `<span class="c">// card.swift</span>\n<span class="k">struct</span> <span class="f">MysteryCard</span>: View {\n  <span class="k">@State var</span> tilt = <span class="f">CGSize</span>.zero\n  <span class="k">var</span> body: <span class="k">some</span> View {\n    <span class="f">CardFace</span>()\n      .rotation3DEffect(\n        .degrees(tilt.width / <span class="s">8</span>),\n        axis: (<span class="s">0</span>, <span class="s">1</span>, <span class="s">0</span>))\n      .gesture(drag)\n  }\n}` },
+  { name: "UX Laws: Learn Design Psychology", slug: "ux-laws", line: "An interactive way to explore UX laws, understand the psychology behind better design and make it easier to remember.", tags: ["Learning Experience", "AI"], tools: "figma · claude · xcode", img: "uxie.webp", ms: 268,
+    code: `<span class="c">// laws.ts</span>\n<span class="k">export const</span> hick = {\n  name: <span class="s">"Hick's Law"</span>,\n  rule: <span class="s">"More choices,</span>\n<span class="s">    slower decisions"</span>,\n  demo: <span class="f">ChoiceGrid</span>,\n};\n\n<span class="k">const</span> t = <span class="f">log2</span>(n + <span class="s">1</span>);` },
+  { name: "Little Lights", slug: "little-lights", line: "A Diwali-inspired experiment exploring light, interaction and the joy of making something just for this occasion.", tags: ["Creative Experiment", "Diwali"], tools: "figma · claude", img: "little-lights.webp", ms: 241,
+    code: `<span class="c">// diya.js</span>\n<span class="k">function</span> <span class="f">light</span>(diya) {\n  diya.flame = <span class="s">1</span>;\n  glow.<span class="f">animate</span>(\n    [{ opacity: <span class="s">0</span> }, { opacity: <span class="s">1</span> }],\n    { duration: <span class="s">240</span> }\n  );\n}\n\ndiyas.<span class="f">forEach</span>(light);` },
+];
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+
+function cardHTML(p, { inspect = false, log = false, code = false } = {}) {
+  return `<a class="card${inspect ? " inspectable" : ""}" href="#" onclick="return false">
+    <span class="thumb" data-part="thumb">${code ? `<pre>${p.code}</pre>` : ""}<img src="${p.img}" alt="">${log ? `<span class="log"></span>` : ""}</span>
+    <span class="body">
+      <span class="title" data-part="title">${p.name}</span>
+      <span class="line" data-part="line">${p.line}</span>
+      <span class="foot" data-part="foot"><span class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</span><span class="tools">${p.tools}</span></span>
+    </span>
+    ${inspect ? `<span class="inspect"></span><span class="tip"><b>a</b>.vibe-card <em>· 780 × 204 · padding 12</em><br><u>font</u> Redaction 400 / Courier New<br><u>stack</u> ${p.tools}</span>` : ""}
+    <span class="bp"></span>
+  </a>`;
+}
+
+function mount(name, opts) {
+  const el = document.querySelector(`[data-mount="${name}"]`);
+  el.innerHTML = PROJECTS.map((p) => cardHTML(p, opts)).join("");
+  return [...el.children];
+}
+
+const GLYPHS = "<>/_-=+*01";
+async function decode(el, text, dur = 600) {
+  if (reduce) { el.textContent = text; return; }
+  el.textContent = text;
+  el.style.height = el.offsetHeight + "px";
+  el.style.overflow = "hidden";
+  const start = performance.now();
+  return new Promise((done) => {
+    function frame(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const settled = Math.floor(t * text.length);
+      let out = "";
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        out += i < settled || c === " " ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      }
+      el.textContent = out;
+      t < 1 ? requestAnimationFrame(frame) : (el.textContent = text, el.style.height = "", el.style.overflow = "", done());
+    }
+    requestAnimationFrame(frame);
+  });
+}
+
+const LABELS = { thumb: (r) => `img ${Math.round(r.width)} × ${Math.round(r.height)}`, title: () => "h3 · Redaction 26", line: () => "p · Courier 14 / 1.6", foot: () => "tags · stack" };
+
+async function buildCard(card, i, withDecode) {
+  const bp = card.querySelector(".bp");
+  bp.innerHTML = "";
+  card.classList.add("building");
+  const parts = [...card.querySelectorAll("[data-part]")];
+  parts.forEach((p) => p.classList.remove("in"));
+  const title = card.querySelector(".title");
+  const name = PROJECTS[i].name;
+  const cr = card.getBoundingClientRect();
+  const boxes = parts.map((p) => {
+    const r = p.getBoundingClientRect();
+    const b = document.createElement("span");
+    b.className = "box";
+    b.style.cssText = `left:${r.left - cr.left}px;top:${r.top - cr.top}px;width:${r.width}px;height:${r.height}px`;
+    b.innerHTML = `<i>${LABELS[p.dataset.part](r)}</i>`;
+    bp.appendChild(b);
+    return b;
+  });
+  await wait(i * 140);
+  bp.classList.add("on");
+  for (const b of boxes) { await wait(70); b.classList.add("on"); }
+  await wait(380);
+  for (let k = 0; k < parts.length; k++) {
+    parts[k].classList.add("in");
+    boxes[k].classList.remove("on");
+    if (withDecode && parts[k] === title) decode(title, name);
+    await wait(90);
+  }
+  await wait(120);
+  bp.classList.remove("on");
+  card.classList.remove("building");
+}
+
+async function runWire(name, withDecode) {
+  const cards = mount(name, { inspect: true });
+  cards.forEach((c, i) => withDecode && (c.querySelector(".title").textContent = PROJECTS[i].name));
+  await new Promise(requestAnimationFrame);
+  cards.forEach((c, i) => buildCard(c, i, withDecode));
+}
+
+function pixelate(thumb, img, steps) {
+  const canvas = document.createElement("canvas");
+  const r = thumb.getBoundingClientRect();
+  const dpr = devicePixelRatio || 1;
+  canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+  thumb.insertBefore(canvas, img);
+  img.style.opacity = 0;
+  const ctx = canvas.getContext("2d");
+  const ir = img.naturalWidth / img.naturalHeight, cr = canvas.width / canvas.height;
+  let sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
+  if (ir > cr) { sw = sh * cr; sx = (img.naturalWidth - sw) / 2; } else { sh = sw / cr; sy = (img.naturalHeight - sh) / 2; }
+  const tmp = document.createElement("canvas");
+  return (async () => {
+    for (const s of steps) {
+      tmp.width = Math.max(1, canvas.width / s); tmp.height = Math.max(1, canvas.height / s);
+      const t = tmp.getContext("2d");
+      t.drawImage(img, sx, sy, sw, sh, 0, 0, tmp.width, tmp.height);
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(tmp, 0, 0, canvas.width, canvas.height);
+      await wait(110);
+    }
+    img.style.opacity = 1;
+    canvas.remove();
+  })();
+}
+
+async function typeInto(el, html, text, speed = 22) {
+  for (let i = 1; i <= text.length; i++) { el.innerHTML = html(text.slice(0, i)); await wait(speed); }
+}
+
+async function runLog() {
+  const cards = mount("log", { log: true });
+  await Promise.all(cards.map((c) => { const im = c.querySelector("img"); return im.complete ? 0 : new Promise((r) => (im.onload = r)); }));
+  cards.forEach(async (c, i) => {
+    const p = PROJECTS[i];
+    const log = c.querySelector(".log");
+    const thumb = c.querySelector(".thumb");
+    const img = c.querySelector("img");
+    log.innerHTML = "";
+    await wait(i * 160);
+    const px = pixelate(thumb, img, [40, 24, 14, 8, 4, 2]);
+    await typeInto(log, (s) => `<span class="dim">$</span> ${s}`, `build ${p.slug}`);
+    await px;
+    log.innerHTML = `<span class="dim">$</span> build ${p.slug} <span class="ok">✓ ready in ${p.ms}ms</span>`;
+    await wait(900);
+    log.classList.add("gone");
+  });
+}
+
+async function runDecode() {
+  const cards = mount("decode");
+  cards.forEach((c, i) => setTimeout(() => decode(c.querySelector(".title"), PROJECTS[i].name, 700), reduce ? 0 : i * 140));
+}
+
+mount("code", { code: true });
+const RUN = { combo: () => runWire("combo", true), wire: () => runWire("wire", false), log: runLog, decode: runDecode };
+document.querySelectorAll("[data-run]").forEach((b) => b.addEventListener("click", () => RUN[b.dataset.run]()));
+
+const seen = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    seen.unobserve(e.target);
+    RUN[e.target.dataset.mount]?.();
+  }
+}, { threshold: 0.35 });
+["combo", "wire", "log", "decode"].forEach((n) => { const el = document.querySelector(`[data-mount="${n}"]`); el.innerHTML = PROJECTS.map((p) => cardHTML(p)).join(""); el.style.visibility = "hidden"; seen.observe(el); });
+const origMount = mount;
+mount = function (name, opts) { const el = document.querySelector(`[data-mount="${name}"]`); el.style.visibility = ""; return origMount(name, opts); };
+</script>
+</body>
+</html>

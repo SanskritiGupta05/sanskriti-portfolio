@@ -1,15 +1,22 @@
+import { CreditCard, House, ListChecks, Palette, Repeat, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Nav } from "@/components/Nav";
+
+import {
+    CheckoutStory,
+    KycCardsStory,
+    PlansStory,
+    RenewStory,
+    RideStory,
+    ScooterStory,
+} from "@/components/casestudy/bounceAnims";
 import {
     Benchmark,
     FeatureTestimonial,
     MarkerBand,
     OutcomeCards,
 } from "@/components/casestudy/bounceOutcome";
-import { Footer } from "@/components/Footer";
-import { CaseStudyFrame, type TocItem } from "@/components/casestudy/Margin";
 import {
     BigStats,
     Body,
@@ -25,19 +32,13 @@ import {
     Solution,
     Tags,
 } from "@/components/casestudy/bounceStory";
-import { Mark } from "@/components/casestudy/Mark";
-import { KycFlowScreens } from "@/components/casestudy/kycFlow";
-import { TakeStatements, UiBento } from "@/components/casestudy/uiLayer";
 import { HubMergeFigma } from "@/components/casestudy/HubMergeFigma";
-import {
-    CheckoutStory,
-    RideStory,
-    RenewStory,
-    KycCardsStory,
-    PlansStory,
-    ScooterStory,
-} from "@/components/casestudy/bounceAnims";
-import { CreditCard, House, ListChecks, Palette, Repeat, Sparkles } from "lucide-react";
+import { KycFlowScreens } from "@/components/casestudy/kycFlow";
+import { CaseStudyFrame, type TocItem } from "@/components/casestudy/Margin";
+import { Mark } from "@/components/casestudy/Mark";
+import { TakeStatements, UiBento } from "@/components/casestudy/uiLayer";
+import { Footer } from "@/components/Footer";
+import { Nav } from "@/components/Nav";
 
 // a key fact inside body text: bold, in the heading ink
 function B({ children }: { children: React.ReactNode }) {

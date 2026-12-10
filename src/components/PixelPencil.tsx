@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
 
 const W = 20;
 const H = 16;

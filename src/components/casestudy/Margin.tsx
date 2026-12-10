@@ -94,7 +94,8 @@ function BackToTop({
 
 /** At night, a brand accent darker than 4.5:1 on the page is mixed toward cream until it passes; bright accents stay as they are. */
 function nightAccent(hex: string) {
-    const rgb = (h: string) => [0, 2, 4].map((i) => parseInt(h.replace("#", "").slice(i, i + 2), 16));
+    const rgb = (h: string) =>
+        [0, 2, 4].map((i) => parseInt(h.replace("#", "").slice(i, i + 2), 16));
     const lum = (c: number[]) => {
         const [r, g, b] = c.map((v) => {
             v /= 255;
@@ -201,7 +202,9 @@ export function CaseStudyFrame({
             <div
                 ref={box}
                 className="relative [--cs-accent:var(--cs-day)] dark:[--cs-accent:var(--cs-night)]"
-                style={{ "--cs-day": accent, "--cs-night": nightAccent(accent) } as React.CSSProperties}
+                style={
+                    { "--cs-day": accent, "--cs-night": nightAccent(accent) } as React.CSSProperties
+                }
             >
                 {bar}
                 <div className="md:grid md:grid-cols-[minmax(220px,22vw)_1fr] md:items-start">

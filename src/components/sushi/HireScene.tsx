@@ -3,7 +3,8 @@
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-import { CASE, GIRL } from "../../../assets/footer/sprites.js";
+import { GIRL } from "../../../assets/footer/sprites.js";
+import { CASE } from "../../../assets/footer/suitcase.js";
 
 export type Social = { name: string; href: string; icon: "x" | "linkedin" | "instagram" };
 

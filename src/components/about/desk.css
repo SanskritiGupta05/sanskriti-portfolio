@@ -1,0 +1,151 @@
+.desk-photo {
+    position: relative;
+}
+.desk-photo > .print {
+    rotate: 1.2deg;
+}
+.desk-label {
+    position: absolute;
+    z-index: 1;
+    padding: 3px 10px 4px;
+    background: #fff3b8;
+    color: #2b2a28;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.25;
+    white-space: nowrap;
+    box-shadow: 1px 2px 4px rgba(20, 12, 5, 0.5);
+}
+.desk-label:nth-child(even) {
+    background: #c9ecfb;
+}
+.page .desk-commits {
+    position: absolute;
+    z-index: 2;
+    left: 60%;
+    top: 55%;
+    width: 48%;
+}
+.desk-things {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 12px;
+    text-align: center;
+}
+.desk-things li {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+}
+.desk-things .desk-pixel {
+    width: 76px;
+    height: 76px;
+    filter: drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 2px #fff)
+        drop-shadow(0 -2px #fff) drop-shadow(1px 3px 2px rgba(50, 34, 18, 0.35));
+}
+.desk-name {
+    margin-top: 8px;
+    font-family: var(--font-serif);
+    font-size: 19px;
+    line-height: 1.2;
+    color: var(--head);
+}
+.desk-note {
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--ink);
+}
+.desk-paper {
+    padding: 14px 20px 16px;
+}
+.desk-heading {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    line-height: 1.2;
+    color: var(--head);
+}
+.desk-tools {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 10px 4px;
+    margin-top: 14px;
+}
+.desk-tools li {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.2;
+    text-align: center;
+    color: #2b2a28;
+}
+@media (min-width: 768px) {
+    .desk-things .desk-pixel {
+        width: calc(84 * var(--j));
+        height: calc(84 * var(--j));
+    }
+}
+@media (max-width: 767px) {
+    .desk-label {
+        padding: 2px 7px 3px;
+        font-size: 13px;
+    }
+    .desk-things {
+        gap: 12px 6px;
+    }
+    .desk-things .desk-pixel {
+        width: 56px;
+        height: 56px;
+    }
+    .desk-name {
+        margin-top: 5px;
+        font-size: 16px;
+    }
+    .desk-note {
+        font-size: 12px;
+    }
+    .desk-paper {
+        padding: 10px 6px 12px;
+    }
+    .desk-heading {
+        font-size: 19px;
+    }
+    .desk-tools {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        margin-top: 10px;
+    }
+    .desk-tools li {
+        font-size: 11px;
+    }
+    .scene-desk .bit-desk {
+        display: none;
+    }
+}
+@media (scripting: enabled) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+    .scene-desk .page .bit:has(.desk-things, .desk-paper) {
+        width: calc(var(--pw) * var(--jx));
+    }
+}
+@media (scripting: enabled) and (min-height: 600px) and (max-height: 760px) and (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+    .scene-desk .page + .page .bit:has(> .print) {
+        display: none;
+    }
+    .scene-desk .page + .page .bit:has(.title) {
+        top: 0;
+    }
+    .scene-desk .page .bit:has(.desk-things) {
+        top: calc(56 * var(--j));
+    }
+    .desk-things {
+        gap: 6px;
+    }
+    .desk-things .desk-pixel {
+        width: 42px;
+        height: 42px;
+    }
+    .desk-tools {
+        row-gap: 6px;
+        margin-top: 8px;
+    }
+}
