@@ -43,7 +43,21 @@ import {
 import { animate, AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-import { Btn, CARD, CountUp, Crumbs, INK, kalam, manrope, Mark, MUTED, PRIMARY, Select, Tabs, Tile } from "./teachx/ui";
+import {
+    Btn,
+    CARD,
+    CountUp,
+    Crumbs,
+    INK,
+    kalam,
+    manrope,
+    Mark,
+    MUTED,
+    PRIMARY,
+    Select,
+    Tabs,
+    Tile,
+} from "./teachx/ui";
 
 // An animated prototype of TeachX, rebuilt in code from the real screens in the TeachX Figma file
 // (mLCor1xX7PyPfypXTMusHW: Home 2.1, AI Typist 4.x, Question Paper Generator 5.x, Library 19.4,
@@ -53,7 +67,6 @@ import { Btn, CARD, CountUp, Crumbs, INK, kalam, manrope, Mark, MUTED, PRIMARY, 
 // out of frame on a zoom) while a scripted cursor works the UI. Plays while on screen; the chips
 // jump to a chapter. With reduced motion it shows still screens.
 
-
 const W = 1280; // window and stage share one coordinate space
 const H = 800;
 const REST = 0.86;
@@ -62,7 +75,13 @@ const TOPBAR = 64;
 
 type View = "home" | "typist" | "setup" | "paper" | "library" | "deck" | "checker";
 
-const CHAPTERS = ["One home, twelve tools", "Notes, typed", "A paper, set", "Library → slides", "Grading, checked"];
+const CHAPTERS = [
+    "One home, twelve tools",
+    "Notes, typed",
+    "A paper, set",
+    "Library → slides",
+    "Grading, checked",
+];
 
 type State = {
     ch: number;
@@ -187,7 +206,6 @@ const STILL: State[] = [
     { ...BASE, ch: 4, view: "checker" },
 ];
 
-
 /* ───────── sidebar + top bar (persistent, like the real app) ───────── */
 
 const NAV: { name: string; icon: ReactNode }[] = [
@@ -219,7 +237,17 @@ const ACTIVE: Record<View, string> = {
     checker: "Super Checker",
 };
 
-function NavItem({ name, icon, on, hover }: { name: string; icon: ReactNode; on: boolean; hover: boolean }) {
+function NavItem({
+    name,
+    icon,
+    on,
+    hover,
+}: {
+    name: string;
+    icon: ReactNode;
+    on: boolean;
+    hover: boolean;
+}) {
     return (
         <li
             data-t={`nav-${name}`}
@@ -227,7 +255,9 @@ function NavItem({ name, icon, on, hover }: { name: string; icon: ReactNode; on:
                 on ? "font-semibold text-[#5a2fe0]" : hover ? INK : "text-[#3a3a44]"
             }`}
         >
-            <span className={`absolute inset-0 rounded-[11px] transition-[opacity,background-color] duration-300 ${on ? "bg-[#ebe6fd] opacity-100" : hover ? "bg-[#f3f2f7] opacity-100" : "bg-[#f3f2f7] opacity-0"}`} />
+            <span
+                className={`absolute inset-0 rounded-[11px] transition-[opacity,background-color] duration-300 ${on ? "bg-[#ebe6fd] opacity-100" : hover ? "bg-[#f3f2f7] opacity-100" : "bg-[#f3f2f7] opacity-0"}`}
+            />
             <span className="relative">{icon}</span>
             <span className="relative">{name}</span>
         </li>
@@ -237,20 +267,39 @@ function NavItem({ name, icon, on, hover }: { name: string; icon: ReactNode; on:
 function Sidebar({ s }: { s: State }) {
     const active = ACTIVE[s.view];
     return (
-        <aside data-t="sidebar" className="absolute top-0 bottom-0 left-0 flex flex-col border-r border-[#ececf1] bg-white px-3 pt-4 pb-3" style={{ width: SIDEBAR }}>
+        <aside
+            data-t="sidebar"
+            className="absolute top-0 bottom-0 left-0 flex flex-col border-r border-[#ececf1] bg-white px-3 pt-4 pb-3"
+            style={{ width: SIDEBAR }}
+        >
             <div className="mb-3 flex items-center gap-2.5 px-2">
                 <Mark />
                 <span className={`text-[19px] font-bold tracking-tight ${INK}`}>TeachX</span>
             </div>
             <ul className="grid gap-0.5">
-                <NavItem name="Dashboard" icon={<LayoutGrid className="size-[17px]" />} on={active === "Dashboard"} hover={false} />
+                <NavItem
+                    name="Dashboard"
+                    icon={<LayoutGrid className="size-[17px]" />}
+                    on={active === "Dashboard"}
+                    hover={false}
+                />
                 {NAV.map((n) => (
-                    <NavItem key={n.name} {...n} on={active === n.name} hover={s.hover === n.name} />
+                    <NavItem
+                        key={n.name}
+                        {...n}
+                        on={active === n.name}
+                        hover={s.hover === n.name}
+                    />
                 ))}
             </ul>
             <ul className="mt-auto grid gap-0.5">
                 {NAV_BOTTOM.map((n) => (
-                    <NavItem key={n.name} {...n} on={active === n.name} hover={s.hover === n.name} />
+                    <NavItem
+                        key={n.name}
+                        {...n}
+                        on={active === n.name}
+                        hover={s.hover === n.name}
+                    />
                 ))}
             </ul>
             <div className="mt-2 rounded-[14px] bg-[linear-gradient(160deg,#efeafe,#f7f5ff)] p-3">
@@ -259,9 +308,13 @@ function Sidebar({ s }: { s: State }) {
                         <BarChart3 className="size-3.5" />
                     </Tile>
                     TeachX Live
-                    <span className="rounded-full bg-[#5a2fe0] px-1.5 py-px text-[9.5px] font-bold text-white">NEW</span>
+                    <span className="rounded-full bg-[#5a2fe0] px-1.5 py-px text-[9.5px] font-bold text-white">
+                        NEW
+                    </span>
                 </span>
-                <p className="mt-1.5 text-[11.5px] leading-snug text-[#6b6b78]">Live polls & leaderboards for your class.</p>
+                <p className="mt-1.5 text-[11.5px] leading-snug text-[#6b6b78]">
+                    Live polls & leaderboards for your class.
+                </p>
             </div>
         </aside>
     );
@@ -269,15 +322,22 @@ function Sidebar({ s }: { s: State }) {
 
 function Topbar() {
     return (
-        <header className="absolute top-0 right-0 flex items-center gap-3 border-b border-[#ececf1] bg-white px-6" style={{ left: SIDEBAR, height: TOPBAR }}>
+        <header
+            className="absolute top-0 right-0 flex items-center gap-3 border-b border-[#ececf1] bg-white px-6"
+            style={{ left: SIDEBAR, height: TOPBAR }}
+        >
             <span className="flex items-center gap-2 rounded-xl bg-[#f1f1f5] px-3.5 py-2 text-[13.5px] text-[#2a2a33]">
                 <CreditCard className="size-4" strokeWidth={1.8} />
                 Credits <b className="font-semibold text-[#5a2fe0]">195.00</b>
                 <ChevronDown className="size-3.5 text-[#8a8a96]" />
             </span>
-            <Btn className={`${PRIMARY} px-4 py-2 text-[13.5px] shadow-[0_6px_14px_-6px_#6a3cf0]`}>Buy Credits</Btn>
+            <Btn className={`${PRIMARY} px-4 py-2 text-[13.5px] shadow-[0_6px_14px_-6px_#6a3cf0]`}>
+                Buy Credits
+            </Btn>
             <span className="ml-auto flex items-center gap-2.5 text-[14px] font-medium text-[#1d1d24]">
-                <span className="grid size-9 place-items-center rounded-xl bg-[linear-gradient(135deg,#6a3cf0,#8b5cf6)] text-[14px] font-semibold text-white">A</span>
+                <span className="grid size-9 place-items-center rounded-xl bg-[linear-gradient(135deg,#6a3cf0,#8b5cf6)] text-[14px] font-semibold text-white">
+                    A
+                </span>
                 Adam
             </span>
         </header>
@@ -287,10 +347,35 @@ function Topbar() {
 /* ───────── views ───────── */
 
 const TOOLS = [
-    { t: "qa-typist", name: "AI Typist", line: "Turn handwritten notes, scans or PDFs into clean, editable text.", cta: "Upload document", tone: "bg-[#efeafe] text-[#5a2fe0]", icon: <Type className="size-5" /> },
-    { name: "Video to Notes", line: "Convert a lecture recording into structured, shareable notes.", cta: "Convert video", tone: "bg-[#e3f1fd] text-[#2f7fd8]", icon: <Video className="size-5" /> },
-    { name: "PPT Maker", line: "Generate a lesson slide deck from a topic or your own notes.", cta: "Create slides", tone: "bg-[#dff5ec] text-[#1f9d6b]", icon: <Monitor className="size-5" /> },
-    { name: "Notes Maker", line: "Summarize a chapter or topic into clean study notes instantly.", cta: "Create notes", tone: "bg-[#fdeed8] text-[#c27a12]", icon: <FileText className="size-5" /> },
+    {
+        t: "qa-typist",
+        name: "AI Typist",
+        line: "Turn handwritten notes, scans or PDFs into clean, editable text.",
+        cta: "Upload document",
+        tone: "bg-[#efeafe] text-[#5a2fe0]",
+        icon: <Type className="size-5" />,
+    },
+    {
+        name: "Video to Notes",
+        line: "Convert a lecture recording into structured, shareable notes.",
+        cta: "Convert video",
+        tone: "bg-[#e3f1fd] text-[#2f7fd8]",
+        icon: <Video className="size-5" />,
+    },
+    {
+        name: "PPT Maker",
+        line: "Generate a lesson slide deck from a topic or your own notes.",
+        cta: "Create slides",
+        tone: "bg-[#dff5ec] text-[#1f9d6b]",
+        icon: <Monitor className="size-5" />,
+    },
+    {
+        name: "Notes Maker",
+        line: "Summarize a chapter or topic into clean study notes instantly.",
+        cta: "Create notes",
+        tone: "bg-[#fdeed8] text-[#c27a12]",
+        icon: <FileText className="size-5" />,
+    },
 ];
 
 function HomeView() {
@@ -303,11 +388,16 @@ function HomeView() {
                     <Tile tone="bg-white/20">
                         <FileText className="size-5" />
                     </Tile>
-                    <h4 className="mt-6 text-[23px] leading-tight font-bold">Question Paper Generator</h4>
+                    <h4 className="mt-6 text-[23px] leading-tight font-bold">
+                        Question Paper Generator
+                    </h4>
                     <p className="mt-2 text-[13.5px] leading-[1.5] text-white/80">
-                        Create exam-ready question papers with AI in minutes — pick topics, difficulty, and format.
+                        Create exam-ready question papers with AI in minutes — pick topics,
+                        difficulty, and format.
                     </p>
-                    <Btn className="mt-auto h-11 w-full bg-white text-[14.5px] text-[#4a3be0]">Create paper</Btn>
+                    <Btn className="mt-auto h-11 w-full bg-white text-[14.5px] text-[#4a3be0]">
+                        Create paper
+                    </Btn>
                 </div>
                 {TOOLS.map((t) => (
                     <div key={t.name} className={`flex flex-col p-5 ${CARD}`}>
@@ -325,8 +415,12 @@ function HomeView() {
                     <BookOpen className="size-5" />
                 </Tile>
                 <span className="grid">
-                    <b className={`text-[14.5px] font-semibold ${INK}`}>Your library has 24 files across 4 classes</b>
-                    <span className={`text-[12.5px] ${MUTED}`}>Class 10 Science was updated most recently, 2 hours ago</span>
+                    <b className={`text-[14.5px] font-semibold ${INK}`}>
+                        Your library has 24 files across 4 classes
+                    </b>
+                    <span className={`text-[12.5px] ${MUTED}`}>
+                        Class 10 Science was updated most recently, 2 hours ago
+                    </span>
                 </span>
                 <Btn className="ml-auto bg-[#efeafe] px-4 py-2 text-[13.5px] text-[#5a2fe0]">
                     Open library <ChevronRight className="size-4" />
@@ -336,7 +430,10 @@ function HomeView() {
     );
 }
 
-const TYPED_WORDS = "is the process by which green plants prepare their own food using sunlight, water and CO₂.".split(" ");
+const TYPED_WORDS =
+    "is the process by which green plants prepare their own food using sunlight, water and CO₂.".split(
+        " ",
+    );
 
 function TypistView({ s }: { s: State }) {
     return (
@@ -344,9 +441,13 @@ function TypistView({ s }: { s: State }) {
             <Crumbs items={["AI Typist"]} />
             <div data-t="typist-card" className={`p-5 ${CARD}`}>
                 <div className="flex items-center gap-3">
-                    <b className={`truncate text-[14px] font-semibold ${INK}`}>cfdcd2a1-7750-44be-939a-95974c273984_TeachX.pdf</b>
+                    <b className={`truncate text-[14px] font-semibold ${INK}`}>
+                        cfdcd2a1-7750-44be-939a-95974c273984_TeachX.pdf
+                    </b>
                     <span className="ml-auto flex items-center gap-2 text-[13px] text-[#2a2a33]">
-                        Page: <span className="rounded-lg border border-[#dcdce3] px-3 py-1">1</span> / 519
+                        Page:{" "}
+                        <span className="rounded-lg border border-[#dcdce3] px-3 py-1">1</span> /
+                        519
                     </span>
                     <Btn className="h-8 border border-[#1d1d24] px-3.5 text-[12.5px] text-[#1d1d24]">
                         <ChevronLeft className="size-3.5" /> Previous
@@ -358,18 +459,29 @@ function TypistView({ s }: { s: State }) {
                 <div className="mt-4 grid grid-cols-[64px_1fr_1fr] gap-4 rounded-[16px] bg-[#f1f0f6] p-4">
                     <div className="grid content-start gap-2.5">
                         {[1, 2, 3, 4].map((n) => (
-                            <span key={n} className={`grid h-[74px] place-items-center rounded-lg border-2 bg-white ${n === 1 ? "border-[#5a2fe0]" : "border-[#d9d8e2]"}`}>
+                            <span
+                                key={n}
+                                className={`grid h-[74px] place-items-center rounded-lg border-2 bg-white ${n === 1 ? "border-[#5a2fe0]" : "border-[#d9d8e2]"}`}
+                            >
                                 <ImageIcon className="size-4 text-[#b9b8c6]" />
                             </span>
                         ))}
                     </div>
-                    <div data-t="hand-page" className="relative h-[372px] overflow-hidden rounded-xl bg-white px-7 py-8 shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
+                    <div
+                        data-t="hand-page"
+                        className="relative h-[372px] overflow-hidden rounded-xl bg-white px-7 py-8 shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
+                    >
                         <div className={`${kalam.className} text-[#23214a]`}>
-                            <p className="inline-block border-b-2 border-[#6a3cf0] text-[26px] leading-tight">Photosynthesis</p>
-                            <p className="mt-4 text-[17px] leading-[1.7]">
-                                is the process by which green plants prepare their own food using sunlight, water and CO2.
+                            <p className="inline-block border-b-2 border-[#6a3cf0] text-[26px] leading-tight">
+                                Photosynthesis
                             </p>
-                            <p className="mt-3 text-[17px]">Equation: 6CO2 + 6H2O + light → C6H12O6 + 6O2</p>
+                            <p className="mt-4 text-[17px] leading-[1.7]">
+                                is the process by which green plants prepare their own food using
+                                sunlight, water and CO2.
+                            </p>
+                            <p className="mt-3 text-[17px]">
+                                Equation: 6CO2 + 6H2O + light → C6H12O6 + 6O2
+                            </p>
                         </div>
                         <AnimatePresence>
                             {s.scan && (
@@ -385,7 +497,10 @@ function TypistView({ s }: { s: State }) {
                             )}
                         </AnimatePresence>
                     </div>
-                    <div data-t="typed" className="relative h-[372px] rounded-xl border border-dashed border-[#cfcbe6] bg-white/70 px-7 py-8">
+                    <div
+                        data-t="typed"
+                        className="relative h-[372px] rounded-xl border border-dashed border-[#cfcbe6] bg-white/70 px-7 py-8"
+                    >
                         {!s.typed ? (
                             <div className="grid h-full place-items-center text-center text-[13px] text-[#9a9aa6]">
                                 <span>
@@ -395,13 +510,24 @@ function TypistView({ s }: { s: State }) {
                             </div>
                         ) : (
                             <div className={INK}>
-                                <span className="absolute top-3 right-3 rounded-full bg-[#dcf5e6] px-2.5 py-0.5 text-[11px] font-semibold text-[#1f9d55]">Editable</span>
-                                <motion.h4 initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-[22px] font-bold">
+                                <span className="absolute top-3 right-3 rounded-full bg-[#dcf5e6] px-2.5 py-0.5 text-[11px] font-semibold text-[#1f9d55]">
+                                    Editable
+                                </span>
+                                <motion.h4
+                                    initial={{ opacity: 0, y: 6 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    className="text-[22px] font-bold"
+                                >
                                     Photosynthesis
                                 </motion.h4>
                                 <p className="mt-3 text-[15px] leading-[1.7] text-[#2a2a33]">
                                     {TYPED_WORDS.map((w, i) => (
-                                        <motion.span key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 + i * 0.07, duration: 0.25 }}>
+                                        <motion.span
+                                            key={i}
+                                            initial={{ opacity: 0 }}
+                                            animate={{ opacity: 1 }}
+                                            transition={{ delay: 0.15 + i * 0.07, duration: 0.25 }}
+                                        >
                                             {w}{" "}
                                         </motion.span>
                                     ))}
@@ -422,8 +548,12 @@ function TypistView({ s }: { s: State }) {
                     <Btn t="extract" className={`${PRIMARY} h-10 px-5 text-[13.5px]`}>
                         Extract Current
                     </Btn>
-                    <Btn className="h-10 border border-[#dcdce3] px-5 text-[13.5px] text-[#1d1d24]">Extract All</Btn>
-                    <Btn className="h-10 border border-[#dcdce3] px-5 text-[13.5px] text-[#1d1d24]">Extract Only Questions</Btn>
+                    <Btn className="h-10 border border-[#dcdce3] px-5 text-[13.5px] text-[#1d1d24]">
+                        Extract All
+                    </Btn>
+                    <Btn className="h-10 border border-[#dcdce3] px-5 text-[13.5px] text-[#1d1d24]">
+                        Extract Only Questions
+                    </Btn>
                     <span className="ml-auto flex items-center gap-1.5 text-[13.5px] font-semibold text-[#5a2fe0]">
                         <Eye className="size-4" /> Show Results
                     </span>
@@ -433,7 +563,6 @@ function TypistView({ s }: { s: State }) {
     );
 }
 
-
 function SetupView({ s }: { s: State }) {
     return (
         <div className="grid gap-4">
@@ -441,16 +570,31 @@ function SetupView({ s }: { s: State }) {
             <div className="grid grid-cols-[1fr_300px] items-start gap-4">
                 <div className={`p-6 ${CARD}`}>
                     <h3 className={`text-[18px] font-bold ${INK}`}>Question Paper Setup</h3>
-                    <p className={`text-[13px] ${MUTED}`}>Choose a source, then configure the paper in one place.</p>
+                    <p className={`text-[13px] ${MUTED}`}>
+                        Choose a source, then configure the paper in one place.
+                    </p>
                     <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#ececf1] pt-4">
                         {(
                             [
-                                ["Custom Setup", "Use syllabus details or upload your own material", true],
-                                ["AI Bot", "Use an existing bot and everything it already knows", false],
+                                [
+                                    "Custom Setup",
+                                    "Use syllabus details or upload your own material",
+                                    true,
+                                ],
+                                [
+                                    "AI Bot",
+                                    "Use an existing bot and everything it already knows",
+                                    false,
+                                ],
                             ] as const
                         ).map(([t, l, on]) => (
-                            <div key={t} className={`flex gap-3 rounded-xl border-2 p-3.5 ${on ? "border-[#6a3cf0]" : "border-[#e6e6ec]"}`}>
-                                <span className={`mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-full border-2 ${on ? "border-[#6a3cf0]" : "border-[#c9c9d2]"}`}>
+                            <div
+                                key={t}
+                                className={`flex gap-3 rounded-xl border-2 p-3.5 ${on ? "border-[#6a3cf0]" : "border-[#e6e6ec]"}`}
+                            >
+                                <span
+                                    className={`mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-full border-2 ${on ? "border-[#6a3cf0]" : "border-[#c9c9d2]"}`}
+                                >
                                     {on && <span className="size-2 rounded-full bg-[#6a3cf0]" />}
                                 </span>
                                 <span>
@@ -462,11 +606,17 @@ function SetupView({ s }: { s: State }) {
                     </div>
                     <div data-t="upload-box" className="mt-3 rounded-xl bg-[#f4f4f7] p-4">
                         <b className={`text-[13.5px] font-semibold ${INK}`}>
-                            Upload Student Paper (PDF) <span className="font-normal text-[#8a8a96]">(Optional)</span>
+                            Upload Student Paper (PDF){" "}
+                            <span className="font-normal text-[#8a8a96]">(Optional)</span>
                         </b>
                         <div className="mt-2.5 flex items-center gap-2.5">
-                            <Btn className="h-9 bg-[#e6e1fb] px-4 text-[13px] text-[#4a2fd0]">Choose file</Btn>
-                            <Btn t="from-library" className="h-9 border border-[#6a3cf0] bg-white px-4 text-[13px] text-[#4a2fd0]">
+                            <Btn className="h-9 bg-[#e6e1fb] px-4 text-[13px] text-[#4a2fd0]">
+                                Choose file
+                            </Btn>
+                            <Btn
+                                t="from-library"
+                                className="h-9 border border-[#6a3cf0] bg-white px-4 text-[13px] text-[#4a2fd0]"
+                            >
                                 From Library
                             </Btn>
                             <AnimatePresence mode="wait" initial={false}>
@@ -477,21 +627,30 @@ function SetupView({ s }: { s: State }) {
                                         animate={{ opacity: 1, x: 0 }}
                                         className="flex items-center gap-2 rounded-lg bg-white px-2.5 py-1.5 text-[12.5px] font-semibold text-[#1d1d24] shadow-[0_0_0_1px_#e2e0ee]"
                                     >
-                                        <Tile tone="bg-[#efeafe] text-[#5a2fe0]" className="size-5 rounded-md">
+                                        <Tile
+                                            tone="bg-[#efeafe] text-[#5a2fe0]"
+                                            className="size-5 rounded-md"
+                                        >
                                             <FileText className="size-3" />
                                         </Tile>
                                         Photosynthesis · from AI Typist
                                         <Check className="size-3.5 text-[#1f9d55]" />
                                     </motion.span>
                                 ) : (
-                                    <motion.span key="none" exit={{ opacity: 0 }} className="text-[13px] text-[#6b6b78]">
+                                    <motion.span
+                                        key="none"
+                                        exit={{ opacity: 0 }}
+                                        className="text-[13px] text-[#6b6b78]"
+                                    >
                                         No file chosen
                                     </motion.span>
                                 )}
                             </AnimatePresence>
                         </div>
                         <p className={`mt-2.5 text-[11.5px] leading-snug ${MUTED}`}>
-                            Upload a chapter or notes (PDF, max 10MB). AI will generate questions strictly from this content, using the exact vocabulary and terminology from the document.
+                            Upload a chapter or notes (PDF, max 10MB). AI will generate questions
+                            strictly from this content, using the exact vocabulary and terminology
+                            from the document.
                         </p>
                     </div>
                     <div className="mt-4 grid grid-cols-2 gap-3">
@@ -506,7 +665,10 @@ function SetupView({ s }: { s: State }) {
                             ["Section A", "MCQ", "10", "1", "10 marks"],
                             ["Section B", "LAQ", "3", "5", "15 marks"],
                         ].map(([sec, type, q, m, sub]) => (
-                            <div key={sec} className="grid grid-cols-[1.2fr_1fr_1fr_1fr] items-end gap-3 rounded-xl bg-[#f4f4f7] p-3.5 text-[12.5px]">
+                            <div
+                                key={sec}
+                                className="grid grid-cols-[1.2fr_1fr_1fr_1fr] items-end gap-3 rounded-xl bg-[#f4f4f7] p-3.5 text-[12.5px]"
+                            >
                                 {[
                                     [sec, type],
                                     ["Questions", q],
@@ -514,7 +676,9 @@ function SetupView({ s }: { s: State }) {
                                 ].map(([k, v]) => (
                                     <span key={k} className="grid gap-1.5">
                                         <b className={`font-semibold ${INK}`}>{k}</b>
-                                        <span className="rounded-lg border border-[#dcdce3] bg-white px-3 py-2 text-[13px]">{v}</span>
+                                        <span className="rounded-lg border border-[#dcdce3] bg-white px-3 py-2 text-[13px]">
+                                            {v}
+                                        </span>
                                     </span>
                                 ))}
                                 <span className="grid gap-1.5">
@@ -523,10 +687,14 @@ function SetupView({ s }: { s: State }) {
                                 </span>
                             </div>
                         ))}
-                        <span className="rounded-xl border border-dashed border-[#cfcfd8] py-2.5 text-center text-[13px] text-[#4a4a55]">+ Add Section</span>
+                        <span className="rounded-xl border border-dashed border-[#cfcfd8] py-2.5 text-center text-[13px] text-[#4a4a55]">
+                            + Add Section
+                        </span>
                     </div>
                     <div className="mt-5 flex items-center border-t border-[#ececf1] pt-4">
-                        <span className={`text-[13px] ${MUTED}`}>Estimated generation time: ~10-15 seconds</span>
+                        <span className={`text-[13px] ${MUTED}`}>
+                            Estimated generation time: ~10-15 seconds
+                        </span>
                         <Btn t="generate" className={`${PRIMARY} ml-auto h-11 px-6 text-[14px]`}>
                             Generate Question Paper
                         </Btn>
@@ -538,26 +706,43 @@ function SetupView({ s }: { s: State }) {
                     </b>
                     <Tabs items={QB_TABS} value={s.tab} prefix="tab" className="mt-4" />
                     {s.tab === "All" ? (
-                        <div className={`mt-8 grid justify-items-center gap-2 pb-6 text-center text-[12.5px] ${MUTED}`}>
+                        <div
+                            className={`mt-8 grid justify-items-center gap-2 pb-6 text-center text-[12.5px] ${MUTED}`}
+                        >
                             <Search className="size-6 text-[#4a4a55]" />
                             Type a subject and topic to view matching questions from your bank.
                         </div>
                     ) : (
                         <div className="mt-3 grid gap-2">
-                            <span className={`text-[11.5px] ${MUTED}`}>Science › Photosynthesis · 2 MCQs in your bank</span>
+                            <span className={`text-[11.5px] ${MUTED}`}>
+                                Science › Photosynthesis · 2 MCQs in your bank
+                            </span>
                             {BANK_MCQ.map((q, i) => (
                                 <motion.div
                                     key={q.q}
                                     initial={{ opacity: 0, y: 8 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.1 + i * 0.12, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                                    transition={{
+                                        delay: 0.1 + i * 0.12,
+                                        duration: 0.35,
+                                        ease: [0.22, 1, 0.36, 1],
+                                    }}
                                     className="rounded-xl border border-[#ececf1] p-3"
                                 >
                                     <span className="flex items-center gap-2 text-[11px] font-bold text-[#5a2fe0]">
-                                        MCQ <span className="rounded-full bg-[#dcf5e6] px-2 py-px font-semibold text-[#1f9d55]">Generator</span>
+                                        MCQ{" "}
+                                        <span className="rounded-full bg-[#dcf5e6] px-2 py-px font-semibold text-[#1f9d55]">
+                                            Generator
+                                        </span>
                                     </span>
-                                    <p className={`mt-1.5 text-[12.5px] leading-snug font-semibold ${INK}`}>{q.q}</p>
-                                    <p className={`mt-1 text-[11px] ${MUTED}`}>Difficulty: {q.d} · Marks: 1</p>
+                                    <p
+                                        className={`mt-1.5 text-[12.5px] leading-snug font-semibold ${INK}`}
+                                    >
+                                        {q.q}
+                                    </p>
+                                    <p className={`mt-1 text-[11px] ${MUTED}`}>
+                                        Difficulty: {q.d} · Marks: 1
+                                    </p>
                                 </motion.div>
                             ))}
                         </div>
@@ -574,7 +759,6 @@ const BANK_MCQ = [
     { q: "Which pigment absorbs sunlight during photosynthesis?", d: "Easy" },
 ];
 
-
 const STEPS = ["AI questions drafting", "PDF formatting", "Completion"];
 
 function Generating() {
@@ -586,7 +770,12 @@ function Generating() {
     const step = p < 45 ? 0 : p < 85 ? 1 : 2;
     const title = ["Initiating Generation…", "Formatting the paper…", "Paper ready"][step];
     return (
-        <motion.div className="absolute inset-0 z-30 grid place-items-center bg-[#1b1640]/30" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+        <motion.div
+            className="absolute inset-0 z-30 grid place-items-center bg-[#1b1640]/30"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+        >
             <motion.div
                 initial={{ opacity: 0, y: 14, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -595,25 +784,41 @@ function Generating() {
             >
                 <div className="flex items-center gap-3.5">
                     <Tile tone="bg-[#efeafe] text-[#5a2fe0]">
-                        <motion.span className="grid" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1.4, ease: "linear" }}>
+                        <motion.span
+                            className="grid"
+                            animate={{ rotate: 360 }}
+                            transition={{ repeat: Infinity, duration: 1.4, ease: "linear" }}
+                        >
                             <RefreshCw className="size-4.5" />
                         </motion.span>
                     </Tile>
                     <span className="grid">
                         <b className={`text-[16px] font-bold ${INK}`}>{title}</b>
-                        <span className={`text-[12.5px] ${MUTED}`}>Questions come strictly from the chosen file.</span>
+                        <span className={`text-[12.5px] ${MUTED}`}>
+                            Questions come strictly from the chosen file.
+                        </span>
                     </span>
-                    <b className="ml-auto text-[18px] font-bold text-[#5a2fe0] tabular-nums">{Math.round(p)}%</b>
+                    <b className="ml-auto text-[18px] font-bold text-[#5a2fe0] tabular-nums">
+                        {Math.round(p)}%
+                    </b>
                 </div>
                 <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#ececf3]">
-                    <div className="h-full rounded-full bg-[linear-gradient(90deg,#5a2fe0,#8b5cf6)]" style={{ width: `${p}%` }} />
+                    <div
+                        className="h-full rounded-full bg-[linear-gradient(90deg,#5a2fe0,#8b5cf6)]"
+                        style={{ width: `${p}%` }}
+                    />
                 </div>
                 <div className="mt-4 flex justify-between border-t border-[#ececf1] pt-4">
                     {STEPS.map((t, i) => {
                         const done = i < step || p >= 99.5;
                         return (
-                            <span key={t} className={`flex items-center gap-2 text-[11px] font-semibold tracking-wide uppercase transition-colors duration-300 ${i <= step ? "text-[#5a2fe0]" : "text-[#a3a3ae]"}`}>
-                                <span className={`grid size-6 place-items-center rounded-full border-[1.5px] text-[11px] transition-colors duration-300 ${done ? "border-[#5a2fe0] bg-[#5a2fe0] text-white" : i === step ? "border-[#5a2fe0]" : "border-[#c9c9d2]"}`}>
+                            <span
+                                key={t}
+                                className={`flex items-center gap-2 text-[11px] font-semibold tracking-wide uppercase transition-colors duration-300 ${i <= step ? "text-[#5a2fe0]" : "text-[#a3a3ae]"}`}
+                            >
+                                <span
+                                    className={`grid size-6 place-items-center rounded-full border-[1.5px] text-[11px] transition-colors duration-300 ${done ? "border-[#5a2fe0] bg-[#5a2fe0] text-white" : i === step ? "border-[#5a2fe0]" : "border-[#c9c9d2]"}`}
+                                >
                                     {done ? <Check className="size-3" strokeWidth={3} /> : i + 1}
                                 </span>
                                 {t}
@@ -627,9 +832,18 @@ function Generating() {
 }
 
 const QUESTIONS = [
-    { q: "Which pigment absorbs sunlight during photosynthesis?", o: ["Chlorophyll", "Hemoglobin", "Melanin", "Keratin"] },
-    { q: "Photosynthesis mainly occurs in which part of the plant cell?", o: ["Chloroplast", "Mitochondria", "Nucleus", "Ribosome"] },
-    { q: "What gas is released as a byproduct of photosynthesis?", o: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"] },
+    {
+        q: "Which pigment absorbs sunlight during photosynthesis?",
+        o: ["Chlorophyll", "Hemoglobin", "Melanin", "Keratin"],
+    },
+    {
+        q: "Photosynthesis mainly occurs in which part of the plant cell?",
+        o: ["Chloroplast", "Mitochondria", "Nucleus", "Ribosome"],
+    },
+    {
+        q: "What gas is released as a byproduct of photosynthesis?",
+        o: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"],
+    },
 ];
 
 function PaperView({ s }: { s: State }) {
@@ -639,12 +853,26 @@ function PaperView({ s }: { s: State }) {
             <div className="flex items-start">
                 <div>
                     <h3 className={`text-[25px] font-bold ${INK}`}>Science — Photosynthesis</h3>
-                    <p className="mt-0.5 text-[12.5px] text-[#8a8a96]">Total Marks: 25 · Estimated Time: ~40 mins · autosaved</p>
+                    <p className="mt-0.5 text-[12.5px] text-[#8a8a96]">
+                        Total Marks: 25 · Estimated Time: ~40 mins · autosaved
+                    </p>
                 </div>
-                <div data-t="actions" className="ml-auto flex items-center gap-4 pt-2 text-[13px] font-semibold text-[#2a2a33]">
-                    <span data-t="save-bank" className={`flex items-center gap-1.5 rounded-lg px-2 py-1 transition-colors duration-300 ${s.saved ? "bg-[#efeafe] text-[#5a2fe0]" : ""}`}>
-                        <motion.span className="grid" animate={s.saved ? { scale: [1, 1.35, 1] } : { scale: 1 }} transition={{ duration: 0.4 }}>
-                            <Bookmark className={`size-4 transition-colors duration-300 ${s.saved ? "fill-[#5a2fe0]" : ""}`} />
+                <div
+                    data-t="actions"
+                    className="ml-auto flex items-center gap-4 pt-2 text-[13px] font-semibold text-[#2a2a33]"
+                >
+                    <span
+                        data-t="save-bank"
+                        className={`flex items-center gap-1.5 rounded-lg px-2 py-1 transition-colors duration-300 ${s.saved ? "bg-[#efeafe] text-[#5a2fe0]" : ""}`}
+                    >
+                        <motion.span
+                            className="grid"
+                            animate={s.saved ? { scale: [1, 1.35, 1] } : { scale: 1 }}
+                            transition={{ duration: 0.4 }}
+                        >
+                            <Bookmark
+                                className={`size-4 transition-colors duration-300 ${s.saved ? "fill-[#5a2fe0]" : ""}`}
+                            />
                         </motion.span>
                         {s.saved ? "Saved to Bank" : "Save to Bank"}
                     </span>
@@ -659,9 +887,20 @@ function PaperView({ s }: { s: State }) {
                     </span>
                 </div>
             </div>
-            <div data-t="key-row" className="flex items-center gap-3 text-[13.5px] font-semibold text-[#2a2a33]">
-                <span data-t="key-toggle" className={`relative h-6 w-11 rounded-full transition-colors duration-300 ${s.key ? "bg-[#5a2fe0]" : "bg-[#e2e2e8]"}`}>
-                    <motion.span className="absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow" initial={false} animate={{ x: s.key ? 20 : 0 }} transition={{ type: "spring", stiffness: 500, damping: 32 }} />
+            <div
+                data-t="key-row"
+                className="flex items-center gap-3 text-[13.5px] font-semibold text-[#2a2a33]"
+            >
+                <span
+                    data-t="key-toggle"
+                    className={`relative h-6 w-11 rounded-full transition-colors duration-300 ${s.key ? "bg-[#5a2fe0]" : "bg-[#e2e2e8]"}`}
+                >
+                    <motion.span
+                        className="absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow"
+                        initial={false}
+                        animate={{ x: s.key ? 20 : 0 }}
+                        transition={{ type: "spring", stiffness: 500, damping: 32 }}
+                    />
                 </span>
                 Show answer key (highlights correct MCQ options)
             </div>
@@ -675,7 +914,9 @@ function PaperView({ s }: { s: State }) {
                     </span>
                 </div>
                 <div className="grid gap-3 p-5">
-                    <span className="text-[12.5px] font-bold tracking-wide text-[#5a2fe0] uppercase">Section A — MCQ · 10 × 1 mark = 10 marks</span>
+                    <span className="text-[12.5px] font-bold tracking-wide text-[#5a2fe0] uppercase">
+                        Section A — MCQ · 10 × 1 mark = 10 marks
+                    </span>
                     {QUESTIONS.map((item, i) =>
                         i < s.q ? (
                             <motion.div
@@ -691,7 +932,10 @@ function PaperView({ s }: { s: State }) {
                                 </p>
                                 <ul className="mt-1.5 grid grid-cols-4 pl-7 text-[13.5px] text-[#3a3a44]">
                                     {item.o.map((o, j) => (
-                                        <li key={o} className={`transition-colors duration-500 ${s.key && j === 0 ? "font-semibold text-[#1f9d55]" : ""}`}>
+                                        <li
+                                            key={o}
+                                            className={`transition-colors duration-500 ${s.key && j === 0 ? "font-semibold text-[#1f9d55]" : ""}`}
+                                        >
                                             {"ABCD"[j]}) {o}
                                         </li>
                                     ))}
@@ -702,7 +946,9 @@ function PaperView({ s }: { s: State }) {
                                             key={k}
                                             className={`grid size-7 place-items-center rounded-lg border transition-colors duration-300 ${k === 0 && s.saved ? "border-[#c9bdf9] bg-[#efeafe] text-[#5a2fe0]" : "border-[#e2e2e8]"}`}
                                         >
-                                            <I className={`size-3.5 ${k === 0 && s.saved ? "fill-[#5a2fe0]" : ""}`} />
+                                            <I
+                                                className={`size-3.5 ${k === 0 && s.saved ? "fill-[#5a2fe0]" : ""}`}
+                                            />
                                         </span>
                                     ))}
                                 </span>
@@ -718,9 +964,28 @@ function PaperView({ s }: { s: State }) {
 }
 
 const FILES = [
-    { t: "lib-new", name: "Photosynthesis.pdf", meta: "1.2 MB · just now · via Question Paper Generator", tag: "Question Paper Generator", tone: "bg-[#fde8e8] text-[#d23b3b]", icon: <FileText className="size-4.5" /> },
-    { name: "Photosynthesis-Worksheet.jpg", meta: "640 KB · 10 Jul 2026 · via AI Typist", tag: "AI Typist", tone: "bg-[#fdeed8] text-[#c27a12]", icon: <ImageIcon className="size-4.5" /> },
-    { name: "Photosynthesis-Lecture.mp4", meta: "86 MB · 8 Jul 2026 · via Video to Notes", tag: "Video to Notes", tone: "bg-[#efeafe] text-[#5a2fe0]", icon: <Video className="size-4.5" /> },
+    {
+        t: "lib-new",
+        name: "Photosynthesis.pdf",
+        meta: "1.2 MB · just now · via Question Paper Generator",
+        tag: "Question Paper Generator",
+        tone: "bg-[#fde8e8] text-[#d23b3b]",
+        icon: <FileText className="size-4.5" />,
+    },
+    {
+        name: "Photosynthesis-Worksheet.jpg",
+        meta: "640 KB · 10 Jul 2026 · via AI Typist",
+        tag: "AI Typist",
+        tone: "bg-[#fdeed8] text-[#c27a12]",
+        icon: <ImageIcon className="size-4.5" />,
+    },
+    {
+        name: "Photosynthesis-Lecture.mp4",
+        meta: "86 MB · 8 Jul 2026 · via Video to Notes",
+        tag: "Video to Notes",
+        tone: "bg-[#efeafe] text-[#5a2fe0]",
+        icon: <Video className="size-4.5" />,
+    },
 ];
 const OPEN_IN = ["AI Typist", "Question Paper Generator", "PPT Maker", "Notes Maker"];
 
@@ -731,15 +996,22 @@ function LibraryView({ s }: { s: State }) {
             <div className="flex items-start">
                 <div>
                     <h3 className={`text-[25px] font-bold ${INK}`}>Library</h3>
-                    <p className={`text-[13px] ${MUTED}`}>Everything you’ve uploaded, organized by subject and chapter — reuse it in any tool without re-uploading.</p>
+                    <p className={`text-[13px] ${MUTED}`}>
+                        Everything you’ve uploaded, organized by subject and chapter — reuse it in
+                        any tool without re-uploading.
+                    </p>
                 </div>
                 <Btn className={`${PRIMARY} ml-auto h-10 px-4 text-[13.5px]`}>+ Upload File</Btn>
             </div>
-            <span className="rounded-xl border border-[#e2e2e8] bg-white px-4 py-2.5 text-[13px] text-[#9a9aa6]">Search files across every subject and chapter…</span>
+            <span className="rounded-xl border border-[#e2e2e8] bg-white px-4 py-2.5 text-[13px] text-[#9a9aa6]">
+                Search files across every subject and chapter…
+            </span>
             <span className="text-[13.5px] text-[#6b6b78]">
                 Library / Science / <b className={`font-semibold ${INK}`}>Photosynthesis</b>
             </span>
-            <span className="text-[11.5px] font-semibold tracking-wide text-[#6b6b78] uppercase">Generated files</span>
+            <span className="text-[11.5px] font-semibold tracking-wide text-[#6b6b78] uppercase">
+                Generated files
+            </span>
             <div className="grid gap-2.5">
                 {FILES.map((f, i) => (
                     <motion.div
@@ -755,16 +1027,24 @@ function LibraryView({ s }: { s: State }) {
                             <b className={`text-[14.5px] font-semibold ${INK}`}>{f.name}</b>
                             <span className={`flex items-center gap-2 text-[12px] ${MUTED}`}>
                                 {f.meta}
-                                <span className="rounded-md bg-[#efeafe] px-2 py-0.5 text-[11px] font-semibold text-[#5a2fe0]">{f.tag}</span>
+                                <span className="rounded-md bg-[#efeafe] px-2 py-0.5 text-[11px] font-semibold text-[#5a2fe0]">
+                                    {f.tag}
+                                </span>
                             </span>
                         </span>
                         <span className="ml-auto flex items-center gap-1.5 text-[#4a4a55]">
                             {[Eye, ArrowDownToLine, PenSquare, Trash2].map((I, k) => (
-                                <span key={k} className="grid size-8 place-items-center rounded-lg border border-[#e2e2e8]">
+                                <span
+                                    key={k}
+                                    className="grid size-8 place-items-center rounded-lg border border-[#e2e2e8]"
+                                >
                                     <I className="size-3.5" />
                                 </span>
                             ))}
-                            <span data-t={i === 0 ? "use-tool" : undefined} className="ml-1 flex h-8 items-center gap-2 rounded-lg border border-[#dcdce3] px-3 text-[12.5px] font-semibold text-[#1d1d24]">
+                            <span
+                                data-t={i === 0 ? "use-tool" : undefined}
+                                className="ml-1 flex h-8 items-center gap-2 rounded-lg border border-[#dcdce3] px-3 text-[12.5px] font-semibold text-[#1d1d24]"
+                            >
                                 Use in a tool <ChevronDown className="size-3.5" />
                             </span>
                         </span>
@@ -778,9 +1058,15 @@ function LibraryView({ s }: { s: State }) {
                                         transition={{ duration: 0.18 }}
                                         className="absolute top-[calc(100%-6px)] right-4 z-20 w-[230px] origin-top-right rounded-xl bg-white py-1.5 shadow-[0_18px_40px_-12px_rgba(40,30,90,0.35),0_0_0_1px_#ececf1]"
                                     >
-                                        <li className="px-3.5 pt-1.5 pb-1 text-[11px] font-semibold tracking-wide text-[#8a8a96] uppercase">Open this file in…</li>
+                                        <li className="px-3.5 pt-1.5 pb-1 text-[11px] font-semibold tracking-wide text-[#8a8a96] uppercase">
+                                            Open this file in…
+                                        </li>
                                         {OPEN_IN.map((o) => (
-                                            <li key={o} data-t={`menu-${o}`} className={`mx-1.5 rounded-lg px-2.5 py-2 text-[13px] transition-colors ${s.cur === `menu-${o}` ? "bg-[#efeafe] font-semibold text-[#5a2fe0]" : "text-[#1d1d24]"}`}>
+                                            <li
+                                                key={o}
+                                                data-t={`menu-${o}`}
+                                                className={`mx-1.5 rounded-lg px-2.5 py-2 text-[13px] transition-colors ${s.cur === `menu-${o}` ? "bg-[#efeafe] font-semibold text-[#5a2fe0]" : "text-[#1d1d24]"}`}
+                                            >
                                                 {o}
                                             </li>
                                         ))}
@@ -808,7 +1094,9 @@ function DeckView() {
             <Crumbs items={["PPT Maker", "Photosynthesis deck"]} />
             <div className="flex items-start">
                 <div>
-                    <h3 className={`text-[25px] font-bold ${INK}`}>Photosynthesis — Class 9 Science</h3>
+                    <h3 className={`text-[25px] font-bold ${INK}`}>
+                        Photosynthesis — Class 9 Science
+                    </h3>
                     <p className="text-[12.5px] text-[#8a8a96]">8 slides · autosaved</p>
                 </div>
                 <span className="ml-auto flex items-center gap-5 pt-2 text-[13px] font-semibold text-[#2a2a33]">
@@ -833,12 +1121,25 @@ function DeckView() {
                             data-t={`slide-${i + 1}`}
                             initial={{ opacity: 0, x: -14 }}
                             animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.15 + i * 0.22, type: "spring", stiffness: 240, damping: 26 }}
+                            transition={{
+                                delay: 0.15 + i * 0.22,
+                                type: "spring",
+                                stiffness: 240,
+                                damping: 26,
+                            }}
                             className={`relative h-[92px] rounded-[14px] bg-white px-4 pt-4 ${i === 0 ? "ring-2 ring-[#6a3cf0]" : ""}`}
                         >
-                            <b className={`block text-[12.5px] leading-tight font-semibold ${INK}`}>{sl.t}</b>
-                            {sl.l && <span className="mt-1 block text-[9.5px] leading-tight text-[#6b6b78]">{sl.l}</span>}
-                            <span className="absolute bottom-2 left-2.5 grid size-5 place-items-center rounded-full border border-[#c9c9d2] text-[10px]">{i + 1}</span>
+                            <b className={`block text-[12.5px] leading-tight font-semibold ${INK}`}>
+                                {sl.t}
+                            </b>
+                            {sl.l && (
+                                <span className="mt-1 block text-[9.5px] leading-tight text-[#6b6b78]">
+                                    {sl.l}
+                                </span>
+                            )}
+                            <span className="absolute bottom-2 left-2.5 grid size-5 place-items-center rounded-full border border-[#c9c9d2] text-[10px]">
+                                {i + 1}
+                            </span>
                         </motion.div>
                     ))}
                 </div>
@@ -849,10 +1150,20 @@ function DeckView() {
                     className="grid h-[398px] place-items-center rounded-[16px] bg-white text-center"
                 >
                     <span>
-                        <motion.b initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className={`block text-[46px] font-extrabold tracking-tight ${INK}`}>
+                        <motion.b
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.7 }}
+                            className={`block text-[46px] font-extrabold tracking-tight ${INK}`}
+                        >
                             Photosynthesis
                         </motion.b>
-                        <motion.span initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }} className="mt-2 block text-[18px] text-[#6b6b78]">
+                        <motion.span
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.9 }}
+                            className="mt-2 block text-[18px] text-[#6b6b78]"
+                        >
                             How Plants Make Their Own Food — Class 9 Science
                         </motion.span>
                     </span>
@@ -877,7 +1188,10 @@ const TOP = [
 ];
 
 function Donut() {
-    const offsets = GRADES.reduce<number[]>((acc, g, i) => [...acc, i === 0 ? 0 : acc[i - 1] + GRADES[i - 1].n / 11], []);
+    const offsets = GRADES.reduce<number[]>(
+        (acc, g, i) => [...acc, i === 0 ? 0 : acc[i - 1] + GRADES[i - 1].n / 11],
+        [],
+    );
     return (
         <svg viewBox="0 0 120 120" className="size-[132px] -rotate-90">
             {GRADES.map((g, i) => (
@@ -900,8 +1214,19 @@ function Donut() {
 
 function CheckerView() {
     const stats: [string, ReactNode][] = [
-        ["Average Score", <><CountUp to={24} delay={0.3} /> <span className="text-[12px] font-medium text-[#8a8a96]">/ 40</span></>],
-        ["Average Percentage", <span key="pct" className="text-[#5a2fe0]"><CountUp to={60} delay={0.4} />%</span>],
+        [
+            "Average Score",
+            <>
+                <CountUp to={24} delay={0.3} />{" "}
+                <span className="text-[12px] font-medium text-[#8a8a96]">/ 40</span>
+            </>,
+        ],
+        [
+            "Average Percentage",
+            <span key="pct" className="text-[#5a2fe0]">
+                <CountUp to={60} delay={0.4} />%
+            </span>,
+        ],
         ["Total Students", <CountUp key="total" to={11} delay={0.5} />],
     ];
     return (
@@ -909,7 +1234,9 @@ function CheckerView() {
             <Crumbs items={["Super Checker"]} />
             <div>
                 <h3 className={`text-[27px] font-bold ${INK}`}>Performance Analytics</h3>
-                <p className={`text-[13.5px] ${MUTED}`}>Live grading results for Set A · Software Design Paper 1st Term</p>
+                <p className={`text-[13.5px] ${MUTED}`}>
+                    Live grading results for Set A · Software Design Paper 1st Term
+                </p>
             </div>
             <div data-t="analytics" className="grid grid-cols-3 gap-3.5">
                 <div data-t="grade-card" className={`p-5 ${CARD}`}>
@@ -946,9 +1273,14 @@ function CheckerView() {
                         Performance Stats
                     </b>
                     {stats.map(([k, v]) => (
-                        <div key={k} className="flex items-center border-b border-[#ececf1] py-3.5 last:border-0">
+                        <div
+                            key={k}
+                            className="flex items-center border-b border-[#ececf1] py-3.5 last:border-0"
+                        >
                             <span className="text-[13px] text-[#3a3a44]">{k}</span>
-                            <b className={`ml-auto text-[21px] font-bold tabular-nums ${INK}`}>{v}</b>
+                            <b className={`ml-auto text-[21px] font-bold tabular-nums ${INK}`}>
+                                {v}
+                            </b>
                         </div>
                     ))}
                     <Btn className="mt-auto h-10 w-full bg-[#efeafe] text-[13px] text-[#5a2fe0]">
@@ -971,10 +1303,16 @@ function CheckerView() {
                                 transition={{ delay: 0.5 + i * 0.12 }}
                                 className="flex items-center gap-3 border-b border-[#ececf1] py-3 last:border-0"
                             >
-                                <span className={`grid size-7 place-items-center rounded-full text-[12px] font-semibold ${i === 0 ? "bg-[#fdf1d8] text-[#c28a12]" : "bg-[#f1f1f5] text-[#4a4a55]"}`}>{i + 1}</span>
+                                <span
+                                    className={`grid size-7 place-items-center rounded-full text-[12px] font-semibold ${i === 0 ? "bg-[#fdf1d8] text-[#c28a12]" : "bg-[#f1f1f5] text-[#4a4a55]"}`}
+                                >
+                                    {i + 1}
+                                </span>
                                 <span className="grid">
                                     <b className={`text-[13.5px] font-semibold ${INK}`}>Unknown</b>
-                                    <span className={`text-[11px] ${MUTED}`}>Unknown · Grade A</span>
+                                    <span className={`text-[11px] ${MUTED}`}>
+                                        Unknown · Grade A
+                                    </span>
                                 </span>
                                 <span className="ml-auto grid text-right">
                                     <b className="text-[14px] font-bold text-[#1f9d55]">{pc}</b>
@@ -995,21 +1333,35 @@ function CheckerView() {
                     </span>
                 </div>
                 {[1, 2].map((r) => (
-                    <div key={r} className="flex items-center gap-4 border-t border-[#ececf1] px-5 py-3 text-[12.5px]">
-                        <span className="grid size-7 place-items-center rounded-lg bg-[#efeafe] text-[11px] font-semibold text-[#5a2fe0]">U</span>
+                    <div
+                        key={r}
+                        className="flex items-center gap-4 border-t border-[#ececf1] px-5 py-3 text-[12.5px]"
+                    >
+                        <span className="grid size-7 place-items-center rounded-lg bg-[#efeafe] text-[11px] font-semibold text-[#5a2fe0]">
+                            U
+                        </span>
                         <span className="grid w-[150px]">
                             <b className={`text-[13px] font-semibold ${INK}`}>Unknown Student</b>
                             <span className={MUTED}>Set A</span>
                         </span>
-                        <span className="w-[160px] text-[10.5px] font-semibold tracking-wide text-[#4a4a55]">PROCESSING_COMPLETED</span>
+                        <span className="w-[160px] text-[10.5px] font-semibold tracking-wide text-[#4a4a55]">
+                            PROCESSING_COMPLETED
+                        </span>
                         <span className="grid">
                             <b className="font-semibold text-[#1d1d24]">9. 23BCON1993.pdf</b>
-                            <span className={`text-[11px] ${MUTED}`}>Uploaded Oct 23, 2025 18:58</span>
+                            <span className={`text-[11px] ${MUTED}`}>
+                                Uploaded Oct 23, 2025 18:58
+                            </span>
                         </span>
-                        <span data-t={`sheet-${r}`} className="ml-auto rounded-lg border border-[#c9bdf9] px-3 py-1.5 font-semibold text-[#4a2fd0]">
+                        <span
+                            data-t={`sheet-${r}`}
+                            className="ml-auto rounded-lg border border-[#c9bdf9] px-3 py-1.5 font-semibold text-[#4a2fd0]"
+                        >
                             Answer Sheet
                         </span>
-                        <span className="rounded-lg border border-[#f3d6a6] px-3 py-1.5 font-semibold text-[#c27a12]">Assign Student</span>
+                        <span className="rounded-lg border border-[#f3d6a6] px-3 py-1.5 font-semibold text-[#c27a12]">
+                            Assign Student
+                        </span>
                     </div>
                 ))}
             </div>
@@ -1021,8 +1373,18 @@ function CheckerView() {
 
 function Cursor() {
     return (
-        <svg viewBox="0 0 24 24" className="size-[26px] drop-shadow-[0_3px_4px_rgba(0,0,0,0.28)]" aria-hidden="true">
-            <path d="M4 2.5 L19 13 L12 14.2 L8.6 21 Z" fill="#111" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
+        <svg
+            viewBox="0 0 24 24"
+            className="size-[26px] drop-shadow-[0_3px_4px_rgba(0,0,0,0.28)]"
+            aria-hidden="true"
+        >
+            <path
+                d="M4 2.5 L19 13 L12 14.2 L8.6 21 Z"
+                fill="#111"
+                stroke="#fff"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+            />
         </svg>
     );
 }
@@ -1077,7 +1439,8 @@ export function TeachXPrototype() {
         const root = win.current;
         if (!root || reduce) return;
         const id = requestAnimationFrame(() => {
-            const find = (name: string) => root.querySelector<HTMLElement>(`[data-t="${CSS.escape(name)}"]`);
+            const find = (name: string) =>
+                root.querySelector<HTMLElement>(`[data-t="${CSS.escape(name)}"]`);
             if (s.cur === "off") setCur({ x: W - 70, y: H - 50 });
             else {
                 const el = find(s.cur);
@@ -1106,12 +1469,21 @@ export function TeachXPrototype() {
     }, [s, reduce]);
 
     const view =
-        s.view === "home" ? <HomeView /> :
-        s.view === "typist" ? <TypistView s={s} /> :
-        s.view === "setup" ? <SetupView s={s} /> :
-        s.view === "paper" ? <PaperView s={s} /> :
-        s.view === "library" ? <LibraryView s={s} /> :
-        s.view === "deck" ? <DeckView /> : <CheckerView />;
+        s.view === "home" ? (
+            <HomeView />
+        ) : s.view === "typist" ? (
+            <TypistView s={s} />
+        ) : s.view === "setup" ? (
+            <SetupView s={s} />
+        ) : s.view === "paper" ? (
+            <PaperView s={s} />
+        ) : s.view === "library" ? (
+            <LibraryView s={s} />
+        ) : s.view === "deck" ? (
+            <DeckView />
+        ) : (
+            <CheckerView />
+        );
 
     // how far through the active chapter we are, for the chip fill
     const done = FRAMES.slice(CH_START[s.ch], i + 1).reduce((a, f) => a + f.d, 0);
@@ -1129,8 +1501,14 @@ export function TeachXPrototype() {
                     role="img"
                     aria-label="Animated prototype of TeachX: the dashboard and its twelve tools, AI Typist turning a handwritten page into editable text, the Question Paper Generator building a paper from that Library file, opening the paper in PPT Maker from the Library, and Super Checker's grading analytics."
                 />
-                <div aria-hidden className="absolute inset-0 bg-[radial-gradient(#d9d6e8_1px,transparent_1px)] [background-size:18px_18px] opacity-60" />
-                <div className={`${manrope.className} absolute top-0 left-0 origin-top-left`} style={{ width: W, height: H, transform: `scale(${fit})` }}>
+                <div
+                    aria-hidden
+                    className="absolute inset-0 bg-[radial-gradient(#d9d6e8_1px,transparent_1px)] [background-size:18px_18px] opacity-60"
+                />
+                <div
+                    className={`${manrope.className} absolute top-0 left-0 origin-top-left`}
+                    style={{ width: W, height: H, transform: `scale(${fit})` }}
+                >
                     <motion.div
                         ref={win}
                         className="absolute top-0 left-0 overflow-hidden rounded-[18px] bg-[#f4f4f7] shadow-[0_40px_80px_-30px_rgba(40,25,110,0.45),0_0_0_1px_rgba(30,20,80,0.08)]"
@@ -1141,16 +1519,35 @@ export function TeachXPrototype() {
                     >
                         <Sidebar s={s} />
                         <Topbar />
-                        <div className="absolute right-0 bottom-0 overflow-hidden" style={{ left: SIDEBAR, top: TOPBAR }}>
-                            <motion.div data-scroll className="relative px-7 pt-5 pb-8" initial={false} animate={{ y: -s.scroll }} transition={{ type: "spring", stiffness: 60, damping: 18 }}>
+                        <div
+                            className="absolute right-0 bottom-0 overflow-hidden"
+                            style={{ left: SIDEBAR, top: TOPBAR }}
+                        >
+                            <motion.div
+                                data-scroll
+                                className="relative px-7 pt-5 pb-8"
+                                initial={false}
+                                animate={{ y: -s.scroll }}
+                                transition={{ type: "spring", stiffness: 60, damping: 18 }}
+                            >
                                 {/* old screen stays fully drawn underneath while the new one dissolves in on top: no ghosting, no blank frame */}
                                 <div className="grid">
                                     <AnimatePresence initial={false}>
                                         <motion.div
                                             key={s.view}
                                             initial={{ opacity: 0 }}
-                                            animate={{ opacity: 1, zIndex: 1, transition: { duration: 0.22, ease: "easeOut" } }}
-                                            exit={{ zIndex: 0, opacity: 0, transition: { opacity: { delay: 0.24, duration: 0 } } }}
+                                            animate={{
+                                                opacity: 1,
+                                                zIndex: 1,
+                                                transition: { duration: 0.22, ease: "easeOut" },
+                                            }}
+                                            exit={{
+                                                zIndex: 0,
+                                                opacity: 0,
+                                                transition: {
+                                                    opacity: { delay: 0.24, duration: 0 },
+                                                },
+                                            }}
                                             className="bg-[#f4f4f7] [grid-area:1/1]"
                                         >
                                             {view}
@@ -1194,7 +1591,13 @@ export function TeachXPrototype() {
                                         transition={{ duration: 0.55, ease: "easeOut" }}
                                     />
                                 )}
-                                <motion.span key={`c${s.press}`} className="block" initial={{ scale: s.press ? 0.8 : 1 }} animate={{ scale: 1 }} transition={{ duration: 0.25 }}>
+                                <motion.span
+                                    key={`c${s.press}`}
+                                    className="block"
+                                    initial={{ scale: s.press ? 0.8 : 1 }}
+                                    animate={{ scale: 1 }}
+                                    transition={{ duration: 0.25 }}
+                                >
                                     <Cursor />
                                 </motion.span>
                             </motion.div>
@@ -1211,7 +1614,9 @@ export function TeachXPrototype() {
                             <li key={label} className="flex items-center">
                                 {n > 0 && (
                                     <span aria-hidden className="h-px w-5 bg-line sm:w-6">
-                                        <span className={`block h-full bg-[#5a2fe0] transition-[width] duration-500 ${n <= s.ch ? "w-full" : "w-0"}`} />
+                                        <span
+                                            className={`block h-full bg-[#5a2fe0] transition-[width] duration-500 ${n <= s.ch ? "w-full" : "w-0"}`}
+                                        />
                                     </span>
                                 )}
                                 <button
@@ -1220,12 +1625,28 @@ export function TeachXPrototype() {
                                     aria-label={`Chapter ${n + 1}: ${label}`}
                                     aria-current={on ? "step" : undefined}
                                     className={`relative grid size-6 cursor-pointer place-items-center rounded-full font-mono text-[10.5px] transition-colors duration-300 ${
-                                        on ? "bg-[#5a2fe0] text-white" : past ? "bg-[#5a2fe0]/12 text-[#5a2fe0] hover:bg-[#5a2fe0]/20" : "bg-white text-muted-foreground ring-1 ring-line hover:ring-[#5a2fe0]/40"
+                                        on
+                                            ? "bg-[#5a2fe0] text-white"
+                                            : past
+                                              ? "bg-[#5a2fe0]/12 text-[#5a2fe0] hover:bg-[#5a2fe0]/20"
+                                              : "bg-white text-muted-foreground ring-1 ring-line hover:ring-[#5a2fe0]/40"
                                     }`}
                                 >
                                     {on && (
-                                        <svg aria-hidden viewBox="0 0 28 28" className="absolute -inset-[3px] -rotate-90">
-                                            <circle cx="14" cy="14" r="13" fill="none" stroke="#5a2fe0" strokeOpacity="0.15" strokeWidth="1.5" />
+                                        <svg
+                                            aria-hidden
+                                            viewBox="0 0 28 28"
+                                            className="absolute -inset-[3px] -rotate-90"
+                                        >
+                                            <circle
+                                                cx="14"
+                                                cy="14"
+                                                r="13"
+                                                fill="none"
+                                                stroke="#5a2fe0"
+                                                strokeOpacity="0.15"
+                                                strokeWidth="1.5"
+                                            />
                                             <motion.circle
                                                 key={`ring-${n}`}
                                                 cx="14"
@@ -1237,8 +1658,14 @@ export function TeachXPrototype() {
                                                 strokeLinecap="round"
                                                 strokeDasharray={81.7}
                                                 initial={{ strokeDashoffset: 81.7 }}
-                                                animate={{ strokeDashoffset: 81.7 * (1 - progress) }}
-                                                transition={{ duration: reduce || paused ? 0 : FRAMES[i].d / 1000, ease: "linear" }}
+                                                animate={{
+                                                    strokeDashoffset: 81.7 * (1 - progress),
+                                                }}
+                                                transition={{
+                                                    duration:
+                                                        reduce || paused ? 0 : FRAMES[i].d / 1000,
+                                                    ease: "linear",
+                                                }}
                                             />
                                         </svg>
                                     )}
@@ -1277,7 +1704,11 @@ export function TeachXPrototype() {
                                 transition={{ duration: 0.18 }}
                                 className="grid place-items-center"
                             >
-                                {paused ? <Play className="ml-px size-3 fill-current" strokeWidth={0} /> : <Pause className="size-3 fill-current" strokeWidth={0} />}
+                                {paused ? (
+                                    <Play className="ml-px size-3 fill-current" strokeWidth={0} />
+                                ) : (
+                                    <Pause className="size-3 fill-current" strokeWidth={0} />
+                                )}
                             </motion.span>
                         </AnimatePresence>
                     </button>

@@ -99,7 +99,9 @@ function Home() {
                                 <br />
                                 <span className="font-worn">Curiosity is my compass.</span>
                             </p>
-                            <p className="mt-[22px] font-mono text-[22px] text-[#5c5c5c]">Product designer who also ships in code.</p>
+                            <p className="mt-[22px] font-mono text-[22px] text-[#5c5c5c]">
+                                Product designer who also ships in code.
+                            </p>
                             <Url className="mt-auto pb-[21px] text-[21px] font-bold text-[#c8553b]" />
                         </div>
                         <div className="grid content-start justify-items-center">
@@ -178,7 +180,10 @@ export default function OgRender() {
     if (!id) return null;
     const c = CASES[id];
     return (
-        <div data-og-ready={id} className="fixed top-0 left-0 z-[100] h-[630px] w-[1200px] overflow-hidden">
+        <div
+            data-og-ready={id}
+            className="fixed top-0 left-0 z-[100] h-[630px] w-[1200px] overflow-hidden"
+        >
             {c ? <CaseFolder {...c} /> : <Home />}
         </div>
     );

@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { BigStats } from "@/components/casestudy/bounceStory";
-import { ChapterIcon, type ChapterIconName } from "@/components/casestudy/ChapterIcon";
 import { BackLink, Body, CaseHeader, Closing, Section } from "@/components/casestudy/chapter";
+import { ChapterIcon, type ChapterIconName } from "@/components/casestudy/ChapterIcon";
 import { CaseStudyFrame, type TocItem } from "@/components/casestudy/Margin";
 import { TYPE } from "@/components/casestudy/type";
 import { Footer } from "@/components/Footer";

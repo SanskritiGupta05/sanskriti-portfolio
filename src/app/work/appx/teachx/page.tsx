@@ -5,7 +5,13 @@ import Link from "next/link";
 import { BigStats, Cards } from "@/components/casestudy/bounceStory";
 import { Body, CaseHeader, Closing, Section, Sub } from "@/components/casestudy/chapter";
 import { CaseStudyFrame, type TocItem } from "@/components/casestudy/Margin";
-import { DecisionBank, DecisionChecker, DecisionFields, DecisionJobs, DecisionPaper } from "@/components/casestudy/teachx/decisions";
+import {
+    DecisionBank,
+    DecisionChecker,
+    DecisionFields,
+    DecisionJobs,
+    DecisionPaper,
+} from "@/components/casestudy/teachx/decisions";
 import { TeachXPrototype } from "@/components/casestudy/TeachXPrototype";
 import { TYPE } from "@/components/casestudy/type";
 import { Footer } from "@/components/Footer";
@@ -257,10 +263,10 @@ export default function TeachX() {
                     headline="One teacher's material, through the whole product."
                 >
                     <Body>
-                        A working prototype rebuilt from the real screens. A handwritten page becomes
-                        editable text in AI Typist, the Question Paper Generator sets a paper from
-                        that Library file, the paper opens in PPT Maker as slides, and Super Checker
-                        grades the class. Tap a chapter to jump to it.
+                        A working prototype rebuilt from the real screens. A handwritten page
+                        becomes editable text in AI Typist, the Question Paper Generator sets a
+                        paper from that Library file, the paper opens in PPT Maker as slides, and
+                        Super Checker grades the class. Tap a chapter to jump to it.
                     </Body>
                     <TeachXPrototype />
                 </Section>

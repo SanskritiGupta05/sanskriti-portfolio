@@ -21,7 +21,7 @@ export const BY_HAND = 7.2;
 export function OffScreen() {
     return (
         <section aria-labelledby="by-hand" data-hold={BY_HAND} className="scene scene-page">
-            <Leaf n={7} />
+            <Leaf n={8} />
             <div className="spreads">
                 <Spread at={0} out={1.25}>
                     <Words

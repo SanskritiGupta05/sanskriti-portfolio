@@ -29,34 +29,35 @@ const STARS = Array.from({ length: 90 }, () => {
 });
 
 // Each cloud is a cluster of blurred puffs: [left %, top %, width px, height px].
-const CLOUDS: { at: [number, number]; drift: string; puffs: [number, number, number, number][] }[] = [
-    {
-        at: [6, 14],
-        drift: "animate-[drift_80s_ease-in-out_infinite_alternate]",
-        puffs: [
-            [0, 30, 260, 70],
-            [18, 0, 180, 80],
-            [45, 20, 220, 64],
-        ],
-    },
-    {
-        at: [58, 6],
-        drift: "animate-[drift_110s_ease-in-out_infinite_alternate-reverse]",
-        puffs: [
-            [0, 25, 300, 74],
-            [30, 0, 200, 86],
-            [62, 30, 200, 60],
-        ],
-    },
-    {
-        at: [30, 40],
-        drift: "animate-[drift_95s_ease-in-out_infinite_alternate]",
-        puffs: [
-            [0, 20, 220, 54],
-            [25, 0, 160, 62],
-        ],
-    },
-];
+const CLOUDS: { at: [number, number]; drift: string; puffs: [number, number, number, number][] }[] =
+    [
+        {
+            at: [6, 14],
+            drift: "animate-[drift_80s_ease-in-out_infinite_alternate]",
+            puffs: [
+                [0, 30, 260, 70],
+                [18, 0, 180, 80],
+                [45, 20, 220, 64],
+            ],
+        },
+        {
+            at: [58, 6],
+            drift: "animate-[drift_110s_ease-in-out_infinite_alternate-reverse]",
+            puffs: [
+                [0, 25, 300, 74],
+                [30, 0, 200, 86],
+                [62, 30, 200, 60],
+            ],
+        },
+        {
+            at: [30, 40],
+            drift: "animate-[drift_95s_ease-in-out_infinite_alternate]",
+            puffs: [
+                [0, 20, 220, 54],
+                [25, 0, 160, 62],
+            ],
+        },
+    ];
 
 export function NightSky({ className = "" }: { className?: string }) {
     return (
