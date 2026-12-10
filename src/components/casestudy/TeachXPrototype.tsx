@@ -20,8 +20,10 @@ import {
     Maximize2,
     MessageCircle,
     Monitor,
+    Pause,
     PenLine,
     PenSquare,
+    Play,
     Presentation,
     RefreshCw,
     ScanLine,
@@ -1045,6 +1047,7 @@ const CUR_SPRING = { type: "spring" as const, stiffness: 75, damping: 17, mass: 
 
 export function TeachXPrototype() {
     const reduce = useReducedMotion();
+    const [paused, setPaused] = useState(false);
     const stage = useRef<HTMLDivElement>(null);
     const win = useRef<HTMLDivElement>(null);
     const inView = useInView(stage, { amount: 0.4 });
@@ -1064,10 +1067,10 @@ export function TeachXPrototype() {
     }, []);
 
     useEffect(() => {
-        if (reduce || !inView) return;
+        if (reduce || !inView || paused) return;
         const id = setTimeout(() => setI((n) => (n + 1) % FRAMES.length), FRAMES[i].d);
         return () => clearTimeout(id);
-    }, [i, inView, reduce]);
+    }, [i, inView, reduce, paused]);
 
     // aim the cursor and camera at the named elements once the new state has rendered
     useLayoutEffect(() => {
@@ -1120,9 +1123,12 @@ export function TeachXPrototype() {
                 ref={stage}
                 className="relative overflow-hidden rounded-[18px] border border-line bg-[radial-gradient(120%_90%_at_50%_0%,#f3f0ff_0%,#ecebf3_55%,#e6e5ee_100%)]"
                 style={{ height: H * fit }}
-                role="img"
-                aria-label="Animated prototype of TeachX: the dashboard and its twelve tools, AI Typist turning a handwritten page into editable text, the Question Paper Generator building a paper from that Library file, opening the paper in PPT Maker from the Library, and Super Checker's grading analytics."
             >
+                <div
+                    className="absolute inset-0"
+                    role="img"
+                    aria-label="Animated prototype of TeachX: the dashboard and its twelve tools, AI Typist turning a handwritten page into editable text, the Question Paper Generator building a paper from that Library file, opening the paper in PPT Maker from the Library, and Super Checker's grading analytics."
+                />
                 <div aria-hidden className="absolute inset-0 bg-[radial-gradient(#d9d6e8_1px,transparent_1px)] [background-size:18px_18px] opacity-60" />
                 <div className={`${manrope.className} absolute top-0 left-0 origin-top-left`} style={{ width: W, height: H, transform: `scale(${fit})` }}>
                     <motion.div
@@ -1196,33 +1202,86 @@ export function TeachXPrototype() {
                     </motion.div>
                 </div>
             </div>
-            <figcaption className="flex flex-wrap items-center gap-2">
-                {CHAPTERS.map((label, n) => {
-                    const on = s.ch === n;
-                    return (
-                        <button
-                            key={label}
-                            type="button"
-                            onClick={() => (reduce ? setStill(n) : setI(CH_START[n]))}
-                            className={`relative overflow-hidden rounded-full border px-3 py-1.5 font-mono text-[12px] tracking-wide transition-colors ${
-                                on ? "border-[#5a2fe0] text-[#5a2fe0]" : "border-line text-muted-foreground hover:border-[#5a2fe0]/50"
-                            }`}
-                        >
-                            {on && (
-                                <motion.span
-                                    key={`fill-${n}`}
-                                    className="absolute inset-y-0 left-0 bg-[#5a2fe0]/12"
-                                    initial={{ width: "0%" }}
-                                    animate={{ width: `${progress * 100}%` }}
-                                    transition={{ duration: reduce ? 0 : FRAMES[i].d / 1000, ease: "linear" }}
-                                />
-                            )}
-                            <span className="relative">
-                                {n + 1} · {label}
-                            </span>
-                        </button>
-                    );
-                })}
+            <figcaption className="flex items-center gap-4">
+                <ol className="flex items-center">
+                    {CHAPTERS.map((label, n) => {
+                        const on = s.ch === n;
+                        const past = n < s.ch;
+                        return (
+                            <li key={label} className="flex items-center">
+                                {n > 0 && (
+                                    <span aria-hidden className="h-px w-5 bg-line sm:w-6">
+                                        <span className={`block h-full bg-[#5a2fe0] transition-[width] duration-500 ${n <= s.ch ? "w-full" : "w-0"}`} />
+                                    </span>
+                                )}
+                                <button
+                                    type="button"
+                                    onClick={() => (reduce ? setStill(n) : setI(CH_START[n]))}
+                                    aria-label={`Chapter ${n + 1}: ${label}`}
+                                    aria-current={on ? "step" : undefined}
+                                    className={`relative grid size-6 cursor-pointer place-items-center rounded-full font-mono text-[10.5px] transition-colors duration-300 ${
+                                        on ? "bg-[#5a2fe0] text-white" : past ? "bg-[#5a2fe0]/12 text-[#5a2fe0] hover:bg-[#5a2fe0]/20" : "bg-white text-muted-foreground ring-1 ring-line hover:ring-[#5a2fe0]/40"
+                                    }`}
+                                >
+                                    {on && (
+                                        <svg aria-hidden viewBox="0 0 28 28" className="absolute -inset-[3px] -rotate-90">
+                                            <circle cx="14" cy="14" r="13" fill="none" stroke="#5a2fe0" strokeOpacity="0.15" strokeWidth="1.5" />
+                                            <motion.circle
+                                                key={`ring-${n}`}
+                                                cx="14"
+                                                cy="14"
+                                                r="13"
+                                                fill="none"
+                                                stroke="#5a2fe0"
+                                                strokeWidth="1.5"
+                                                strokeLinecap="round"
+                                                strokeDasharray={81.7}
+                                                initial={{ strokeDashoffset: 81.7 }}
+                                                animate={{ strokeDashoffset: 81.7 * (1 - progress) }}
+                                                transition={{ duration: reduce || paused ? 0 : FRAMES[i].d / 1000, ease: "linear" }}
+                                            />
+                                        </svg>
+                                    )}
+                                    {n + 1}
+                                </button>
+                            </li>
+                        );
+                    })}
+                </ol>
+                <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.span
+                        key={s.ch}
+                        initial={{ opacity: 0, x: 6 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="text-[14px] text-foreground"
+                    >
+                        {CHAPTERS[s.ch]}
+                    </motion.span>
+                </AnimatePresence>
+                {!reduce && (
+                    <button
+                        type="button"
+                        onClick={() => setPaused((p) => !p)}
+                        aria-label={paused ? "Play the walkthrough" : "Pause the walkthrough"}
+                        aria-pressed={paused}
+                        className="ml-auto grid shrink-0 size-7 cursor-pointer place-items-center rounded-full bg-white/70 text-[#5a2fe0] shadow-[0_4px_12px_-4px_rgba(60,40,140,0.35),0_0_0_1px_rgba(90,60,200,0.14)] backdrop-blur-md transition-[transform,background-color] duration-200 hover:scale-105 hover:bg-white focus-visible:ring-2 focus-visible:ring-[#6439F7]/50 focus-visible:outline-none active:scale-95"
+                    >
+                        <AnimatePresence mode="popLayout" initial={false}>
+                            <motion.span
+                                key={paused ? "play" : "pause"}
+                                initial={{ opacity: 0, scale: 0.6, rotate: -30 }}
+                                animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                                exit={{ opacity: 0, scale: 0.6, rotate: 30 }}
+                                transition={{ duration: 0.18 }}
+                                className="grid place-items-center"
+                            >
+                                {paused ? <Play className="ml-px size-3 fill-current" strokeWidth={0} /> : <Pause className="size-3 fill-current" strokeWidth={0} />}
+                            </motion.span>
+                        </AnimatePresence>
+                    </button>
+                )}
             </figcaption>
         </figure>
     );

@@ -22,6 +22,7 @@ import {
     Image as ImageIcon,
     Monitor,
     MoreHorizontal,
+    Pause,
     PenSquare,
     Play,
     Plus,
@@ -77,6 +78,7 @@ function Player<S extends object>({
     const [pos, setPos] = useState({ x: DW * 0.74, y: h * 0.84 });
     const inView = useInView(box, { amount: 0.45 });
     const reduce = useReducedMotion();
+    const [paused, setPaused] = useState(false);
 
     const s = useMemo(() => frames.slice(0, i + 1).reduce<S>((a, f) => ({ ...a, ...f }), base), [frames, base, i]);
     const cur = useMemo(() => {
@@ -98,7 +100,7 @@ function Player<S extends object>({
     }, []);
 
     useEffect(() => {
-        if (!inView || reduce) return;
+        if (!inView || reduce || paused) return;
         let off = false;
         (async () => {
             await sleep(i < 0 ? 1100 : frames[i].d);
@@ -108,7 +110,7 @@ function Player<S extends object>({
         return () => {
             off = true;
         };
-    }, [inView, reduce, i, frames]);
+    }, [inView, reduce, paused, i, frames]);
 
     // move the cursor to the target's box (read after the new state renders)
     useLayoutEffect(() => {
@@ -128,15 +130,14 @@ function Player<S extends object>({
         <figure className="grid gap-2">
             <div
                 ref={box}
-                role="img"
-                aria-label={`Animated prototype: ${caption}`}
                 className="relative overflow-hidden rounded-[18px] border border-line bg-[radial-gradient(120%_90%_at_50%_0%,#f3f0ff_0%,#ecebf3_55%,#e6e5ee_100%)]"
                 style={{ height: h * k + (DW * k * (1 - FIT)) / FIT }}
             >
                 <div aria-hidden className="absolute inset-0 bg-[radial-gradient(#d9d6e8_1px,transparent_1px)] [background-size:18px_18px] opacity-60" />
                 <div
                     ref={root}
-                    aria-hidden
+                    role="img"
+                    aria-label={`Animated prototype: ${caption}`}
                     className={`${manrope.className} pointer-events-none absolute top-0 left-0 origin-top-left overflow-hidden rounded-[18px] bg-[#f4f4f7] text-left shadow-[0_40px_80px_-30px_rgba(40,25,110,0.45),0_0_0_1px_rgba(30,20,80,0.08)] select-none`}
                     style={{ width: DW, height: h, transform: `translate(${(DW * k * (1 - FIT)) / FIT / 2}px, ${(DW * k * (1 - FIT)) / FIT / 2}px) scale(${k})` }}
                 >
@@ -167,12 +168,32 @@ function Player<S extends object>({
                         </motion.div>
                     )}
                 </div>
+                {!reduce && (
+                    <button
+                        type="button"
+                        onClick={() => setPaused((p) => !p)}
+                        aria-label={paused ? "Play the animation" : "Pause the animation"}
+                        aria-pressed={paused}
+                        className="group absolute z-10 grid size-7 cursor-pointer place-items-center rounded-full bg-white/70 text-[#5a2fe0] shadow-[0_4px_12px_-4px_rgba(60,40,140,0.35),0_0_0_1px_rgba(90,60,200,0.14)] backdrop-blur-md transition-[transform,background-color] duration-200 hover:scale-105 hover:bg-white focus-visible:ring-2 focus-visible:ring-[#6439F7]/50 focus-visible:outline-none active:scale-95"
+                        style={{ top: Math.max(6, (DW * k * (1 - FIT)) / FIT / 2 / 2 - 14), right: Math.max(6, (DW * k * (1 - FIT)) / FIT / 2 / 2 - 14) }}
+                    >
+                        <AnimatePresence mode="popLayout" initial={false}>
+                            <motion.span
+                                key={paused ? "play" : "pause"}
+                                initial={{ opacity: 0, scale: 0.6, rotate: -30 }}
+                                animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                                exit={{ opacity: 0, scale: 0.6, rotate: 30 }}
+                                transition={{ duration: 0.18 }}
+                                className="grid place-items-center"
+                            >
+                                {paused ? <Play className="ml-px size-3 fill-current" strokeWidth={0} /> : <Pause className="size-3 fill-current" strokeWidth={0} />}
+                            </motion.span>
+                        </AnimatePresence>
+                    </button>
+                )}
             </div>
             <figcaption className="flex flex-wrap items-center gap-3">
                 <span className={TYPE.label}>{caption}</span>
-                <span className="ml-auto flex items-center gap-1.5 rounded-full border border-[#6439F7]/30 bg-[#6439F7]/[0.06] px-2.5 py-1 font-mono text-[11px] tracking-wide text-[#6439F7] uppercase">
-                    <Play className="size-3.5" /> Animated prototype
-                </span>
             </figcaption>
         </figure>
     );
@@ -255,13 +276,13 @@ function Modal({ show, children, w = 420 }: { show: boolean; children: ReactNode
     );
 }
 
-function Field({ label, value, t, open }: { label?: string; value: string; t?: string; open?: boolean }) {
+function Field({ label, value, t, open, compact }: { label?: string; value: string; t?: string; open?: boolean; compact?: boolean }) {
     return (
         <div className="grid gap-1.5">
             {label && <span className={`text-[12.5px] font-semibold ${INK}`}>{label}</span>}
             <span
                 data-t={t}
-                className={`flex h-10 items-center rounded-xl border bg-white px-3.5 text-[13.5px] text-[#1d1d24] transition-shadow ${open ? "border-[#6a3cf0] ring-3 ring-[#6a3cf0]/15" : "border-[#dcdce3]"}`}
+                className={`flex ${compact ? "h-[34px] text-[13px]" : "h-10 text-[13.5px]"} items-center rounded-xl border bg-white px-3.5 text-[#1d1d24] transition-shadow ${open ? "border-[#6a3cf0] ring-3 ring-[#6a3cf0]/15" : "border-[#dcdce3]"}`}
             >
                 {value}
                 <ChevronDown className="ml-auto size-4" />
@@ -809,7 +830,7 @@ const PAPER_BASE: PaperState = { key: false, edit: false, modal: null, scroll: 0
 export function DecisionPaper() {
     return (
         <Player
-            h={620}
+            h={680}
             caption="Question Paper Generator · review, edit, save to Bank, export"
             base={PAPER_BASE}
             frames={PAPER_FRAMES}
@@ -851,10 +872,10 @@ export function DecisionPaper() {
                     <Modal show={s.modal === "bank"} w={400}>
                         <b className={`text-[19px] font-bold ${INK}`}>Save to Bank</b>
                         <p className={`mt-1 text-[12.5px] ${MUTED}`}>File this document so you can pull it into other tools later without re-uploading.</p>
-                        <div className="mt-3 grid gap-2.5">
+                        <div className="mt-3 grid gap-2">
                             <div className="grid gap-1">
                                 <span className="text-[11px] font-semibold tracking-wide text-[#4a4a55] uppercase">Set name</span>
-                                <span className="rounded-xl border border-[#dcdce3] px-3.5 py-2.5 text-[13px] text-[#9a9aa6]">Mid terms , Chapter 4, Class 9....</span>
+                                <span className="flex h-[34px] items-center rounded-xl border border-[#dcdce3] px-3.5 text-[13px] text-[#9a9aa6]">Mid terms , Chapter 4, Class 9....</span>
                             </div>
                             {[
                                 ["Class", "Class 9"],
@@ -865,7 +886,7 @@ export function DecisionPaper() {
                             ].map(([k, v]) => (
                                 <div key={k} className="grid gap-1">
                                     <span className="text-[11px] font-semibold tracking-wide text-[#4a4a55] uppercase">{k}</span>
-                                    <Field value={v} />
+                                    <Field value={v} compact />
                                 </div>
                             ))}
                         </div>
