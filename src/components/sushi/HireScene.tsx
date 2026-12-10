@@ -454,7 +454,7 @@ export function HireScene({
             <EmaPlaque calendly={calendly} />
             <PixelSuitcase
                 links={stickers}
-                className="absolute right-[max(20px,calc(50%-320px))] bottom-[-74px] w-[92px] md:right-[max(24px,calc(50%-320px))] xl:right-auto xl:left-[calc(50%+270px)]"
+                className="absolute right-[max(12px,calc(50%-330px))] bottom-[-100px] w-[115px] md:right-[max(20px,calc(50%-330px))] xl:right-auto xl:left-[calc(50%+262px)]"
             />
             <PixelGirl
                 socials={SOCIAL_ORDER.map((k) =>
