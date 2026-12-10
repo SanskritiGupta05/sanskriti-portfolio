@@ -75,7 +75,7 @@ function Arrow() {
 export function KycFlowScreens() {
     return (
         <figure
-            className="m-0 mt-3 overflow-x-auto rounded-[10px] border border-[#bfe7c9] bg-[#f3fbf5] px-5 pt-4 pb-5 [scrollbar-width:thin]"
+            className="m-0 mt-3 overflow-x-auto rounded-[10px] border border-[#bfe7c9] bg-[#f3fbf5] px-5 pt-4 pb-5 [scrollbar-width:thin] dark:brightness-90"
             style={{
                 fontFamily:
                     'Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',

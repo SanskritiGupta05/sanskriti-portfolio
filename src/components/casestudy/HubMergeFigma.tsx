@@ -274,7 +274,7 @@ export function HubMergeFigma() {
     const ease = "transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]";
 
     return (
-        <div ref={wrap} className="relative w-full overflow-hidden" style={{ height: H * scale }}>
+        <div ref={wrap} className="relative w-full overflow-hidden dark:artboard-night" style={{ height: H * scale }}>
             <div
                 className="absolute top-0 left-0 origin-top-left"
                 style={{ width: W, height: H, transform: `scale(${scale})`, ...UI }}

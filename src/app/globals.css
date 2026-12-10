@@ -35,14 +35,14 @@
     --radius: 0.625rem;
 }
 :root[data-theme="dark"] {
-    --bg: #17161e;
-    --ink: #eee8dc;
-    --head: #fbf4e7;
-    --muted-ink: #aaa49a;
-    --line: #2f2d37;
-    --dot: #34313d;
-    --surface: #23212b;
-    --stamp: #24222c;
+    --bg: #141217;
+    --ink: #ebe4d6;
+    --head: #faf3e6;
+    --muted-ink: #aba498;
+    --line: #332e38;
+    --dot: #36313b;
+    --surface: #1d1a21;
+    --stamp: #25212a;
     --destructive: #e07a62;
 }
 
@@ -142,6 +142,16 @@
         drop-shadow(0 1px 0 var(--stamp-line)) drop-shadow(0 -1px 0 var(--stamp-line));
 }
 
+/* Night: Figma boards and stages stay light (they show a real Figma canvas and real screens), dimmed and framed so they don't glare. */
+@utility artboard-night {
+    background-color: #f7f7f7;
+    border-radius: 16px;
+    filter: brightness(0.9);
+    box-shadow:
+        0 0 0 1px var(--line),
+        0 24px 48px -28px rgba(0, 0, 0, 0.9);
+}
+
 @utility label {
     font-size: var(--text-sm);
     line-height: var(--text-sm--line-height);
@@ -212,7 +222,7 @@
             0 1px 1.5px rgba(0, 0, 0, 0.08);
     }
     [data-theme="dark"] .skeu {
-        background: linear-gradient(180deg, #2a2832 0%, #201e27 100%);
+        background: linear-gradient(180deg, #2a262f 0%, #211e26 100%);
         box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.08),
             inset 0 -2px 3px rgba(0, 0, 0, 0.35),
@@ -220,7 +230,7 @@
             0 12px 24px -12px rgba(0, 0, 0, 0.7);
     }
     [data-theme="dark"] .skeu-sunk {
-        background: linear-gradient(180deg, #17161d 0%, #1c1b22 100%);
+        background: linear-gradient(180deg, #141217 0%, #1a171e 100%);
         box-shadow:
             inset 0 1px 3px rgba(0, 0, 0, 0.6),
             inset 0 0 0 1px rgba(0, 0, 0, 0.4),
