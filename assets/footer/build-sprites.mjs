@@ -1,12 +1,10 @@
-// Builds the footer's pixel sprites (pixel Sanskriti resting her chin on her hands, and her
-// travel suitcase) from Sanskriti's footer reference. Its pixel grid isn't regular (it drifts by up
-// to ~1.5 px between areas), so the cells are found by extract-adaptive.mjs, which cuts on the real
-// pixel edges instead of a fixed grid (used for the suitcase; the girl looked best on the regular grid):
-//   node assets/mascot/tools/extract.mjs explorations/_ref/footer-ref.png 3.5 3.5 322 196 99 90 assets/footer/girl.raw.json  (girl: regular grid)
-//   node assets/footer/extract-adaptive.mjs explorations/_ref/footer-ref.png 1268 348 1414 510 2 4 assets/footer/case.raw.json 0.75
+// Builds the footer's pixel Sanskriti (resting her chin on her hands, with her heart mug) from
+// Sanskriti's footer reference, read cell by cell on its 3.5 px grid with the mascot tool:
+//   node assets/mascot/tools/extract.mjs explorations/_ref/footer-ref.png 3.5 3.5 322 196 99 90 assets/footer/girl.raw.json
 // then: node assets/footer/build-sprites.mjs  →  assets/footer/sprites.js
-// Cleaning only removes things that aren't part of the sprite (the cherry branch, background specks,
-// sushi in front) and snaps colours to the home mascot's palette; no pixel of her or the bag is redrawn.
+// Cleaning only removes things that aren't part of her (the cherry branch, background specks, sushi in
+// front) and snaps colours to the home mascot's palette; none of her pixels are redrawn.
+// (The suitcase comes from her Figma file instead: see build-suitcase.mjs.)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PALETTE, buildFrame } from '../mascot/mascot.js';
 
@@ -78,22 +76,6 @@ const snap = (layers, colours, keys) => {
     if (c === '.' || PALETTE[c] && 'atebikdcqrpnGomlsgjHTu*D'.includes(c)) continue;
     row[x] = memo[c] ??= near(colours[c], keys);
   }
-};
-// a lone pixel whose four neighbours all share one other colour takes that colour
-// (texture noise from the reference; pixel art keeps flat areas flat)
-const smooth = (g) => {
-  const H = g.length, W = g[0].length, out = g.map((r) => [...r]);
-  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
-    const n = [g[y - 1][x], g[y + 1][x], g[y][x - 1], g[y][x + 1]];
-    if (g[y][x] !== '.' && n[0] !== '.' && n.every((c) => c === n[0]) && n[0] !== g[y][x]) out[y][x] = n[0];
-  }
-  for (let y = 0; y < H; y++) g[y] = out[y];
-};
-// grey anti-aliasing on an outer edge becomes the solid outline
-const solidEdge = (g) => {
-  const H = g.length, W = g[0].length, empty = (y, x) => y < 0 || y >= H || x < 0 || x >= W || g[y][x] === '.';
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++)
-    if ('gjrp'.includes(g[y][x]) && (empty(y - 1, x) || empty(y + 1, x) || empty(y, x - 1) || empty(y, x + 1))) g[y][x] = 'a';
 };
 const pal = (raw, layers) => {
   const all = { ...PALETTE, ...raw.newColours }, used = {};
@@ -174,38 +156,7 @@ const GIRL = {
   steam: rows(steam),
 };
 
-// --- the travel suitcase, with four stickers that peel off ---
-const caseRaw = load('./case.raw.json');
-let bag = toCells(caseRaw.grid).slice(0, 51); // rows 51+ are sushi rolls in front of it
-bag[0] = bag[0].map(() => '.');
-blank(bag, 0, 10, 36, 45); // background specks right of the handle
-// rows 49–50: sushi in front of the bottom-left corner; fill with the case's own outline and body
-for (const y of [49, 50]) for (let x = 0; x <= 21; x++) bag[y][x] = x === 0 ? '.' : x === 1 ? 'a' : 'n';
-bag.push(bag[0].map((_, x) => (x >= 1 && x <= 45 ? 'a' : '.'))); // close the bottom edge
-bag = despeck(bag);
-defringe(bag, { ...PALETTE, ...caseRaw.newColours });
-const BODY = new Set(['n', 'b', 'q', 'e', 'Á', '.']);
-// each sticker: its rectangle; the sticker is everything between its first and last non-case pixel on each row
-const STICKERS = { cat: [23, 34, 6, 18], torii: [27, 37, 22, 32], fox: [38, 47, 5, 17], sakura: [42, 50, 21, 32] };
-const stickers = {};
-for (const [name, [y0, y1, x0, x1]] of Object.entries(STICKERS)) {
-  const layer = bag.map((r) => r.map(() => '.'));
-  for (let y = y0; y <= y1; y++) {
-    const xs = []; for (let x = x0; x <= x1; x++) if (!BODY.has(bag[y][x])) xs.push(x);
-    if (!xs.length) continue;
-    for (let x = xs[0]; x <= xs[xs.length - 1]; x++) { layer[y][x] = bag[y][x] === '.' ? 'n' : bag[y][x]; bag[y][x] = 'n'; } // the case shows plain under it
-  }
-  stickers[name] = { rows: rows(layer), box: [y0, y1, x0, x1] };
-}
-// the suitcase gets the same limited palette, plus the ramen pose's two sakura pinks and red-orange for the stickers
-{
-  const caseColours = { ...PALETTE, ...caseRaw.newColours };
-  const layers = [bag, ...Object.values(stickers).map((st) => toCells(st.rows))];
-  snap(layers, caseColours, [...GIRL_KEYS, '}', '{', '1']);
-  smooth(bag); solidEdge(bag);
-  Object.values(stickers).forEach((st, i) => { st.rows = rows(layers[i + 1]); });
-}
-const CASE = { w: bag[0].length, h: bag.length, palette: pal(caseRaw, [bag, ...Object.values(stickers).map((s) => toCells(s.rows))]), body: rows(bag), stickers };
+// (the suitcase is no longer built here: it comes from her Figma file, see build-suitcase.mjs)
 
-writeFileSync(new URL('./sprites.js', import.meta.url), `// Generated by build-sprites.mjs from Sanskriti's footer reference. Do not edit by hand.\n// Grids of palette keys ('.' = empty); every layer is the full size of its sprite.\nexport const GIRL = ${JSON.stringify(GIRL)};\nexport const CASE = ${JSON.stringify(CASE)};\n`);
-console.log('girl', GIRL.w, GIRL.h, Object.keys(GIRL.palette).length, 'colours; case', CASE.w, CASE.h, Object.keys(CASE.palette).length);
+writeFileSync(new URL('./sprites.js', import.meta.url), `// Generated by build-sprites.mjs from Sanskriti's footer reference. Do not edit by hand.\n// Grids of palette keys ('.' = empty); every layer is the full size of its sprite.\nexport const GIRL = ${JSON.stringify(GIRL)};\n`);
+console.log('girl', GIRL.w, GIRL.h, Object.keys(GIRL.palette).length, 'colours');
