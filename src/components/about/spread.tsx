@@ -61,7 +61,9 @@ export function Photo({
                     src={src}
                     alt={alt}
                     sizes={`(min-width: 768px) ${Math.round((place.desk[2] ?? 0) * 1.1)}px, 88vw`}
-                    loading={eager ? "eager" : "lazy"}
+                    loading="eager"
+                    fetchPriority={eager ? "high" : "low"}
+                    placeholder="blur"
                     className="block h-auto w-full"
                 />
                 {caption && <figcaption className="caption">{caption}</figcaption>}

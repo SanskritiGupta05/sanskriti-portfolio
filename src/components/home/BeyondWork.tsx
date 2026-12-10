@@ -228,8 +228,6 @@ function Pill({ item, hidden }: { item: Item; hidden?: boolean }) {
     );
 }
 
-// The cards fan out right where the tile sits: no cloned tile in a portal, so the art never
-// restarts its idle loop or jumps, and everything scrolls with the page.
 function Entry({
     item,
     active,
@@ -324,8 +322,6 @@ export function BeyondWork() {
     const list = useRef<HTMLUListElement>(null);
     const [warm, setWarm] = useState(false);
 
-    // While the page is scrolling, a tile passing under a still cursor must not open, and an
-    // open one closes. Scrolling counts as "busy" until 160ms after the last scroll event.
     const scrolling = useRef(false);
     useEffect(() => {
         let t: ReturnType<typeof setTimeout>;

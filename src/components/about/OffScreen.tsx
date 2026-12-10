@@ -315,7 +315,7 @@ export function OffScreen() {
                             <p>
                                 Or,{" "}
                                 <a
-                                    href="https://www.linkedin.com/in/sanskritiguptaa/"
+                                    href="https://x.com/GuptaSanskritii"
                                     target="_blank"
                                     rel="noreferrer"
                                 >

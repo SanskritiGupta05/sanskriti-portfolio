@@ -11,7 +11,6 @@ export function VibeSheet() {
             <div className="pt-20">
                 <Band />
             </div>
-            {/* Toolkit (stamp board, src/components/Toolkit.tsx) hidden for now; put <Toolkit /> and a Band back here to show it. */}
             <BeyondWork />
         </SheetBody>
     );

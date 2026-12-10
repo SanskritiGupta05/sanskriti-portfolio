@@ -155,7 +155,6 @@ const EXTRA = {
 
 type Tool = { name: string; icon: React.ReactNode };
 
-// A sheet of postage stamps, one row per kind of work. One red ink on cream; logos print in that ink.
 const HEAD = "#4a1d14";
 
 type Row = {
@@ -203,7 +202,6 @@ const ROWS: Row[] = [
 ];
 const COUNT = ROWS.reduce((n, r) => n + r.tools.length, 0);
 
-// Perforated outer edge: holes on a 14px grid whose centres sit on the edge, unioned with the content box.
 const PERF =
     "p-[7px] [mask:radial-gradient(circle_4.5px_at_center,#0000_96%,#000)_-7px_-7px/14px_14px_round,linear-gradient(#000_0_0)_content-box]";
 
@@ -220,12 +218,10 @@ function Grain({ className = "opacity-60" }: { className?: string }) {
 }
 
 function InkFilter() {
-    // Screen-print look: flatten each logo to three tones of one ink (solid, tint, bare paper).
     const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
     const ink = hex(INK);
     const paper = hex(PAPER);
     const tint = ink.map((v, i) => v * 0.45 + paper[i] * 0.55);
-    // 10 luminance bins: darkest half prints solid, the next two print as tint, the lightest stay paper.
     const ramp = (c: number) =>
         [...Array(5).fill(ink[c]), tint[c], tint[c], paper[c], paper[c], paper[c]]
             .map((v) => v.toFixed(3))
@@ -244,7 +240,6 @@ function InkFilter() {
     );
 }
 
-// Each stamp lands like it was just pressed onto the sheet.
 const land = (i: number, reduce: boolean | null) =>
     reduce
         ? {}

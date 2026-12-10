@@ -1,5 +1,3 @@
-// Hand-drawn line art for the Toolkit stamp board: one red ink, cherry-blossom pink as the only accent.
-
 export const INK = "#c63a2f";
 export const PAPER = "#f7efe3";
 const PINK = "#f2a3b3";
@@ -14,8 +12,6 @@ const line = {
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
 };
-
-/* ---------- small sparkles + per-tool doodles ---------- */
 
 export function Sparkle({ className = "" }: P) {
     return (
@@ -218,8 +214,6 @@ export const DOODLE: Record<string, React.ReactNode> = {
     Vercel: <Cloud className="w-11" />,
 };
 
-/* ---------- category-tile motifs (drawn in paper on red) ---------- */
-
 export function Seigaiha({ className = "" }: P) {
     return (
         <svg className={className} aria-hidden="true">
@@ -350,8 +344,6 @@ export function LanternMotif({ className = "" }: P) {
     );
 }
 
-/* ---------- scenery for the empty ends of short rows ---------- */
-
 export function CloudScene({ className = "" }: P) {
     return (
         <svg viewBox="0 0 300 100" className={className} aria-hidden="true">
@@ -438,8 +430,6 @@ export function SmallCloud({ className = "" }: P) {
         </svg>
     );
 }
-
-/* ---------- header pieces ---------- */
 
 export function Postmark({ count, className = "" }: { count: number; className?: string }) {
     return (
