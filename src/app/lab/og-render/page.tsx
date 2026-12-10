@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 
 import { Folder, PaperEdge } from "@/components/casestudy/Folder";
 import { Mascot } from "@/components/Mascot";
@@ -66,33 +66,50 @@ function Url({ className = "" }: { className?: string }) {
     );
 }
 
+function Bubble({ children }: { children: ReactNode }) {
+    return (
+        <div className="relative rounded-2xl border border-line bg-white px-5 py-2.5 text-center font-mono text-[20px] leading-[1.3] text-head shadow-[0_10px_20px_-12px_rgba(60,40,20,0.4)]">
+            {children}
+            <span className="absolute -bottom-[7px] left-1/2 size-3.5 -translate-x-1/2 rotate-45 border-r border-b border-line bg-white" />
+        </div>
+    );
+}
+
+/* Homepage (and every page without its own image): the folder, with the mascot and intro lines. */
 function Home() {
     return (
-        <div className="absolute inset-0 bg-white">
-            <div className="absolute inset-0 grid grid-cols-[360px_1fr] items-center gap-10 pr-16 pl-20">
-                <div className="relative grid justify-items-center">
-                    <div className="relative mb-4 rounded-2xl border border-line bg-white px-6 py-3 text-center font-mono text-[24px] leading-[1.3] text-head shadow-[0_10px_20px_-12px_rgba(60,40,20,0.4)]">
-                        Hey, i&apos;m
-                        <br />
-                        Sanskriti
-                        <span className="absolute -bottom-[7px] left-1/2 size-3.5 -translate-x-1/2 rotate-45 border-r border-b border-line bg-white" />
-                    </div>
-                    <Mascot start="coffee" className="w-[300px]" />
-                </div>
-                <div className="grid gap-7">
-                    <p className="font-serif text-[46px] leading-[1.16] text-head">
-                        Product Design is my craft.
-                        <br />
-                        Engineering is my foundation.
-                        <br />
-                        <span className="font-worn">Curiosity is my compass.</span>
-                    </p>
-                    <div className="flex items-center gap-4 text-[#8a8a8a]">
-                        <span className="font-mono text-[20px] tracking-[0.14em] uppercase">
-                            Sanskriti Gupta
-                        </span>
-                        <span className="h-px w-8 bg-line" />
-                        <Url className="text-[#c8553b]" />
+        <div className="absolute inset-0 bg-[#f7f3ec]">
+            <div className="absolute top-[92px] right-[-40px] bottom-[-40px] left-[110px]">
+                <Folder />
+                <div className="relative h-full">
+                    <PaperEdge />
+                    <Paperclip className="absolute -top-6 left-2 z-10 !h-[70px] !w-6 rotate-[18deg]" />
+                    <span
+                        className="absolute top-0 left-[30px] z-10 w-[40px] rotate-180 rounded-t-[2px] px-[11px] py-6 font-mono text-[14px] font-bold tracking-[0.2em] text-[#f6e4d8] uppercase [writing-mode:vertical-rl]"
+                        style={{ backgroundColor: "#c64a40" }}
+                    >
+                        Portfolio
+                    </span>
+                    <div className="relative grid h-[498px] grid-cols-[1fr_330px] gap-4 pt-14 pr-[96px] pl-[120px]">
+                        <div className="flex flex-col">
+                            <p className="mt-[109px] font-serif text-[40px] leading-[1.2] whitespace-nowrap text-head">
+                                Product Design is my craft.
+                                <br />
+                                Engineering is my foundation.
+                                <br />
+                                <span className="font-worn">Curiosity is my compass.</span>
+                            </p>
+                            <p className="mt-[22px] font-mono text-[22px] text-[#5c5c5c]">Product designer who also ships in code.</p>
+                            <Url className="mt-auto pb-[21px] text-[21px] font-bold text-[#c8553b]" />
+                        </div>
+                        <div className="grid content-start justify-items-center">
+                            <Bubble>
+                                Hey, i&apos;m
+                                <br />
+                                Sanskriti
+                            </Bubble>
+                            <Mascot start="coffee" className="mt-4 w-[330px]" />
+                        </div>
                     </div>
                 </div>
             </div>
