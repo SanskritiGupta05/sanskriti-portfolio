@@ -1,11 +1,10 @@
 "use client";
 
 import { Brush, Gamepad2, type LucideIcon } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { hand } from "@/components/about/paper";
 import { Reveal } from "@/components/Reveal";
@@ -202,84 +201,6 @@ function PeekCard({
     );
 }
 
-function Overlay({ item, rect, onClose }: { item: Item; rect: DOMRect; onClose: () => void }) {
-    const reduce = useReducedMotion();
-    const [open, setOpen] = useState(true);
-    const close = useCallback(() => setOpen(false), []);
-
-    useEffect(() => {
-        const key = (e: KeyboardEvent) => e.key === "Escape" && close();
-        const scroll = () => close();
-        window.addEventListener("keydown", key);
-        window.addEventListener("scroll", scroll, { passive: true });
-        return () => {
-            window.removeEventListener("keydown", key);
-            window.removeEventListener("scroll", scroll);
-        };
-    }, [close]);
-
-    const vw = typeof window === "undefined" ? 1200 : window.innerWidth;
-    const s = Math.min(1, (vw - 24) / 580);
-    const drop = Math.max(0, 250 * s - rect.top);
-    const cx = Math.min(Math.max(rect.left + rect.width / 2, 290 * s + 8), vw - 290 * s - 8);
-
-    return (
-        <div className="pointer-events-none fixed inset-0 z-[80]">
-            <motion.div
-                className="absolute inset-0 bg-[color-mix(in_srgb,var(--color-bg)_55%,transparent)] backdrop-blur-[10px]"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: open ? 1 : 0 }}
-                transition={{ duration: reduce ? 0 : open ? 0.28 : 0.22 }}
-                onAnimationComplete={() => !open && onClose()}
-            />
-            <div
-                className="absolute"
-                style={{
-                    left: cx,
-                    top: rect.top + drop,
-                    transform: `scale(${s})`,
-                    transformOrigin: "50% 0",
-                }}
-            >
-                {item.peeks.map((p, i) => (
-                    <PeekCard key={p.src} p={p} i={i} open={open} reduce={reduce} />
-                ))}
-            </div>
-            <motion.div
-                className="pointer-events-auto absolute grid justify-items-center"
-                style={{ left: rect.left, top: rect.top, width: rect.width }}
-                initial={{ y: 0 }}
-                animate={{ y: open ? -4 : 0 }}
-                transition={reduce ? { duration: 0 } : SPRING}
-                onMouseLeave={close}
-            >
-                <Link href={item.href} className="block w-full" aria-label={`View ${item.name}`}>
-                    <Tile item={item} />
-                </Link>
-                <motion.div
-                    className="mt-3 grid justify-items-center gap-2 text-center"
-                    initial={{ opacity: 0, y: -6 }}
-                    animate={
-                        open
-                            ? {
-                                  opacity: 1,
-                                  y: 0,
-                                  transition: { delay: reduce ? 0 : 0.08, duration: 0.25 },
-                              }
-                            : { opacity: 0, y: -6, transition: { duration: 0.12 } }
-                    }
-                >
-                    <span className="font-serif text-h1m text-head md:text-h1">{item.name}</span>
-                    <span className="printed max-w-[28ch] text-sm text-pretty">{item.line}</span>
-                    <span className="mt-1">
-                        <Pill item={item} />
-                    </span>
-                </motion.div>
-            </motion.div>
-        </div>
-    );
-}
-
 function Tile({ item }: { item: Item }) {
     return (
         <span className="block px-2">
@@ -307,58 +228,128 @@ function Pill({ item, hidden }: { item: Item; hidden?: boolean }) {
     );
 }
 
+// The cards fan out right where the tile sits: no cloned tile in a portal, so the art never
+// restarts its idle loop or jumps, and everything scrolls with the page.
 function Entry({
     item,
+    active,
+    dimmed,
     onOpen,
-    hidden,
+    onClose,
+    busy,
 }: {
     item: Item;
-    onOpen: (rect: DOMRect) => void;
-    hidden: boolean;
+    active: boolean;
+    dimmed: boolean;
+    onOpen: () => void;
+    onClose: () => void;
+    busy: () => boolean;
 }) {
-    const ref = useRef<HTMLAnchorElement>(null);
+    const reduce = useReducedMotion();
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const open = () => ref.current && onOpen(ref.current.getBoundingClientRect());
     const cancel = () => {
         if (timer.current) clearTimeout(timer.current);
         timer.current = null;
     };
+    useEffect(() => cancel, []);
+    const [scale, setScale] = useState(1);
+    useEffect(() => {
+        const fit = () => setScale(Math.min(1, (window.innerWidth - 24) / 580));
+        fit();
+        window.addEventListener("resize", fit);
+        return () => window.removeEventListener("resize", fit);
+    }, []);
+
     return (
-        <li className="grid justify-items-center gap-4">
-            <Link
-                ref={ref}
-                href={item.href}
-                aria-label={`View ${item.name}`}
-                onMouseEnter={() => {
-                    cancel();
-                    timer.current = setTimeout(open, 120);
-                }}
-                onMouseLeave={cancel}
-                onClick={(e) => {
-                    if (window.matchMedia("(hover: none)").matches && !hidden) {
-                        e.preventDefault();
-                        open();
-                    }
-                }}
-                className="relative block w-full max-w-[330px]"
-                style={{ visibility: hidden ? "hidden" : "visible" }}
+        <li
+            className={`relative grid justify-items-center gap-4 transition-[opacity,filter] duration-300 ${
+                active ? "z-20" : "z-0"
+            } ${dimmed ? "opacity-30 blur-[2px]" : ""}`}
+            onMouseEnter={() => {
+                cancel();
+                if (busy()) return;
+                timer.current = setTimeout(() => !busy() && onOpen(), 120);
+            }}
+            onMouseLeave={() => {
+                cancel();
+                onClose();
+            }}
+        >
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-1/2 h-0 w-0"
+                style={{ transform: `scale(${scale})`, transformOrigin: "0 0" }}
             >
-                <Tile item={item} />
-            </Link>
-            <Pill item={item} hidden={hidden} />
+                {item.peeks.map((p, i) => (
+                    <PeekCard key={p.src} p={p} i={i} open={active} reduce={reduce} />
+                ))}
+            </div>
+            <motion.span
+                className="relative z-10 block w-full max-w-[330px]"
+                animate={{ y: active ? -4 : 0 }}
+                transition={reduce ? { duration: 0 } : SPRING}
+            >
+                <Link
+                    href={item.href}
+                    aria-label={`View ${item.name}`}
+                    onClick={(e) => {
+                        if (window.matchMedia("(hover: none)").matches && !active) {
+                            e.preventDefault();
+                            onOpen();
+                        }
+                    }}
+                    className="block"
+                >
+                    <Tile item={item} />
+                </Link>
+            </motion.span>
+            <span className="relative z-10">
+                <Pill item={item} />
+            </span>
+            <motion.span
+                aria-hidden={!active}
+                className="printed pointer-events-none absolute top-full left-1/2 mt-3 w-max max-w-[28ch] -translate-x-1/2 text-sm text-pretty"
+                initial={false}
+                animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: reduce ? 0 : 0.22, delay: active && !reduce ? 0.08 : 0 }}
+            >
+                {item.line}
+            </motion.span>
         </li>
     );
 }
 
 export function BeyondWork() {
-    const [active, setActive] = useState<{ item: Item; rect: DOMRect } | null>(null);
-    const mounted = useSyncExternalStore(
-        () => () => {},
-        () => true,
-        () => false,
-    );
+    const [active, setActive] = useState<string | null>(null);
     const list = useRef<HTMLUListElement>(null);
     const [warm, setWarm] = useState(false);
+
+    // While the page is scrolling, a tile passing under a still cursor must not open, and an
+    // open one closes. Scrolling counts as "busy" until 160ms after the last scroll event.
+    const scrolling = useRef(false);
+    useEffect(() => {
+        let t: ReturnType<typeof setTimeout>;
+        const onScroll = () => {
+            scrolling.current = true;
+            setActive(null);
+            clearTimeout(t);
+            t = setTimeout(() => (scrolling.current = false), 160);
+        };
+        const onKey = (e: KeyboardEvent) => e.key === "Escape" && setActive(null);
+        const onDown = (e: PointerEvent) => {
+            if (!list.current?.contains(e.target as Node)) setActive(null);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("keydown", onKey);
+        window.addEventListener("pointerdown", onDown);
+        return () => {
+            clearTimeout(t);
+            window.removeEventListener("scroll", onScroll);
+            window.removeEventListener("keydown", onKey);
+            window.removeEventListener("pointerdown", onDown);
+        };
+    }, []);
+
     useEffect(() => {
         const el = list.current;
         if (!el) return;
@@ -374,12 +365,15 @@ export function BeyondWork() {
         return () => io.disconnect();
     }, []);
 
+    const busy = useCallback(() => scrolling.current, []);
+    const dimText = active ? "opacity-30 blur-[2px]" : "";
+
     return (
         <section aria-labelledby="beyond-title" className="pt-24 pb-12 text-center md:pb-20">
             <Reveal
                 as="h2"
                 id="beyond-title"
-                className="font-serif text-h2m text-balance text-head md:text-h2"
+                className={`font-serif text-h2m text-balance text-head transition-[opacity,filter] duration-300 md:text-h2 ${dimText}`}
             >
                 Beyond{" "}
                 <span className="relative inline-block">
@@ -425,7 +419,9 @@ export function BeyondWork() {
                 </span>
             </Reveal>
             <Reveal>
-                <p className="printed mx-auto mt-5 max-w-[60ch] text-balance">
+                <p
+                    className={`printed mx-auto mt-5 max-w-[60ch] text-balance transition-[opacity,filter] duration-300 ${dimText}`}
+                >
                     The other side of my design life: my journey, my interests, and the little
                     experiments I build for fun.
                 </p>
@@ -440,8 +436,11 @@ export function BeyondWork() {
                         <Entry
                             key={item.id}
                             item={item}
-                            hidden={active?.item.id === item.id}
-                            onOpen={(rect) => setActive({ item, rect })}
+                            active={active === item.id}
+                            dimmed={active !== null && active !== item.id}
+                            onOpen={() => setActive(item.id)}
+                            onClose={() => setActive((a) => (a === item.id ? null : a))}
+                            busy={busy}
                         />
                     ))}
                 </ul>
@@ -463,20 +462,6 @@ export function BeyondWork() {
                     ))}
                 </div>
             )}
-            {mounted &&
-                createPortal(
-                    <AnimatePresence>
-                        {active && (
-                            <Overlay
-                                key={active.item.id}
-                                item={active.item}
-                                rect={active.rect}
-                                onClose={() => setActive(null)}
-                            />
-                        )}
-                    </AnimatePresence>,
-                    document.body,
-                )}
         </section>
     );
 }
