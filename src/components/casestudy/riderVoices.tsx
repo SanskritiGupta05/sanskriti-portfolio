@@ -278,7 +278,7 @@ export function RiderVoices() {
                     className="font-mono text-[11px] tracking-[0.12em] text-[#c8553b] uppercase"
                     style={enter(t >= PLAN.moreAt[0], "translateY(4px)")}
                 >
-                    And the rest of the list
+                    And some more problems
                 </span>
                 <div className="flex flex-wrap gap-2">
                     {MORE.map((m, i) => (
