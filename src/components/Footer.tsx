@@ -17,7 +17,7 @@ export function Footer() {
     return (
         <SushiBelt
             noren={null}
-            branchTop={120}
+            branchTop={180}
             above={<HireScene calendly={CALENDLY} stickers={STICKERS} />}
         />
     );
