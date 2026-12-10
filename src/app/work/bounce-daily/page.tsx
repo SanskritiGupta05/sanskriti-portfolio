@@ -39,6 +39,7 @@ import { HubMergeFigma } from "@/components/casestudy/HubMergeFigma";
 import { KycFlowScreens } from "@/components/casestudy/kycFlow";
 import { CaseStudyFrame, type TocItem } from "@/components/casestudy/Margin";
 import { Mark } from "@/components/casestudy/Mark";
+import { RiderVoices } from "@/components/casestudy/riderVoices";
 import { TYPE } from "@/components/casestudy/type";
 import { TakeStatements, UiBento } from "@/components/casestudy/uiLayer";
 import { Footer } from "@/components/Footer";
@@ -218,7 +219,7 @@ export default function BounceDaily() {
                     id="challenge"
                     icon="eye"
                     eyebrow="The challenge"
-                    headline="Everything visible, nothing overwhelming."
+                    headline="The problems we were trying to solve"
                 >
                     <Body>
                         <B>Many riders have low literacy.</B> They want every detail before they
@@ -231,31 +232,8 @@ export default function BounceDaily() {
                         backgrounds, and Android phones are what they can afford and already use
                         every day, often on the move between deliveries.
                     </Body>
-                    <div className="pt-2">
-                        <Cards
-                            items={[
-                                {
-                                    t: "KYC is mandatory",
-                                    l: "Hub staff check it before they hand over a scooter.",
-                                    tone: "blue",
-                                },
-                                {
-                                    t: "The licence rule",
-                                    l: "High-speed scooters need a driving licence; low-speed ones don't. A business rule, like every competitor's.",
-                                    tone: "amber",
-                                },
-                                {
-                                    t: "Research by hand",
-                                    l: "Before the AI boom. The Bounce team met riders at their hubs and in the office; I built on what they heard.",
-                                    tone: "green",
-                                },
-                                {
-                                    t: "3 months, no system",
-                                    l: "No design system and no earlier designer to build on.",
-                                    tone: "rose",
-                                },
-                            ]}
-                        />
+                    <div className="pt-4">
+                        <RiderVoices />
                     </div>
                 </Section>
 
