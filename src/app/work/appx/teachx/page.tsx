@@ -5,6 +5,8 @@ import Link from "next/link";
 import { BigStats, Cards } from "@/components/casestudy/bounceStory";
 import { Body, CaseHeader, Closing, Section, Sub } from "@/components/casestudy/chapter";
 import { CaseStudyFrame, type TocItem } from "@/components/casestudy/Margin";
+import { DecisionBank, DecisionChecker, DecisionFields, DecisionJobs, DecisionPaper } from "@/components/casestudy/teachx/decisions";
+import { TeachXPrototype } from "@/components/casestudy/TeachXPrototype";
 import { TYPE } from "@/components/casestudy/type";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
@@ -83,6 +85,7 @@ const DECISIONS = [
 const TOC: TocItem[] = [
     { id: "problem", label: "The problem" },
     { id: "approach", label: "Approach" },
+    { id: "in-action", label: "See it in action" },
     { id: "decisions", label: "Key decisions", sub: DECISIONS },
     { id: "system", label: "Screens & system" },
     { id: "results", label: "Results" },
@@ -248,6 +251,21 @@ export default function TeachX() {
                 </Section>
 
                 <Section
+                    id="in-action"
+                    icon="play"
+                    eyebrow="See it in action"
+                    headline="One teacher's material, through the whole product."
+                >
+                    <Body>
+                        A working prototype rebuilt from the real screens. A handwritten page becomes
+                        editable text in AI Typist, the Question Paper Generator sets a paper from
+                        that Library file, the paper opens in PPT Maker as slides, and Super Checker
+                        grades the class. Tap a chapter to jump to it.
+                    </Body>
+                    <TeachXPrototype />
+                </Section>
+
+                <Section
                     id="decisions"
                     icon="signpost"
                     eyebrow="Key decisions"
@@ -264,11 +282,7 @@ export default function TeachX() {
                             risk="An empty prompt asks teachers to learn prompting before they get anything useful."
                             decision="Home opens on quick actions, one per job. Each tool asks only for inputs teachers already use: class, subject, topic."
                         />
-                        <Shot
-                            {...T("home", 1936, 1592)}
-                            alt="TeachX Home with quick actions for each tool"
-                            caption="Home · quick actions"
-                        />
+                        <DecisionJobs />
                     </Sub>
 
                     <Sub id="d2" title="2 · The same three fields everywhere">
@@ -276,11 +290,7 @@ export default function TeachX() {
                             risk="If every tool asks differently, teachers relearn each one."
                             decision="Class, subject and topic pickers, with “Add new” inline, sit at the start of every tool."
                         />
-                        <Shot
-                            {...T("pickers", 2160, 1226)}
-                            alt="Class, subject and topic pickers and the New subject dialog"
-                            caption="Class, subject and topic pickers · New subject"
-                        />
+                        <DecisionFields />
                     </Sub>
 
                     <Sub id="d3" title="3 · A paper you can print">
@@ -288,11 +298,7 @@ export default function TeachX() {
                             risk="A wall of AI text still needs an hour of formatting before it reaches a class."
                             decision="Papers arrive in board sections with marks, an answer-key toggle, shuffle, regenerate, save to Bank and export."
                         />
-                        <Shot
-                            {...T("paper", 1936, 2338)}
-                            alt="A generated question paper under review, with sections and marks"
-                            caption="Question Paper Generator · review the paper"
-                        />
+                        <DecisionPaper />
                     </Sub>
 
                     <Sub id="d4" title="4 · Make once, reuse every term">
@@ -300,11 +306,7 @@ export default function TeachX() {
                             risk="Questions get rewritten every term because past work is scattered."
                             decision="Questions go to a Bank tagged by subject, topic, difficulty and marks. Sets are built by filter, and Library files open in any tool."
                         />
-                        <Shot
-                            {...T("bank", 1936, 1954)}
-                            alt="A question set in the Bank"
-                            caption="Bank · a question set"
-                        />
+                        <DecisionBank />
                     </Sub>
 
                     <Sub id="d5" title="5 · Keep the teacher in the loop">
@@ -312,11 +314,7 @@ export default function TeachX() {
                             risk="An AI mark the teacher can't check costs trust, and grading is where a mistake hurts most."
                             decision="Super Checker runs in steps: create, configure, add sets, AI review, then the teacher reviews the flagged issues before results go out."
                         />
-                        <Shot
-                            {...T("checker", 1936, 1954)}
-                            alt="Super Checker assessment review with questions on the left and flagged issues on the right"
-                            caption="Super Checker · assessment review"
-                        />
+                        <DecisionChecker />
                     </Sub>
                 </Section>
 
