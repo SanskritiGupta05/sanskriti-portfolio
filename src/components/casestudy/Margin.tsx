@@ -92,6 +92,27 @@ function BackToTop({
     );
 }
 
+/** At night, a brand accent darker than 4.5:1 on the page is mixed toward cream until it passes; bright accents stay as they are. */
+function nightAccent(hex: string) {
+    const rgb = (h: string) => [0, 2, 4].map((i) => parseInt(h.replace("#", "").slice(i, i + 2), 16));
+    const lum = (c: number[]) => {
+        const [r, g, b] = c.map((v) => {
+            v /= 255;
+            return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const page = lum(rgb("#141217"));
+    const a = rgb(hex);
+    const cream = rgb("#faf3e6");
+    for (let t = 0; t <= 1; t += 0.05) {
+        const c = a.map((v, i) => Math.round(v + (cream[i] - v) * t));
+        if ((lum(c) + 0.05) / (page + 0.05) >= 4.5)
+            return `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+    }
+    return "#faf3e6";
+}
+
 export function CaseStudyFrame({
     toc,
     header,
@@ -179,8 +200,8 @@ export function CaseStudyFrame({
         return (
             <div
                 ref={box}
-                className="relative"
-                style={{ "--cs-accent": accent } as React.CSSProperties}
+                className="relative [--cs-accent:var(--cs-day)] dark:[--cs-accent:var(--cs-night)]"
+                style={{ "--cs-day": accent, "--cs-night": nightAccent(accent) } as React.CSSProperties}
             >
                 {bar}
                 <div className="md:grid md:grid-cols-[minmax(220px,22vw)_1fr] md:items-start">
@@ -278,8 +299,8 @@ export function CaseStudyFrame({
     return (
         <div
             ref={box}
-            className="relative"
-            style={{ "--cs-accent": accent } as React.CSSProperties}
+            className="relative [--cs-accent:var(--cs-day)] dark:[--cs-accent:var(--cs-night)]"
+            style={{ "--cs-day": accent, "--cs-night": nightAccent(accent) } as React.CSSProperties}
         >
             {bar}
             {intro}
@@ -423,12 +444,12 @@ export function Note({
 }) {
     return (
         <div
-            className="relative w-fit max-w-[48ch] bg-[#fff7dc] px-5 pt-6 pb-4 shadow-[0_10px_20px_-14px_rgba(80,60,20,0.5)]"
+            className="relative w-fit max-w-[48ch] bg-[#fff7dc] px-5 pt-6 pb-4 shadow-[0_10px_20px_-14px_rgba(80,60,20,0.5)] dark:bg-[#2a2517] dark:shadow-[0_12px_24px_-14px_rgba(0,0,0,0.8)]"
             style={{ rotate: `${tilt}deg` }}
         >
             <span
                 aria-hidden="true"
-                className="absolute -top-2.5 left-1/2 h-5 w-16 -translate-x-1/2 rotate-[-3deg] bg-[#f4c7bd]/80"
+                className="absolute -top-2.5 left-1/2 h-5 w-16 -translate-x-1/2 rotate-[-3deg] bg-[#f4c7bd]/80 dark:bg-[#f4c7bd]/35"
             />
             {label && <span className="label mb-1 block">{label}</span>}
             <p className="font-serif text-lg text-ink">{children}</p>

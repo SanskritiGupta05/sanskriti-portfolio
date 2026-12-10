@@ -82,7 +82,7 @@ export function Stage({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
     return (
-        <div ref={wrap} className="relative w-full overflow-hidden" style={{ height: h * scale }}>
+        <div ref={wrap} className="relative w-full overflow-hidden dark:artboard-night" style={{ height: h * scale }}>
             <div
                 className="absolute top-0 left-0 origin-top-left"
                 style={{

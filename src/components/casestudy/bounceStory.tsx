@@ -277,7 +277,7 @@ export function RiderCard({
     return (
         <div className="grid gap-4 md:grid-cols-2">
             <div className={`${SKEU} grid content-start gap-3 rounded-[20px] p-7`}>
-                <span className="w-fit rounded-full bg-[#fdeeea] px-3 py-1 font-mono text-[11px] tracking-[0.12em] text-[#c8553b] uppercase">
+                <span className="w-fit rounded-full bg-[#fdeeea] px-3 py-1 font-mono text-[11px] tracking-[0.12em] text-[#c8553b] uppercase dark:bg-[#3a201d] dark:text-[#f2a593]">
                     Primary user
                 </span>
                 <span className="font-serif text-[28px] leading-8 text-head">{title}</span>
@@ -577,7 +577,7 @@ function FlowSection({
 export function FlowCompare({ caption }: { caption?: string }) {
     return (
         <figure className="grid min-w-0 gap-3">
-            <div className="grid gap-[18px]" style={FIGMA_UI}>
+            <div className="grid gap-[18px] dark:artboard-night dark:p-4" style={FIGMA_UI}>
                 <FlowSection label="Old app · 15 steps, 39 screens" steps={OLD_FLOW} />
                 <FlowSection label="New app · 13 stages" after steps={NEW_FLOW} />
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

@@ -179,12 +179,12 @@ export function LayoutMargin() {
 function Note({ children, tilt = -1.4 }: { children: React.ReactNode; tilt?: number }) {
     return (
         <div
-            className="relative w-fit max-w-[46ch] bg-[#fff7dc] px-5 pt-6 pb-4 shadow-[0_10px_20px_-14px_rgba(80,60,20,0.5)]"
+            className="relative w-fit max-w-[46ch] bg-[#fff7dc] px-5 pt-6 pb-4 shadow-[0_10px_20px_-14px_rgba(80,60,20,0.5)] dark:bg-[#2a2517] dark:shadow-[0_12px_24px_-14px_rgba(0,0,0,0.8)]"
             style={{ rotate: `${tilt}deg` }}
         >
             <span
                 aria-hidden="true"
-                className="absolute -top-2.5 left-1/2 h-5 w-16 -translate-x-1/2 rotate-[-3deg] bg-[#f4c7bd]/80"
+                className="absolute -top-2.5 left-1/2 h-5 w-16 -translate-x-1/2 rotate-[-3deg] bg-[#f4c7bd]/80 dark:bg-[#f4c7bd]/35"
             />
             <p className="font-serif text-lg text-ink">{children}</p>
         </div>

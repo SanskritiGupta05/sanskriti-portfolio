@@ -174,13 +174,13 @@ export function Toolkit() {
             <Reveal className="mb-6 flex items-center gap-3">
                 <span
                     aria-hidden="true"
-                    className="grid h-11 w-13 rotate-6 place-items-center overflow-hidden rounded-lg border border-[#cfe0ef] bg-[#eef5fb] shadow-[0_3px_0_#cfe0ef]"
+                    className="grid h-11 w-13 rotate-6 place-items-center overflow-hidden rounded-lg border border-[#cfe0ef] bg-[#eef5fb] shadow-[0_3px_0_#cfe0ef] dark:border-[#2f4a63] dark:bg-[#1b2836] dark:shadow-[0_3px_0_#2f4a63]"
                 >
                     <PixelPencil />
                 </span>
                 <h2
                     id="toolkit-title"
-                    className="label rounded-sm bg-[#e8f1f9] px-2.5 py-1 !text-[#2b5f8c]"
+                    className="label rounded-sm bg-[#e8f1f9] px-2.5 py-1 !text-[#2b5f8c] dark:bg-[#1b2836] dark:!text-[#9fc6ea]"
                 >
                     Toolkit
                 </h2>

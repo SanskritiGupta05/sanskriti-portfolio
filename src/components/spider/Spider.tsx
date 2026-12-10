@@ -414,11 +414,8 @@ export function RevealTimeline() {
                     {PHASES.map((p, i) => (
                         <motion.div
                             key={p.t}
-                            className="grid min-w-0 place-items-center border-r border-line px-1 text-sm"
-                            style={{
-                                flexBasis: `${(p.ms / total) * 100}%`,
-                                background: i === 3 ? "#fdece6" : "transparent",
-                            }}
+                            className={`grid min-w-0 place-items-center border-r border-line px-1 text-sm ${i === 3 ? "bg-[#fdece6] dark:bg-[#3a201d]" : ""}`}
+                            style={{ flexBasis: `${(p.ms / total) * 100}%` }}
                             initial={{ opacity: 0 }}
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true }}

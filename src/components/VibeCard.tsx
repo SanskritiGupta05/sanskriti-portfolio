@@ -291,7 +291,7 @@ export function VibeCard({ project: p, index }: { project: VibeProject; index: n
                                 {p.tags.map((t) => (
                                     <span
                                         key={t}
-                                        className="rounded-full bg-[#fde7e1] px-3 py-1 text-sm text-[#b53424]"
+                                        className="rounded-full bg-[#fde7e1] px-3 py-1 text-sm text-[#b53424] dark:bg-[#3a201d] dark:text-[#f2a593] dark:shadow-[inset_0_0_0_1px_#7a3a2e]"
                                     >
                                         {t}
                                     </span>
