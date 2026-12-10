@@ -1,11 +1,28 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
 
 import { TOOLS } from "@/components/Keyword";
 import { PixelPencil } from "@/components/PixelPencil";
 import { Reveal } from "@/components/Reveal";
+import {
+    BambooMotif,
+    BlossomBranch,
+    BrushLine,
+    CloudScene,
+    DOODLE,
+    FujiScene,
+    INK,
+    KoiScene,
+    LanternMotif,
+    PAPER,
+    Postmark,
+    SakuraMotif,
+    Seigaiha,
+    SmallCloud,
+    Sparkle,
+    ToriiMotif,
+} from "@/components/toolkit/art";
 
 const TILE =
     "grid size-10 place-items-center rounded-[10px] shadow-[0_8px_18px_-8px_rgba(40,20,10,0.55),inset_0_0_0_1px_rgba(255,255,255,0.08)]";
@@ -138,195 +155,241 @@ const EXTRA = {
 
 type Tool = { name: string; icon: React.ReactNode };
 
-function NameTag({ name }: { name: string }) {
-    return (
-        <span className="pointer-events-none absolute -top-8 left-1/2 z-10 -translate-x-1/2 translate-y-1 rounded-md bg-[#2b2a28] px-2 py-1 text-xs whitespace-nowrap text-white opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100">
-            {name}
-        </span>
-    );
-}
+// A sheet of postage stamps, one row per kind of work. One red ink on cream; logos print in that ink.
+const HEAD = "#4a1d14";
 
-type Cap =
-    | { kind: "tool"; tool: Tool; span: number }
-    | {
-          kind: "mod";
-          label: string;
-          span: number;
-          tone?: "red" | "blue" | "cream";
-          align?: "left" | "center";
-      }
-    | { kind: "knob"; span: number };
-
-const TONES = {
-    cream: {
-        skirt: "#ededed",
-        face: "linear-gradient(#ffffff,#f7f7f7)",
-        edge: "#d2d2d2",
-        text: "#6f6f6f",
-    },
-    mod: {
-        skirt: "#e2e2e2",
-        face: "linear-gradient(#f6f6f6,#ececec)",
-        edge: "#c6c6c6",
-        text: "#6f6f6f",
-    },
-    red: {
-        skirt: "#b8362a",
-        face: "linear-gradient(#e8604f,#d6463a)",
-        edge: "#8f281f",
-        text: "#fff4ef",
-    },
-    blue: {
-        skirt: "#2a5680",
-        face: "linear-gradient(#4f86b8,#3a6d9e)",
-        edge: "#1d3f60",
-        text: "#eef5fb",
-    },
+type Row = {
+    word: string;
+    kanji: string;
+    motif: React.ReactNode;
+    tools: Tool[];
+    scene?: React.ReactNode;
 };
 
-function Keycap({ cap, pressed }: { cap: Exclude<Cap, { kind: "knob" }>; pressed: boolean }) {
-    const t = cap.kind === "tool" ? TONES.cream : cap.tone ? TONES[cap.tone] : TONES.mod;
-    return (
-        <li className="group relative" style={{ gridColumn: `span ${cap.span}` }}>
-            {cap.kind === "tool" && <NameTag name={cap.tool.name} />}
-            <span
-                className={`relative block h-[46px] rounded-[9px] transition-[transform,box-shadow] duration-75 ease-out sm:h-[72px] sm:rounded-[12px] ${
-                    pressed
-                        ? "translate-y-[3px]"
-                        : "group-hover:translate-y-[1px] group-active:translate-y-[3px]"
-                }`}
-                style={{
-                    background: t.skirt,
-                    boxShadow: pressed
-                        ? `0 1px 0 ${t.edge}, 0 2px 3px rgba(0,0,0,0.12)`
-                        : `0 4px 0 ${t.edge}, 0 7px 10px -3px rgba(0,0,0,0.16)`,
-                }}
-            >
-                <span
-                    className="absolute inset-x-[4px] top-[2px] bottom-[6px] grid place-items-center overflow-hidden rounded-[7px] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),inset_0_-2px_4px_rgba(0,0,0,0.06)] sm:inset-x-[7px] sm:top-[3px] sm:bottom-[9px] sm:rounded-[9px]"
-                    style={{ background: t.face }}
-                >
-                    {cap.kind === "tool" ? (
-                        <span className="relative block size-6 shrink-0 [--s:0.6] sm:size-11 sm:[--s:1.1]">
-                            <span className="absolute top-0 left-0 origin-top-left [transform:scale(var(--s))]">
-                                {cap.tool.icon}
-                            </span>
-                        </span>
-                    ) : (
-                        <span
-                            className={`absolute text-[8px] tracking-wider lowercase sm:text-[11px] ${
-                                cap.align === "center"
-                                    ? "inset-x-0 top-1/2 -translate-y-1/2 text-center"
-                                    : "top-1.5 left-2 sm:top-2 sm:left-2.5"
-                            }`}
-                            style={{ color: t.text }}
-                        >
-                            {cap.label}
-                        </span>
-                    )}
-                </span>
-            </span>
-        </li>
-    );
-}
-
-function Knob({ span }: { span: number }) {
-    const reduce = useReducedMotion();
-    return (
-        <li
-            className="grid place-items-center"
-            style={{ gridColumn: `span ${span}` }}
-            aria-hidden="true"
-        >
-            <motion.span
-                className="relative block size-9 rounded-full bg-[conic-gradient(from_0deg,#d4d4d4,#fbfbfb,#d4d4d4,#f2f2f2,#d4d4d4)] shadow-[0_4px_0_#bdbdbd,0_7px_10px_-3px_rgba(0,0,0,0.18)] sm:size-14"
-                animate={reduce ? undefined : { rotate: [0, 40, -20, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            >
-                <span className="absolute top-1 left-1/2 h-2 w-0.5 -translate-x-1/2 rounded-full bg-[#9a9a9a] sm:h-3" />
-            </motion.span>
-        </li>
-    );
-}
-
-const tool = (t: Tool): Cap => ({ kind: "tool", tool: t, span: 4 });
-const ROWS: Cap[][] = [
-    [
-        { kind: "mod", label: "esc", span: 4, tone: "red" },
-        tool(TOOLS.figma),
-        tool(TOOLS.figjam),
-        tool(TOOLS.photoshop),
-        tool(TOOLS.illustrator),
-        tool(TOOLS.jitter),
-        tool(EXTRA.claudeCode),
-        tool(EXTRA.chatgpt),
-        { kind: "knob", span: 4 },
-    ],
-    [
-        { kind: "mod", label: "tab", span: 6 },
-        tool(EXTRA.notion),
-        tool(TOOLS.github),
-        tool(TOOLS.xcode),
-        tool(EXTRA.vercel),
-        tool(EXTRA.penPaper),
-        { kind: "mod", label: "delete", span: 10 },
-    ],
-    [
-        { kind: "mod", label: "shift", span: 8 },
-        tool(EXTRA.html),
-        tool(EXTRA.css),
-        tool(EXTRA.javascript),
-        tool(EXTRA.swift),
-        { kind: "mod", label: "return", span: 12, tone: "blue" },
-    ],
-    [
-        { kind: "mod", label: "ctrl", span: 4 },
-        { kind: "mod", label: "opt", span: 4 },
-        { kind: "mod", label: "cmd", span: 5 },
-        { kind: "mod", label: "toolkit", span: 15, tone: "cream", align: "center" },
-        { kind: "mod", label: "cmd", span: 4 },
-        { kind: "mod", label: "opt", span: 4 },
-    ],
+const ROWS: Row[] = [
+    {
+        word: "Design",
+        kanji: "設計",
+        motif: <SakuraMotif className="absolute top-1 right-1 w-20 opacity-50" />,
+        tools: [TOOLS.figma, TOOLS.figjam, TOOLS.photoshop, TOOLS.illustrator, TOOLS.jitter],
+    },
+    {
+        word: "AI",
+        kanji: "知能",
+        motif: <BambooMotif className="absolute top-0 right-0 h-full opacity-50" />,
+        tools: [EXTRA.claudeCode, EXTRA.chatgpt],
+        scene: <CloudScene className="h-full w-full" />,
+    },
+    {
+        word: "Notes",
+        kanji: "記録",
+        motif: <SakuraMotif className="absolute right-1 bottom-6 w-20 -scale-y-100 opacity-50" />,
+        tools: [EXTRA.notion, EXTRA.penPaper],
+        scene: <KoiScene className="h-full w-full" />,
+    },
+    {
+        word: "Development",
+        kanji: "開発",
+        motif: <ToriiMotif className="absolute right-3 bottom-5 w-16 opacity-50" />,
+        tools: [EXTRA.html, EXTRA.css, EXTRA.javascript, EXTRA.swift, TOOLS.xcode],
+    },
+    {
+        word: "Workflow",
+        kanji: "運用",
+        motif: <LanternMotif className="absolute right-4 bottom-5 w-6 opacity-50" />,
+        tools: [TOOLS.github, EXTRA.vercel],
+        scene: <FujiScene className="h-full w-full" />,
+    },
 ];
-const TOOL_KEYS = ROWS.flat().filter((c): c is Extract<Cap, { kind: "tool" }> => c.kind === "tool");
-const ORDER = [0, 5, 8, 2, 13, 6, 10, 1, 15, 3, 9, 7, 12, 4, 11, 14];
+const COUNT = ROWS.reduce((n, r) => n + r.tools.length, 0);
 
-function Keyboard() {
-    const reduce = useReducedMotion();
-    const [down, setDown] = useState<string | null>(null);
-    useEffect(() => {
-        if (reduce) return;
-        let i = 0;
-        let up: ReturnType<typeof setTimeout>;
-        const id = setInterval(() => {
-            setDown(TOOL_KEYS[ORDER[i % ORDER.length]].tool.name);
-            up = setTimeout(() => setDown(null), 140);
-            i++;
-        }, 700);
-        return () => {
-            clearInterval(id);
-            clearTimeout(up);
-        };
-    }, [reduce]);
+// Perforated outer edge: holes on a 14px grid whose centres sit on the edge, unioned with the content box.
+const PERF =
+    "p-[7px] [mask:radial-gradient(circle_4.5px_at_center,#0000_96%,#000)_-7px_-7px/14px_14px_round,linear-gradient(#000_0_0)_content-box]";
+
+const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")`;
+
+function Grain({ className = "opacity-60" }: { className?: string }) {
     return (
-        <div className="rounded-[18px] bg-[linear-gradient(#ffffff,#f1f1f1)] p-2 shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-3px_0_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.05),0_22px_36px_-20px_rgba(0,0,0,0.28)] sm:rounded-[26px] sm:p-4">
-            <div className="rounded-[12px] bg-[#e4e4e4] p-1.5 shadow-[inset_0_2px_6px_rgba(0,0,0,0.12)] sm:rounded-[16px] sm:p-2.5">
-                <ul
-                    aria-label="Tools I use day to day and tech I know"
-                    className="grid grid-cols-[repeat(36,minmax(0,1fr))] gap-1 sm:gap-2"
+        <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 mix-blend-multiply ${className}`}
+            style={{ backgroundImage: GRAIN }}
+        />
+    );
+}
+
+function InkFilter() {
+    // Screen-print look: flatten each logo to three tones of one ink (solid, tint, bare paper).
+    const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+    const ink = hex(INK);
+    const paper = hex(PAPER);
+    const tint = ink.map((v, i) => v * 0.45 + paper[i] * 0.55);
+    // 10 luminance bins: darkest half prints solid, the next two print as tint, the lightest stay paper.
+    const ramp = (c: number) =>
+        [...Array(5).fill(ink[c]), tint[c], tint[c], paper[c], paper[c], paper[c]]
+            .map((v) => v.toFixed(3))
+            .join(" ");
+    return (
+        <svg aria-hidden="true" className="absolute size-0">
+            <filter id="stamp-ink" colorInterpolationFilters="sRGB">
+                <feColorMatrix type="saturate" values="0" />
+                <feComponentTransfer>
+                    <feFuncR type="discrete" tableValues={ramp(0)} />
+                    <feFuncG type="discrete" tableValues={ramp(1)} />
+                    <feFuncB type="discrete" tableValues={ramp(2)} />
+                </feComponentTransfer>
+            </filter>
+        </svg>
+    );
+}
+
+// Each stamp lands like it was just pressed onto the sheet.
+const land = (i: number, reduce: boolean | null) =>
+    reduce
+        ? {}
+        : {
+              initial: { opacity: 0, scale: 1.15, rotate: i % 2 ? 4 : -4 },
+              whileInView: { opacity: 1, scale: 1, rotate: 0 },
+              viewport: { once: true, amount: 0.4 },
+              transition: {
+                  type: "spring" as const,
+                  stiffness: 420,
+                  damping: 24,
+                  delay: 0.1 + (i % 6) * 0.06,
+              },
+          };
+
+const CELL = "relative border-[#d9b9a8] border-dotted border-b-2 sm:border-r-2";
+
+function Category({ row }: { row: Row }) {
+    return (
+        <div className={`${CELL} col-span-3 p-1.5 sm:col-span-1`}>
+            <div
+                className="relative flex h-16 items-center gap-3 overflow-hidden px-3 sm:h-full sm:min-h-36 sm:flex-col sm:items-start sm:justify-center sm:gap-2"
+                style={{ background: INK }}
+            >
+                <Seigaiha className="absolute inset-x-0 bottom-0 h-5 w-full sm:h-7" />
+                <span className="hidden sm:contents">{row.motif}</span>
+                <Grain className="opacity-40" />
+                <span
+                    aria-hidden="true"
+                    className="relative border border-[#f7efe3]/70 px-0.5 py-1 font-[family-name:var(--font-jp)] text-xs leading-tight text-[#f7efe3] [writing-mode:vertical-rl] sm:text-sm"
                 >
-                    {ROWS.flat().map((cap, i) =>
-                        cap.kind === "knob" ? (
-                            <Knob key={`knob-${i}`} span={cap.span} />
-                        ) : (
-                            <Keycap
-                                key={`${cap.kind === "tool" ? cap.tool.name : cap.label}-${i}`}
-                                cap={cap}
-                                pressed={cap.kind === "tool" && down === cap.tool.name}
-                            />
-                        ),
-                    )}
-                </ul>
+                    {row.kanji}
+                </span>
+                <h3 className="relative font-[family-name:var(--font-serif)] text-xl leading-none text-[#f7efe3] italic sm:text-lg lg:text-[21px]">
+                    {row.word}
+                </h3>
+            </div>
+        </div>
+    );
+}
+
+function Stamp({ tool, n }: { tool: Tool; n: number }) {
+    const reduce = useReducedMotion();
+    const doodle = DOODLE[tool.name];
+    return (
+        <motion.li {...land(n, reduce)} className={`${CELL} group`}>
+            <div className="flex h-full min-h-32 flex-col items-center justify-between px-2 pt-2 pb-2.5 transition-transform duration-300 ease-out group-hover:-translate-y-1 sm:min-h-36">
+                <span
+                    className="self-start font-[family-name:var(--font-serif)] text-[11px]"
+                    style={{ color: INK }}
+                >
+                    № {String(n).padStart(3, "0")}
+                </span>
+                <span className="relative flex items-end gap-1" style={{ color: INK }}>
+                    <span className="relative size-10 [&_*]:!shadow-none">
+                        <span className="absolute inset-0 grid scale-[1.2] place-items-center transition-opacity duration-300 [filter:url(#stamp-ink)] group-hover:opacity-0">
+                            {tool.icon}
+                        </span>
+                        <span className="absolute inset-0 grid scale-[1.2] place-items-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                            {tool.icon}
+                        </span>
+                    </span>
+                    {doodle && <span className="-mb-1 hidden lg:block">{doodle}</span>}
+                    <Sparkle className="absolute -top-3 -right-3 size-2.5 opacity-80 transition-transform duration-500 group-hover:rotate-90" />
+                </span>
+                <span
+                    className="font-[family-name:var(--font-serif)] text-sm font-bold whitespace-nowrap sm:text-[15px]"
+                    style={{ color: HEAD }}
+                >
+                    {tool.name}
+                </span>
+            </div>
+        </motion.li>
+    );
+}
+
+const FILL_SM: Record<number, string> = {
+    0: "sm:hidden",
+    3: "sm:col-span-3",
+};
+
+function Board() {
+    let n = 0;
+    return (
+        <div
+            className="relative isolate overflow-hidden rounded-[22px] px-3 pt-5 pb-4 sm:px-8 sm:pt-7 sm:pb-8"
+            style={{ background: "#f6ebdd" }}
+        >
+            <InkFilter />
+            <Grain />
+            <BlossomBranch className="pointer-events-none absolute -top-2 -left-3 w-28 sm:w-40" />
+            <BlossomBranch
+                flip
+                className="pointer-events-none absolute -right-3 -bottom-2 w-28 sm:w-40"
+            />
+
+            <header className="relative mb-6 flex items-center gap-3 pl-20 sm:mb-8 sm:gap-4 sm:pl-32">
+                <span
+                    aria-hidden="true"
+                    className="hidden shrink-0 border-2 px-1.5 py-0.5 font-[family-name:var(--font-jp)] text-sm sm:block"
+                    style={{ color: INK, borderColor: INK }}
+                >
+                    道具箱
+                </span>
+                <p
+                    className="relative font-[family-name:var(--font-serif)] text-[26px] leading-[1.1] font-bold tracking-tight italic sm:text-[30px] lg:text-[34px]"
+                    style={{ color: HEAD }}
+                >
+                    The things I make things with.
+                    <BrushLine className="absolute -bottom-2.5 left-[30%] h-2.5 w-1/2" />
+                </p>
+                <Postmark count={COUNT} className="ml-auto hidden w-40 shrink-0 md:block" />
+            </header>
+
+            <div className={`relative ${PERF}`} style={{ background: PAPER }}>
+                <Grain className="opacity-40" />
+                <div className="relative grid grid-cols-3 border-t-2 border-l-0 border-dotted border-[#d9b9a8] sm:grid-cols-[minmax(0,1.25fr)_repeat(5,minmax(0,1fr))] sm:border-l-2">
+                    {ROWS.map((row) => {
+                        const left = 5 - row.tools.length;
+                        return (
+                            <div key={row.word} className="contents">
+                                <Category row={row} />
+                                <ul
+                                    role="list"
+                                    aria-label={`${row.word} tools`}
+                                    className="contents"
+                                >
+                                    {row.tools.map((tool) => (
+                                        <Stamp key={tool.name} tool={tool} n={++n} />
+                                    ))}
+                                    <li
+                                        aria-hidden="true"
+                                        className={`${CELL} grid place-items-center p-2 ${FILL_SM[left]}`}
+                                        style={{ color: INK }}
+                                    >
+                                        <span className="hidden h-full max-h-36 w-full sm:block">
+                                            {row.scene}
+                                        </span>
+                                        <SmallCloud className="w-14 sm:hidden" />
+                                    </li>
+                                </ul>
+                            </div>
+                        );
+                    })}
+                </div>
             </div>
         </div>
     );
@@ -350,7 +413,7 @@ export function Toolkit() {
                 </h2>
             </Reveal>
             <Reveal>
-                <Keyboard />
+                <Board />
             </Reveal>
         </section>
     );
