@@ -102,6 +102,25 @@
     --text-sm--line-height: 1.5;
 }
 
+/* Night sky on the home hero (NightSky.tsx). */
+@keyframes twinkle {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+@keyframes drift {
+    from {
+        transform: translateX(-3vw);
+    }
+    to {
+        transform: translateX(3vw);
+    }
+}
+
 @utility printed {
     filter: url(#ink-printed);
     text-shadow: 0 0 0.5px rgba(0, 0, 0, 0.35);

@@ -3,6 +3,7 @@ import { VideoCarousel } from "@/components/playground/VideoCarousel";
 import { Reveal } from "@/components/Reveal";
 
 import { HeroSection } from "./HeroSection";
+import { NightSky } from "./NightSky";
 import { WatercolorHero } from "./WatercolorHero";
 
 export function HomeHero() {
@@ -12,6 +13,7 @@ export function HomeHero() {
 
             <main>
                 <div className="relative isolate">
+                    <NightSky className="-top-28 h-[calc(100%+19.5rem)]" />
                     <WatercolorHero className="-top-28 h-[calc(100%+19.5rem)]" />
                     <HeroSection />
                 </div>

@@ -40,6 +40,15 @@ void main() {
     pigment = mix(vec3(dot(pigment, vec3(0.299, 0.587, 0.114))), pigment, 1.18);
     pigment = clamp(pigment * (1.0 - rim * 0.12), 0.0, 1.0);
 
+    // Night: repaint the wash in moonlight. Light decides the tone (deep indigo shadows up to
+    // silver highlights, so Fuji's snow catches the moon), and some of each colour's own hue
+    // stays, so the sakura and the pagoda keep a little pink and red.
+    float lum = dot(pigment, vec3(0.299, 0.587, 0.114));
+    float lit = pow(smoothstep(0.1, 0.98, lum), 1.8);
+    vec3 moon = mix(vec3(0.15, 0.15, 0.24), vec3(0.72, 0.75, 0.9), lit);
+    vec3 moonlit = clamp(moon + (pigment - lum) * 0.6, 0.0, 1.0);
+    pigment = mix(pigment, moonlit, uNight);
+
     vec2 wobA = (vec2(fbm(px / 70.0 + 11.0), fbm(px / 70.0 + 23.0)) - 0.5) * 4.0 / uRes;
     vec2 s1 = 1.8 / uRes;
     vec2 luv = vUv + wobA;
@@ -54,7 +63,7 @@ void main() {
     float pressure = 0.3 + 0.7 * smoothstep(0.28, 0.72, fbm(px / 28.0 + 3.1));
     float line = soft * pressure * (0.7 + 0.3 * gran);
     float lineA = line * mix(0.38, 0.55, bloom);
-    vec3 lineCol = mix(vec3(0.54, 0.38, 0.32), vec3(0.85, 0.74, 0.68), uNight);
+    vec3 lineCol = mix(vec3(0.54, 0.38, 0.32), vec3(0.66, 0.69, 0.84), uNight);
 
     float keep = keepOut(px);
     paint *= keep;
