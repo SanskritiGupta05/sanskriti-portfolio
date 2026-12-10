@@ -40,14 +40,31 @@ void main() {
     pigment = mix(vec3(dot(pigment, vec3(0.299, 0.587, 0.114))), pigment, 1.18);
     pigment = clamp(pigment * (1.0 - rim * 0.12), 0.0, 1.0);
 
-    // Night: repaint the wash in moonlight. Light decides the tone (deep indigo shadows up to
-    // silver highlights, so Fuji's snow catches the moon), and some of each colour's own hue
-    // stays, so the sakura and the pagoda keep a little pink and red.
+    // Night: each part of the scene gets its own night colour, picked from its day hue.
+    // Mist: moonlight (indigo shadows to silver, a little of its own hue kept).
+    // Fuji and the hills (blue): a deep moonlit blue, with only the snow turning pale silver.
+    // Temple wood and roofs (red-brown, orange): dusky vermilion lacquer, as if lantern-lit.
+    // Paper and lanterns (cream): a warm amber glow, like lit windows.
     float lum = dot(pigment, vec3(0.299, 0.587, 0.114));
     float lit = pow(smoothstep(0.1, 0.98, lum), 1.8);
     vec3 moon = mix(vec3(0.15, 0.15, 0.24), vec3(0.72, 0.75, 0.9), lit);
     vec3 moonlit = clamp(moon + (pigment - lum) * 0.6, 0.0, 1.0);
-    pigment = mix(pigment, moonlit, uNight);
+    float cool = smoothstep(0.02, 0.1, pigment.b - pigment.r);
+    float rb = pigment.r - pigment.b;
+    // Dark red-browns and strong oranges only, so pale sakura pinks stay pink.
+    float warm = max(smoothstep(0.1, 0.25, rb) * (1.0 - smoothstep(0.5, 0.7, lum)), smoothstep(0.35, 0.5, rb));
+    float glow = smoothstep(0.06, 0.16, pigment.g - pigment.b) * (1.0 - warm);
+    vec3 fuji = mix(vec3(0.16, 0.23, 0.46), vec3(0.84, 0.89, 1.0), smoothstep(0.82, 0.95, lum));
+    vec3 temple = mix(vec3(0.27, 0.08, 0.11), vec3(0.84, 0.36, 0.26), smoothstep(0.25, 0.8, lum));
+    vec3 lamp = mix(vec3(0.62, 0.36, 0.16), vec3(1.0, 0.8, 0.48), smoothstep(0.6, 0.95, lum));
+    // Sakura (pink): a dusky moonlit mauve-rose, softer and cooler than the day pink.
+    float pink = smoothstep(0.08, 0.2, pigment.r - pigment.g) * (1.0 - warm) * (1.0 - cool);
+    vec3 sakura = mix(vec3(0.26, 0.15, 0.27), vec3(0.74, 0.56, 0.72), smoothstep(0.45, 0.92, lum));
+    vec3 night = mix(moonlit, fuji, cool);
+    night = mix(night, sakura, pink);
+    night = mix(night, temple, warm);
+    night = mix(night, lamp, glow);
+    pigment = mix(pigment, night, uNight);
 
     vec2 wobA = (vec2(fbm(px / 70.0 + 11.0), fbm(px / 70.0 + 23.0)) - 0.5) * 4.0 / uRes;
     vec2 s1 = 1.8 / uRes;
