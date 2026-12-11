@@ -5,6 +5,27 @@ import { useEffect, useRef, useState } from "react";
 
 const DIR = "/assets/cases/bounce/v5/thumb";
 
+const SCREENS = [
+    "screen-1-scooter-type-v1",
+    "screen-2-scooter-plan-v1",
+    "screen-3-pay-confirm-v1",
+    "screen-4-pay-success-v1",
+];
+
+const LOOP = 10000;
+const SLIDE = 320;
+
+const screenKeyframes = SCREENS.map((_, i) => {
+    const at = ((i + 1) * 100) / (SCREENS.length + 1);
+    const done = at + (SLIDE / LOOP) * 100;
+    return `@keyframes bt-screen-${i} {
+    0%, ${at.toFixed(2)}% { transform: translateX(100%); opacity: 1; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    ${done.toFixed(2)}%, 96% { transform: translateX(0); opacity: 1; }
+    100% { transform: translateX(0); opacity: 0; }
+}
+.bt-on .bt-screen-${i} { animation: bt-screen-${i} ${LOOP}ms linear 1600ms infinite both; }`;
+}).join("\n");
+
 const CSS = `
 @keyframes bt-drive {
     0% { transform: translateX(-125%) rotate(0deg); }
@@ -32,6 +53,8 @@ const CSS = `
     50% { transform: translateY(-5%); }
 }
 .bt-scooter, .bt-shadow, .bt-pin { opacity: 0; }
+.bt-screen { transform: translateX(100%); }
+${screenKeyframes}
 .bt-on .bt-scooter {
     opacity: 1;
     transform-origin: 70% 100%;
@@ -47,7 +70,7 @@ const CSS = `
 }
 @media (prefers-reduced-motion: reduce) {
     .bt-scooter, .bt-shadow, .bt-pin { opacity: 1; }
-    .bt-on .bt-scooter, .bt-on .bt-scooter-body, .bt-on .bt-shadow, .bt-on .bt-pin {
+    .bt-on .bt-scooter, .bt-on .bt-scooter-body, .bt-on .bt-shadow, .bt-on .bt-pin, .bt-on .bt-screen {
         animation: none;
     }
 }
@@ -56,9 +79,11 @@ const CSS = `
 export function BounceThumb({
     className = "",
     sizes = "(min-width: 768px) 280px, 384px",
+    screenSizes = "(min-width: 768px) 90px, 120px",
 }: {
     className?: string;
     sizes?: string;
+    screenSizes?: string;
 }) {
     const ref = useRef<HTMLSpanElement>(null);
     const [on, setOn] = useState(false);
@@ -80,6 +105,26 @@ export function BounceThumb({
         >
             <style>{CSS}</style>
             <Image src={`${DIR}/bg-v1.webp`} alt="" fill sizes={sizes} className="object-cover" />
+            <span
+                className="absolute block overflow-hidden"
+                style={{ left: "59.31%", top: "15.14%", width: "30.35%", bottom: 0 }}
+            >
+                {SCREENS.map((name, i) => (
+                    <span
+                        key={name}
+                        className={`bt-screen bt-screen-${i} absolute inset-x-0 top-0 block`}
+                    >
+                        <Image
+                            src={`${DIR}/${name}.webp`}
+                            alt=""
+                            width={874}
+                            height={1738}
+                            sizes={screenSizes}
+                            className="block h-auto w-full"
+                        />
+                    </span>
+                ))}
+            </span>
             <span
                 className="bt-shadow absolute block"
                 style={{ left: "6.875%", top: "84.96%", width: "38.44%" }}
