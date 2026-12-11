@@ -4,6 +4,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
     cacheComponents: true,
     partialPrefetching: true,
+    async redirects() {
+        return [
+            { source: "/work/appx", destination: "/work", permanent: false },
+            { source: "/work/appx/:path*", destination: "/work", permanent: false },
+        ];
+    },
     turbopack: {
         rules: {
             "*.css": {
