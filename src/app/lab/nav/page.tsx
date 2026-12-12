@@ -14,7 +14,7 @@ export default function NavLab() {
                 <span className="label">Demo · Navbar</span>
                 <h1 className="font-serif text-[36px] leading-[1.15] text-head">Four directions</h1>
                 <p className="max-w-[62ch] text-[15px] text-muted-foreground">
-                    Click any link to move the current page. Each one keeps the pixel icons and the
+                    Click any link to move the current page. No icons in any of them; each keeps the
                     visitor count.
                 </p>
             </div>
