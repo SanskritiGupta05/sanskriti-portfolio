@@ -1,11 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Figtree } from "next/font/google";
 import Image from "next/image";
 import { useState } from "react";
 
 import { ToolIcons } from "./Tools";
 import type { VibeProject } from "./VibeCard";
+
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-read", display: "swap" });
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
@@ -128,7 +131,10 @@ export function VibeBento({ projects }: { projects: VibeProject[] }) {
 
             <div className="flex flex-col justify-between gap-4 max-md:order-3 md:col-start-3 md:row-start-1">
                 <div className={`grid gap-4 rounded-[10px] p-5 ${GLASS}`}>
-                    <p key={p.slug} className="printed text-sm leading-relaxed text-pretty">
+                    <p
+                        key={p.slug}
+                        className={`${figtree.variable} text-[15px] leading-relaxed text-pretty text-ink [font-family:var(--font-read),system-ui,sans-serif]`}
+                    >
                         {p.line}
                     </p>
                     <div className="flex flex-wrap gap-2">
