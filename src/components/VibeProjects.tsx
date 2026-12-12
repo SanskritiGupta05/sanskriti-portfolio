@@ -2,6 +2,9 @@ import { Reveal } from "./Reveal";
 import { Tamagotchi } from "./Tamagotchi";
 import { VibeBento } from "./VibeBento";
 import type { VibeProject } from "./VibeCard";
+import { VibeCards } from "./VibeCards";
+import { VibeContents } from "./VibeContents";
+import { VibeList } from "./VibeList";
 
 export const PROJECTS: VibeProject[] = [
     {
@@ -33,44 +36,47 @@ export const PROJECTS: VibeProject[] = [
     },
 ];
 
-export function VibeProjects() {
-    const id = "vibe-title";
+export function VibeProjects({
+    variant = "console",
+}: {
+    variant?: "list" | "contents" | "cards" | "console";
+}) {
+    const id = `vibe-title-${variant}`;
+    const header = (
+        <div>
+            <Reveal>
+                <div className="flex items-center gap-3">
+                    <span
+                        aria-hidden="true"
+                        className="grid h-8 w-10 -rotate-6 place-items-center rounded-md border border-[#ecd2b0] bg-[#fdf1df] font-mono text-sm text-[#9b6a3a] shadow-[0_3px_0_#ecd2b0] dark:border-[#5c4626] dark:bg-[#2f2617] dark:text-[#e6bb84] dark:shadow-[0_3px_0_#5c4626]"
+                    >
+                        {"</>"}
+                    </span>
+                    <span className="label rounded-sm bg-[#fdece6] px-2.5 py-1 !text-[#b53424] dark:bg-[#3a201d] dark:!text-[#f2a593]">
+                        Vibe-coded projects
+                    </span>
+                </div>
+                <div className="relative mt-4 w-fit">
+                    <h2 id={id} className="font-serif text-h2m text-head italic md:text-h2">
+                        Small ideas, big curiosities
+                    </h2>
+                    <Tamagotchi
+                        className="absolute bottom-0 left-full ml-14 hidden md:block"
+                        px={1.9}
+                    />
+                </div>
+            </Reveal>
+        </div>
+    );
+
     return (
         <section aria-labelledby={id} className="pt-20">
-            <VibeBento
-                projects={PROJECTS}
-                middle="console"
-                scroll
-                header={
-                    <div>
-                        <Reveal>
-                            <div className="flex items-center gap-3">
-                                <span
-                                    aria-hidden="true"
-                                    className="grid h-8 w-10 -rotate-6 place-items-center rounded-md border border-[#ecd2b0] bg-[#fdf1df] font-mono text-sm text-[#9b6a3a] shadow-[0_3px_0_#ecd2b0] dark:border-[#5c4626] dark:bg-[#2f2617] dark:text-[#e6bb84] dark:shadow-[0_3px_0_#5c4626]"
-                                >
-                                    {"</>"}
-                                </span>
-                                <span className="label rounded-sm bg-[#fdece6] px-2.5 py-1 !text-[#b53424] dark:bg-[#3a201d] dark:!text-[#f2a593]">
-                                    Vibe-coded projects
-                                </span>
-                            </div>
-                            <div className="relative mt-4 w-fit">
-                                <h2
-                                    id={id}
-                                    className="font-serif text-h2m text-head italic md:text-h2"
-                                >
-                                    Small ideas, big curiosities
-                                </h2>
-                                <Tamagotchi
-                                    className="absolute bottom-0 left-full ml-14 hidden md:block"
-                                    px={1.9}
-                                />
-                            </div>
-                        </Reveal>
-                    </div>
-                }
-            />
+            {variant === "list" && <VibeList projects={PROJECTS} scroll header={header} />}
+            {variant === "contents" && <VibeContents projects={PROJECTS} header={header} />}
+            {variant === "cards" && <VibeCards projects={PROJECTS} header={header} />}
+            {variant === "console" && (
+                <VibeBento projects={PROJECTS} middle="console" scroll header={header} />
+            )}
         </section>
     );
 }
