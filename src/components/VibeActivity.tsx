@@ -6,6 +6,7 @@ import { type CSSProperties, type KeyboardEvent, type ReactNode, useState } from
 import { ToolIcons } from "./Tools";
 import { useScrollSelect } from "./useScrollSelect";
 import type { VibeProject } from "./VibeCard";
+import { VibePhone } from "./VibePhone";
 import {
     ACCENTS,
     ctaText,
@@ -20,12 +21,11 @@ import {
     SUBTLE,
 } from "./vibeShared";
 import { Shot } from "./VibeShot";
-import { VibeTimeline } from "./VibeTimeline";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 const COLUMNS = 58;
 const ROWS = 7;
-const WIDE = "(min-width: 1024px) and (min-height: 700px)";
+const WIDE = "(max-width: 767px), (min-width: 1024px) and (min-height: 700px)";
 const CLUSTERS = [
     { start: 6, end: 17 },
     { start: 23, end: 34 },
@@ -66,7 +66,7 @@ export function VibeActivity({
     header?: ReactNode;
 }) {
     const [active, setActive] = useState(0);
-    const { track, pinned, pick } = useScrollSelect(projects.length, setActive, WIDE);
+    const { track, pinned, pick, progress } = useScrollSelect(projects.length, setActive, WIDE);
     const choose = scroll ? pick : setActive;
     const reduce = useReducedMotion();
     const p = projects[active];
@@ -81,7 +81,12 @@ export function VibeActivity({
     const body = (
         <>
             <div className="md:hidden">
-                <VibeTimeline projects={projects} active={active} onActive={setActive} />
+                <VibePhone
+                    projects={projects}
+                    active={active}
+                    progress={progress}
+                    onPick={choose}
+                />
             </div>
             <div
                 role="group"
@@ -150,11 +155,17 @@ export function VibeActivity({
                     transition={{ duration: 0.28, ease: EASE }}
                     className="grid items-center gap-6 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-8"
                 >
-                    <div className={FRAME}>
+                    <a
+                        href={p.href}
+                        {...linkProps(p)}
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        className={`block transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-1 ${FRAME}`}
+                    >
                         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface">
                             <Shot key={p.slug} p={p} reduce={reduce} />
                         </div>
-                    </div>
+                    </a>
                     <div className="grid min-w-0 justify-items-start gap-4">
                         <h3 className="font-serif text-[24px] leading-tight text-head md:text-[28px]">
                             {p.name}
@@ -198,11 +209,11 @@ export function VibeActivity({
                     "--pin": "15svh",
                 } as CSSProperties
             }
-            className="[@media(min-width:1024px)_and_(min-height:700px)]:h-[calc(var(--body-h)+var(--steps)*40svh)]"
+            className="max-md:h-[calc(var(--body-h)+var(--steps)*60svh)] [@media(min-width:1024px)_and_(min-height:700px)]:h-[calc(var(--body-h)+var(--steps)*40svh)]"
         >
             <div
                 ref={pinned}
-                className="grid gap-8 [@media(min-width:1024px)_and_(min-height:700px)]:sticky [@media(min-width:1024px)_and_(min-height:700px)]:top-[var(--pin)]"
+                className="grid gap-8 max-md:sticky max-md:top-[var(--pin)] [@media(min-width:1024px)_and_(min-height:700px)]:sticky [@media(min-width:1024px)_and_(min-height:700px)]:top-[var(--pin)]"
             >
                 {header}
                 {body}

@@ -1,7 +1,7 @@
 "use client";
 
-import { useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useMotionValue, useMotionValueEvent, useReducedMotion } from "motion/react";
+import { useCallback, useEffect, useRef } from "react";
 
 const WIDE = "(min-width: 768px)";
 
@@ -14,9 +14,34 @@ export function useScrollSelect(
     const pinned = useRef<HTMLDivElement>(null);
     const hold = useRef<number | null>(null);
     const reduce = useReducedMotion();
-    const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
+    const progress = useMotionValue(0);
 
-    useMotionValueEvent(scrollYProgress, "change", (value) => {
+    const measure = useCallback(() => {
+        const box = track.current;
+        const el = pinned.current;
+        if (!box || !el) return null;
+        const pin = parseFloat(getComputedStyle(box).getPropertyValue("--pin")) || 0;
+        const span = Math.max(1, box.offsetHeight - el.offsetHeight);
+        const start = box.getBoundingClientRect().top + window.scrollY - pin;
+        return { span, start };
+    }, []);
+
+    useEffect(() => {
+        const update = () => {
+            const m = measure();
+            if (!m) return;
+            progress.set(Math.min(1, Math.max(0, (window.scrollY - m.start) / m.span)));
+        };
+        update();
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        return () => {
+            window.removeEventListener("scroll", update);
+            window.removeEventListener("resize", update);
+        };
+    }, [measure, progress]);
+
+    useMotionValueEvent(progress, "change", (value) => {
         if (!window.matchMedia(query).matches) return;
         const index = Math.min(count - 1, Math.max(0, Math.floor(value * count)));
         if (hold.current !== null) {
@@ -34,7 +59,10 @@ export function useScrollSelect(
         const centre = () =>
             box.style.setProperty(
                 "--pin",
-                `${Math.max(72, (window.innerHeight - el.offsetHeight) / 2 - 28)}px`,
+                `${Math.max(
+                    window.matchMedia("(max-width: 767px)").matches ? 16 : 72,
+                    (window.innerHeight - el.offsetHeight) / 2 - 28,
+                )}px`,
             );
         size();
         centre();
@@ -53,10 +81,9 @@ export function useScrollSelect(
 
     const pick = (index: number) => {
         select(index);
-        const el = track.current;
-        if (!el || !window.matchMedia(query).matches) return;
-        const span = el.offsetHeight - window.innerHeight;
-        if (span <= 0) return;
+        if (!window.matchMedia(query).matches) return;
+        const m = measure();
+        if (!m) return;
         hold.current = index;
         window.addEventListener(
             "scrollend",
@@ -66,10 +93,10 @@ export function useScrollSelect(
             { once: true },
         );
         window.scrollTo({
-            top: el.getBoundingClientRect().top + window.scrollY + ((index + 0.5) / count) * span,
+            top: m.start + ((index + 0.5) / count) * m.span,
             behavior: reduce ? "auto" : "smooth",
         });
     };
 
-    return { track, pinned, pick };
+    return { track, pinned, pick, progress };
 }
