@@ -257,10 +257,10 @@ export default function GeeksforGeeks() {
             <CaseStudyFrame
                 accent="#2F8D46"
                 toc={TOC}
-                back={{ href: "/work#early", label: "Work", current: "GeeksforGeeks" }}
+                back={{ href: "/#work", label: "Work", current: "GeeksforGeeks" }}
                 header={
                     <CaseHeader
-                        href="/work#early"
+                        href="/#work"
                         label="Early career · 2024"
                         title="GeeksforGeeks"
                         tagline="Designing for growth at GeeksforGeeks, a game-changer in ed-tech."
@@ -427,7 +427,7 @@ export default function GeeksforGeeks() {
                     <Closing>
                         &ldquo;I&apos;m incredibly thankful for the head start GFG provided.&rdquo;
                     </Closing>
-                    <BackLink href="/work#early" />
+                    <BackLink href="/#work" />
                 </section>
             </CaseStudyFrame>
 

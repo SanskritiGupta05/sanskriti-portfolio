@@ -32,7 +32,7 @@ export function HeroSection() {
                     >
                         Résumé
                     </SakuraButtonLink>
-                    <SakuraButtonLink href="/work" tone="paper" finish="raised">
+                    <SakuraButtonLink href="/#work" tone="paper" finish="raised">
                         See work
                     </SakuraButtonLink>
                 </Reveal>

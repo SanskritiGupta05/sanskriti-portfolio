@@ -411,6 +411,38 @@ const SPRITES = {
             "...kkkkkk...",
         ],
     },
+    house: {
+        rows: [
+            ".....kk.....",
+            "....krrk....",
+            "...krrrrk...",
+            "..krrrrrrk..",
+            ".krrrrrrrrk.",
+            "kkkkkkkkkkkk",
+            ".kwwwwwwwwk.",
+            ".kwsswwnnwk.",
+            ".kwsswwnnwk.",
+            ".kwwwwwnnwk.",
+            ".kwwwwwnnwk.",
+            ".kkkkkkkkkk.",
+        ],
+    },
+    face: {
+        rows: [
+            "...kkkkkk...",
+            "..knnnnnnk..",
+            ".knnnnnnnnk.",
+            ".knnwwwwnnk.",
+            ".knwwwwwwnk.",
+            ".knwkwwkwnk.",
+            ".knwwwwwwnk.",
+            ".knpwkkwpnk.",
+            ".knwwwwwwnk.",
+            ".knnwwwwnnk.",
+            "..kkkkkkkk..",
+            "............",
+        ],
+    },
 } satisfies Record<string, Sprite>;
 
 export type PixelName = keyof typeof SPRITES;

@@ -2,16 +2,18 @@
 
 import "./noren-menu.css";
 
-import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
 
+import { Pixel, type PixelName } from "./about/pixel";
 import { VisitorCount } from "./VisitorCount";
 
-const LINKS = [
-    { href: "/work", name: "Work", jp: "作品" },
-    { href: "/about", name: "About", jp: "紹介" },
-    { href: "/playground", name: "Playground", jp: "遊び場" },
+export const NAV_LINKS: { href: string; name: string; jp: string; icon: PixelName }[] = [
+    { href: "/", name: "Home", jp: "家", icon: "house" },
+    { href: "/#work", name: "Work", jp: "作品", icon: "briefcase" },
+    { href: "/about", name: "About", jp: "紹介", icon: "face" },
+    { href: "/playground", name: "Playground", jp: "遊び場", icon: "sparkle" },
 ];
 
 export function NorenMenu() {
@@ -19,6 +21,7 @@ export function NorenMenu() {
     const menu = useRef<HTMLElement>(null);
     const button = useRef<HTMLButtonElement>(null);
     const id = useId();
+    const path = usePathname();
     const close = () => setOpen(false);
 
     useEffect(() => {
@@ -43,24 +46,13 @@ export function NorenMenu() {
         <nav ref={menu} aria-label="Main" data-open={open} className="noren-menu sm:hidden">
             <div aria-hidden="true" className="noren-veil" onClick={close} />
             <div className="noren-bar">
-                <Link href="/" aria-label="Sanskriti, home" onClick={close}>
-                    <Image
-                        src="/assets/stamp-s-nav.webp"
-                        alt=""
-                        width={36}
-                        height={39}
-                        unoptimized
-                        priority
-                        className="-rotate-6"
-                    />
-                </Link>
                 <button
                     ref={button}
                     type="button"
                     aria-expanded={open}
                     aria-controls={id}
                     onClick={() => setOpen(!open)}
-                    className="noren-toggle label !text-ink"
+                    className="noren-toggle label rounded-sm !text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
                 >
                     {open ? "Close" : "Menu"}
                 </button>
@@ -71,16 +63,22 @@ export function NorenMenu() {
             <div id={id} className="noren-drop">
                 <div aria-hidden="true" className="noren-rod" />
                 <ul className="noren-cloth">
-                    {LINKS.map(({ href, name, jp }, i) => (
+                    {NAV_LINKS.map(({ href, name, jp, icon }, i) => (
                         <li
                             key={href}
                             className="noren-panel"
                             style={{ "--i": i } as CSSProperties}
                         >
-                            <Link href={href} onClick={close} className="noren-link">
+                            <Link
+                                href={href}
+                                onClick={close}
+                                aria-current={href === path ? "page" : undefined}
+                                className="noren-link"
+                            >
                                 <span aria-hidden="true" lang="ja" className="noren-jp">
                                     {jp}
                                 </span>
+                                <Pixel name={icon} className="size-6" />
                                 <span className="noren-name">{name}</span>
                             </Link>
                         </li>

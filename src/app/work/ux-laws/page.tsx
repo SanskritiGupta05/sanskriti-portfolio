@@ -91,10 +91,10 @@ export default function UxLaws() {
 
             <CaseStudyFrame
                 toc={TOC}
-                back={{ href: "/work#vibe", label: "Work", current: "UXie" }}
+                back={{ href: "/#vibe", label: "Work", current: "UXie" }}
                 header={
                     <CaseHeader
-                        href="/work#vibe"
+                        href="/#vibe"
                         label="Personal project · Design + build"
                         title="UXie"
                         tagline="106 UX laws, made playful. The psychology behind better design."
@@ -484,7 +484,7 @@ export default function UxLaws() {
                     <Closing>
                         The best way to learn UX laws is to start designing with them.
                     </Closing>
-                    <BackLink href="/work#vibe" />
+                    <BackLink href="/#vibe" />
                 </Section>
             </CaseStudyFrame>
 

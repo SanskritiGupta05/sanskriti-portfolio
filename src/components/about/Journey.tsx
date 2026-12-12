@@ -497,7 +497,7 @@ export function Journey() {
                         />
                         <Line at={5}>
                             <Note at={5} title="All of it, in order.">
-                                <Visit href="/work" name="all my work" />
+                                <Visit href="/#work" name="all my work" />
                             </Note>
                             <div aria-hidden="true" className="stickers">
                                 {stickers.map((k) => (

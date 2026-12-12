@@ -170,10 +170,10 @@ export default function AppX() {
             <CaseStudyFrame
                 accent="#1E1E1E"
                 toc={TOC}
-                back={{ href: "/work#primary", label: "Work", current: "AppX" }}
+                back={{ href: "/#work", label: "Work", current: "AppX" }}
                 header={
                     <CaseHeader
-                        href="/work#primary"
+                        href="/#work"
                         label="Product design · AppX (YC'21)"
                         title="AppX"
                         tagline="Building and refining digital experiences across the AppX ecosystem, from the apps learners use every day to the tools creators run them with."
@@ -256,7 +256,7 @@ export default function AppX() {
                         short decision note, with the old shipped version as the before.
                     </Body>
                     <Closing>More of each story soon, one case study at a time.</Closing>
-                    <BackLink href="/work#primary" />
+                    <BackLink href="/#work" />
                 </Section>
             </CaseStudyFrame>
 

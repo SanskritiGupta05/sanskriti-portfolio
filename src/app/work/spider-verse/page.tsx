@@ -53,10 +53,10 @@ export default function SpiderVerse() {
             <CaseStudyFrame
                 accent="#E21B22"
                 toc={TOC}
-                back={{ href: "/work#vibe", label: "Work", current: "Spider-Verse" }}
+                back={{ href: "/#vibe", label: "Work", current: "Spider-Verse" }}
                 header={
                     <CaseHeader
-                        href="/work#vibe"
+                        href="/#vibe"
                         label="Vibe-coded personal experiment · Web + iOS"
                         title="Spider-Verse cards"
                         tagline="What if the Spider-Verse chose you?"
@@ -391,7 +391,7 @@ export default function SpiderVerse() {
                             Ready to meet your spider? ↗
                         </a>
                         <Link
-                            href="/work#vibe"
+                            href="/#vibe"
                             className="label !text-ink underline-offset-4 hover:underline"
                         >
                             ← Back to all work

@@ -235,10 +235,10 @@ export default function Keploy() {
                 accent="#F8904A"
                 accentText="#C2560C"
                 toc={TOC}
-                back={{ href: "/work#early", label: "Work", current: "Keploy" }}
+                back={{ href: "/#work", label: "Work", current: "Keploy" }}
                 header={
                     <CaseHeader
-                        href="/work#early"
+                        href="/#work"
                         label="Early career · Freelance"
                         title="Keploy"
                         tagline="Open-source test case generation for developers."
@@ -674,7 +674,7 @@ export default function Keploy() {
                         product mindset, collaborates seamlessly with engineering, and takes
                         feedback exceptionally well.
                     </Testimonial>
-                    <BackLink href="/work#early" />
+                    <BackLink href="/#work" />
                 </Section>
             </CaseStudyFrame>
 

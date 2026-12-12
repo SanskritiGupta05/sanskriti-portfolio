@@ -62,10 +62,10 @@ export default function Dualite() {
             <CaseStudyFrame
                 accent="#3A3A3A"
                 toc={TOC}
-                back={{ href: "/work#early", label: "Work", current: "Dualite" }}
+                back={{ href: "/#work", label: "Work", current: "Dualite" }}
                 header={
                     <CaseHeader
-                        href="/work#early"
+                        href="/#work"
                         label="Early career · Freelance"
                         title="Dualite"
                         tagline="Illustrations for the marketing team of an AI full-stack tool."
@@ -282,7 +282,7 @@ export default function Dualite() {
                     ].map((p) => (
                         <Shot key={p.src} {...p} />
                     ))}
-                    <BackLink href="/work#early" />
+                    <BackLink href="/#work" />
                 </Section>
             </CaseStudyFrame>
 

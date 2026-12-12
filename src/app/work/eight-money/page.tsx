@@ -124,10 +124,10 @@ export default function EightMoney() {
             <CaseStudyFrame
                 accent="#7040E0"
                 toc={TOC}
-                back={{ href: "/work#primary", label: "Work", current: "eight.money" }}
+                back={{ href: "/#work", label: "Work", current: "eight.money" }}
                 header={
                     <CaseHeader
-                        href="/work#primary"
+                        href="/#work"
                         label="Fintech app · 0 → 1"
                         title="eight.money"
                         tagline="Unifying how people spend, save and benefit from the cards they already have."
@@ -233,7 +233,7 @@ export default function EightMoney() {
                         finished it thinking about how to design the one screen someone opens first
                         thing in the morning to ask: where do I stand?”
                     </Closing>
-                    <BackLink href="/work#primary" />
+                    <BackLink href="/#work" />
                 </Section>
             </CaseStudyFrame>
 
