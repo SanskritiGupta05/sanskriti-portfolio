@@ -5,7 +5,7 @@ import { Figtree } from "next/font/google";
 import Image from "next/image";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 
-import { shapes } from "./about/pixel";
+import { Pixel, type PixelName, shapes } from "./about/pixel";
 import { PixelArrow } from "./ProjectShowcase";
 import { ToolIcons } from "./Tools";
 import { useScrollSelect } from "./useScrollSelect";
@@ -30,11 +30,16 @@ const ARROW_R = [
     "kk......",
 ];
 const ARROW_L = ARROW_R.map((row) => [...row].reverse().join(""));
+const ICONS: Record<string, PixelName> = {
+    "spider-verse": "mouse",
+    "ux-laws": "book",
+    "little-lights": "sparkle",
+};
 const WIDE = "(min-width: 1024px) and (min-height: 700px)";
 const GAP = 96;
 const MINOR = 8;
 
-function Shot({ p, reduce }: { p: VibeProject; reduce: boolean | null }) {
+export function Shot({ p, reduce }: { p: VibeProject; reduce: boolean | null }) {
     const image = useRef<HTMLImageElement>(null);
     const canvas = useRef<HTMLCanvasElement>(null);
     const [sharp, setSharp] = useState(false);
@@ -95,9 +100,14 @@ function Shot({ p, reduce }: { p: VibeProject; reduce: boolean | null }) {
     );
 }
 
-function Glyph({ rows }: { rows: string[] }) {
+function Glyph({ rows, className = "" }: { rows: string[]; className?: string }) {
     return (
-        <svg viewBox="0 0 8 8" shapeRendering="crispEdges" aria-hidden="true" className="size-6">
+        <svg
+            viewBox="0 0 8 8"
+            shapeRendering="crispEdges"
+            aria-hidden="true"
+            className={`size-6 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${className}`}
+        >
             {shapes(rows)}
         </svg>
     );
@@ -142,7 +152,7 @@ function Featured({
     for (let x = -2 * GAP; x <= (count + 1) * GAP; x += GAP / MINOR) ticks.push(x);
     const go = (step: number) => onSelect((active + step + count) % count);
     const key =
-        "grid size-11 shrink-0 place-items-center rounded-full border-2 border-dotted border-black/25 transition-[scale,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-[0.95] motion-reduce:active:scale-100 dark:border-white/30 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-surface";
+        "group/nav grid size-11 shrink-0 place-items-center rounded-md transition-[scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-[0.9] motion-reduce:active:scale-100";
 
     return (
         <div className={className}>
@@ -154,13 +164,13 @@ function Featured({
                 }}
                 className="relative rounded-[22px] bg-bg p-1.5 shadow-[0_10px_28px_-18px_rgba(60,40,20,0.22)] ring-1 ring-line"
             >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface ring-1 ring-black/5">
+                <div className="relative mb-1 aspect-[4/3] overflow-hidden rounded-2xl bg-surface ring-1 ring-black/5">
                     <Shot key={p.slug} p={p} reduce={reduce} />
                 </div>
                 <h3 className="sr-only">{p.name}</h3>
                 <div
                     aria-hidden="true"
-                    className="relative mx-1.5 h-12 overflow-hidden border-t-2 border-dotted border-black/15 [mask-image:linear-gradient(to_right,transparent,black_16%,black_84%,transparent)] dark:border-white/20"
+                    className="relative mx-1.5 mt-3 h-[68px] overflow-hidden border-t-2 border-dotted border-black/15 [mask-image:linear-gradient(to_right,transparent,black_16%,black_84%,transparent)] dark:border-white/20"
                 >
                     <motion.div
                         className="absolute top-0 left-1/2 h-full w-0"
@@ -180,31 +190,37 @@ function Featured({
                         {projects.map((project, i) => (
                             <span
                                 key={project.slug}
-                                className={`absolute top-[30px] -translate-x-1/2 font-mono text-[11px] ${MUTED}`}
+                                className="absolute top-9 grid size-8 -translate-x-1/2 place-items-center"
                                 style={{ left: i * GAP }}
                             >
-                                {String(i + 1).padStart(2, "0")}
+                                <Pixel
+                                    name={ICONS[project.slug] ?? "sparkle"}
+                                    className={`block size-6 transition-opacity duration-200 ${i === active ? "" : "opacity-55"}`}
+                                />
                                 {i === active && (
                                     <svg
-                                        viewBox="0 0 34 22"
-                                        className="absolute top-1/2 left-1/2 h-[22px] w-[34px] -translate-x-1/2 -translate-y-1/2 text-[#c8553b]"
+                                        viewBox="0 0 36 36"
+                                        className="absolute inset-0 size-8 text-[#c8553b]"
                                     >
-                                        <Doodle d="M17 2.5 C26 2 32.5 6 31.5 11.5 C30.5 17.5 23 20 15.5 19.5 C8 19 2.5 15 3.5 9.5 C4.5 4.5 11 2.5 19 3" />
+                                        <Doodle d="M18 2.5 C28 2 34 8 33.5 17 C33 27 26 33 17 33 C8 33 2.5 27 3 18 C3.5 9 10 3 19 3.5" />
                                     </svg>
                                 )}
                             </span>
                         ))}
                     </motion.div>
-                    <span className="absolute top-0 left-1/2 h-9 w-0.5 -translate-x-1/2 bg-[#c8553b]" />
+                    <span className="absolute top-0 left-1/2 h-8 w-0.5 -translate-x-1/2 bg-[#c8553b]" />
                 </div>
-                <div className="flex items-center gap-2 p-1.5 pt-1">
+                <div className="flex items-center gap-3 px-1.5 pt-3 pb-2">
                     <button
                         type="button"
                         aria-label="Previous project"
                         onClick={() => go(-1)}
                         className={key}
                     >
-                        <Glyph rows={ARROW_L} />
+                        <Glyph
+                            rows={ARROW_L}
+                            className="[@media(hover:hover)_and_(pointer:fine)]:group-hover/nav:-translate-x-0.5"
+                        />
                     </button>
                     <a
                         href={p.href}
@@ -221,7 +237,10 @@ function Featured({
                         onClick={() => go(1)}
                         className={key}
                     >
-                        <Glyph rows={ARROW_R} />
+                        <Glyph
+                            rows={ARROW_R}
+                            className="[@media(hover:hover)_and_(pointer:fine)]:group-hover/nav:translate-x-0.5"
+                        />
                     </button>
                 </div>
             </article>

@@ -271,17 +271,19 @@ export function ProjectShowcase({
                                             >
                                                 {p.line}
                                             </p>
-                                            <span className="label">{p.label}</span>
-                                            {p.href ? (
-                                                <div className="pt-1">
+                                            <div className="flex items-center justify-between gap-3">
+                                                <span className="label whitespace-nowrap">
+                                                    {p.label}
+                                                </span>
+                                                {p.href ? (
                                                     <a
                                                         href={p.href}
-                                                        className="inline-flex min-h-11 items-center rounded-full border-2 border-dotted border-black/25 px-5 font-serif text-[15px] leading-none text-head transition-[scale,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-[0.97] motion-reduce:active:scale-100 dark:border-white/30 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-surface"
+                                                        className="inline-flex min-h-11 shrink-0 items-center rounded-full border-2 border-dotted border-black/25 px-5 font-serif text-[15px] leading-none whitespace-nowrap text-head transition-[scale,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-[0.97] motion-reduce:active:scale-100 dark:border-white/30 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-surface"
                                                     >
                                                         Read case study
                                                     </a>
-                                                </div>
-                                            ) : null}
+                                                ) : null}
+                                            </div>
                                             <div className="rounded-[18px] bg-bg p-1.5 shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)] ring-1 ring-line md:hidden">
                                                 <div className="overflow-hidden rounded-xl">
                                                     {open && <Thumb logo={p.logo} sizes="100vw" />}

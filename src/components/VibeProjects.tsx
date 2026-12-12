@@ -2,6 +2,7 @@ import { Reveal } from "./Reveal";
 import { Tamagotchi } from "./Tamagotchi";
 import { VibeBento } from "./VibeBento";
 import type { VibeProject } from "./VibeCard";
+import { VibeConsole } from "./VibeConsole";
 
 export const PROJECTS: VibeProject[] = [
     {
@@ -33,10 +34,12 @@ export const PROJECTS: VibeProject[] = [
     },
 ];
 
-export function VibeProjects() {
+export function VibeProjects({ variant = "bento" }: { variant?: "bento" | "console" }) {
+    const id = variant === "console" ? "vibe-title-console" : "vibe-title";
+    const View = variant === "console" ? VibeConsole : VibeBento;
     return (
-        <section aria-labelledby="vibe-title" className="pt-20">
-            <VibeBento
+        <section aria-labelledby={id} className="pt-20">
+            <View
                 projects={PROJECTS}
                 scroll
                 header={
@@ -55,7 +58,7 @@ export function VibeProjects() {
                             </div>
                             <div className="relative mt-4 w-fit">
                                 <h2
-                                    id="vibe-title"
+                                    id={id}
                                     className="font-serif text-h2m text-head italic md:text-h2"
                                 >
                                     Small ideas, big curiosities
