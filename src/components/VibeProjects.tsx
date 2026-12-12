@@ -1,5 +1,7 @@
+import { ContribGrid } from "./ContribGrid";
 import { Reveal } from "./Reveal";
 import { Tamagotchi } from "./Tamagotchi";
+import { VibeActivity } from "./VibeActivity";
 import { VibeBento } from "./VibeBento";
 import type { VibeProject } from "./VibeCard";
 import { VibeCards } from "./VibeCards";
@@ -39,11 +41,14 @@ export const PROJECTS: VibeProject[] = [
 export function VibeProjects({
     variant = "console",
 }: {
-    variant?: "list" | "contents" | "cards" | "console";
+    variant?: "activity" | "list" | "contents" | "cards" | "console";
 }) {
     const id = `vibe-title-${variant}`;
     const header = (
-        <div>
+        <div className="relative">
+            {variant !== "activity" && (
+                <ContribGrid className="absolute top-0 right-0 hidden md:block" />
+            )}
             <Reveal>
                 <div className="flex items-center gap-3">
                     <span
@@ -71,6 +76,7 @@ export function VibeProjects({
 
     return (
         <section aria-labelledby={id} className="pt-20">
+            {variant === "activity" && <VibeActivity projects={PROJECTS} scroll header={header} />}
             {variant === "list" && <VibeList projects={PROJECTS} scroll header={header} />}
             {variant === "contents" && <VibeContents projects={PROJECTS} header={header} />}
             {variant === "cards" && <VibeCards projects={PROJECTS} header={header} />}

@@ -15,6 +15,8 @@ function Tag({ children }: { children: string }) {
 export function VibeSheet() {
     return (
         <SheetBody>
+            <Tag>compare · 5 · activity graph (new layout)</Tag>
+            <VibeProjects variant="activity" />
             <Tag>compare · 1 · list + preview, mirrored</Tag>
             <VibeProjects variant="list" />
             <Tag>compare · 2 · contents list with dotted leaders</Tag>
