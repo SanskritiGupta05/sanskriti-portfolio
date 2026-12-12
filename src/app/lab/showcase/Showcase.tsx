@@ -1,12 +1,15 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Figtree } from "next/font/google";
 import { useState } from "react";
 
 import { Logo, PROJECTS, WithYC } from "@/components/CaseStudies";
 import { AppxThumb } from "@/components/casestudy/AppxThumb";
 import { BounceThumb } from "@/components/casestudy/BounceThumb";
 import { EightThumb } from "@/components/casestudy/EightThumb";
+
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-read", display: "swap" });
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 
@@ -35,13 +38,13 @@ export function Showcase() {
             </div>
 
             <div className="grid items-start gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
-                <ul className="grid border-t border-black/[0.07] dark:border-white/10">
+                <ul className="grid">
                     {PROJECTS.map((p, i) => {
                         const open = i === on;
                         return (
                             <li
                                 key={p.name}
-                                className={`border-b transition-colors duration-200 ${open ? "border-transparent" : "border-black/[0.07] dark:border-white/10"}`}
+                                className={`border-b transition-colors duration-200 ${open || i === on - 1 || i === PROJECTS.length - 1 ? "border-transparent" : "border-black/[0.07] dark:border-white/10"}`}
                             >
                                 <div
                                     className={`my-1.5 rounded-2xl transition-colors duration-200 ${open ? "skeu-sunk" : ""}`}
@@ -73,7 +76,9 @@ export function Showcase() {
                                     >
                                         <div className="overflow-hidden" inert={!open}>
                                             <div className="grid gap-4 px-4 pb-5 md:pl-14">
-                                                <p className="printed text-sm leading-relaxed text-pretty">
+                                                <p
+                                                    className={`${figtree.variable} text-[15px] leading-relaxed text-pretty text-ink [font-family:var(--font-read),system-ui,sans-serif]`}
+                                                >
                                                     {p.line}
                                                 </p>
                                                 <div className="flex items-center justify-between gap-3">
