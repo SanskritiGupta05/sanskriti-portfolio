@@ -19,9 +19,7 @@ export function CaseStudies() {
                 </div>
             </Reveal>
 
-            <Reveal>
-                <ProjectShowcase className="mt-12" />
-            </Reveal>
+            <ProjectShowcase className="mt-12" scroll />
         </section>
     );
 }

@@ -1,9 +1,15 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+    AnimatePresence,
+    motion,
+    useMotionValueEvent,
+    useReducedMotion,
+    useScroll,
+} from "motion/react";
 import { Figtree } from "next/font/google";
 import Image from "next/image";
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { annotate } from "rough-notation";
 
 import { shapes } from "@/components/about/pixel";
@@ -114,18 +120,56 @@ function Scribble({ show, children }: { show: boolean; children: ReactNode }) {
 export function ProjectShowcase({
     mark = "pixel",
     className = "",
+    scroll = false,
 }: {
     mark?: MarkStyle;
     className?: string;
+    scroll?: boolean;
 }) {
     const [on, setOn] = useState(0);
     const reduce = useReducedMotion();
     const uid = useId();
     const active = PROJECTS[on];
+    const track = useRef<HTMLDivElement>(null);
+    const hold = useRef<number | null>(null);
+    const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
 
-    return (
+    const wide = () => window.matchMedia("(min-width: 768px)").matches;
+
+    useMotionValueEvent(scrollYProgress, "change", (v) => {
+        if (!scroll || !wide()) return;
+        const i = Math.min(PROJECTS.length - 1, Math.max(0, Math.floor(v * PROJECTS.length)));
+        if (hold.current !== null) {
+            if (i !== hold.current) return;
+            hold.current = null;
+        }
+        setOn(i);
+    });
+
+    const pick = (i: number) => {
+        setOn(i);
+        const el = track.current;
+        if (!scroll || !el || !wide()) return;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        const span = el.offsetHeight - window.innerHeight;
+        if (span <= 0) return;
+        hold.current = i;
+        window.addEventListener(
+            "scrollend",
+            () => {
+                hold.current = null;
+            },
+            { once: true },
+        );
+        window.scrollTo({
+            top: top + ((i + 0.5) / PROJECTS.length) * span,
+            behavior: reduce ? "auto" : "smooth",
+        });
+    };
+
+    const body = (
         <div
-            className={`grid items-start gap-10 md:items-center md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 ${className}`}
+            className={`grid items-start gap-10 md:items-center md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 ${scroll ? "md:w-full" : className}`}
         >
             <ul className="grid">
                 {PROJECTS.map((p, i) => {
@@ -142,7 +186,7 @@ export function ProjectShowcase({
                                     type="button"
                                     aria-expanded={open}
                                     aria-controls={`${uid}-${i}`}
-                                    onClick={() => setOn(i)}
+                                    onClick={() => pick(i)}
                                     className={`flex w-full items-center gap-4 rounded-2xl py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${mark === "panel" ? "px-4" : ""}`}
                                 >
                                     {mark === "pixel" ? (
@@ -247,6 +291,18 @@ export function ProjectShowcase({
                     </motion.div>
                 </AnimatePresence>
             </div>
+        </div>
+    );
+
+    if (!scroll) return body;
+
+    return (
+        <div
+            ref={track}
+            style={{ "--steps": PROJECTS.length } as CSSProperties}
+            className={`md:h-[calc(100svh+var(--steps)*40svh)] ${className}`}
+        >
+            <div className="md:sticky md:top-0 md:flex md:h-svh md:items-center">{body}</div>
         </div>
     );
 }
