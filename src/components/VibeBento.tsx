@@ -5,7 +5,7 @@ import { Figtree } from "next/font/google";
 import Image from "next/image";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 
-import { Pixel, type PixelName, shapes } from "./about/pixel";
+import { shapes } from "./about/pixel";
 import { PixelArrow } from "./ProjectShowcase";
 import { ToolIcons } from "./Tools";
 import { useScrollSelect } from "./useScrollSelect";
@@ -30,11 +30,6 @@ const ARROW_R = [
     "kk......",
 ];
 const ARROW_L = ARROW_R.map((row) => [...row].reverse().join(""));
-const ICONS: Record<string, PixelName> = {
-    "spider-verse": "mouse",
-    "ux-laws": "book",
-    "little-lights": "sparkle",
-};
 const WIDE = "(min-width: 1024px) and (min-height: 700px)";
 const GAP = 96;
 const MINOR = 8;
@@ -159,37 +154,10 @@ function Featured({
                 }}
                 className="relative rounded-[22px] bg-bg p-1.5 shadow-[0_10px_28px_-18px_rgba(60,40,20,0.22)] ring-1 ring-line"
             >
-                <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-9 left-8 z-10"
-                >
-                    <svg
-                        key={p.slug}
-                        viewBox="0 0 28 14"
-                        className="absolute -top-1 left-1/2 h-3.5 w-7 -translate-x-1/2 -translate-y-full text-[#c8553b]"
-                    >
-                        <Doodle d="M14 12 Q13 8 14.5 3" />
-                        <Doodle d="M6 12 Q4 9 2.5 6" />
-                        <Doodle d="M22 12 Q24 9 25.5 6" />
-                    </svg>
-                    <Pixel name="face" className="block size-12" />
-                </span>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface ring-1 ring-black/5">
                     <Shot key={p.slug} p={p} reduce={reduce} />
                 </div>
-                <motion.div
-                    key={p.slug}
-                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.25, ease: EASE }}
-                    className="flex items-center gap-2 px-3 py-3.5"
-                >
-                    <Pixel name={ICONS[p.slug] ?? "sparkle"} className="block size-6 shrink-0" />
-                    <span aria-hidden="true" className={`font-mono text-[12px] ${MUTED}`}>
-                        {String(active + 1).padStart(2, "0")}/{String(count).padStart(2, "0")}
-                    </span>
-                    <h3 className="sr-only">{p.name}</h3>
-                </motion.div>
+                <h3 className="sr-only">{p.name}</h3>
                 <div
                     aria-hidden="true"
                     className="relative mx-1.5 h-12 overflow-hidden border-t-2 border-dotted border-black/15 [mask-image:linear-gradient(to_right,transparent,black_16%,black_84%,transparent)] dark:border-white/20"
