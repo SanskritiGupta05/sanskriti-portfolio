@@ -18,7 +18,7 @@ const OPTIONS = [
         letter: "G",
         title: "Bento collage (from your second reference)",
         note: "One big featured card in the middle with the heading and case study button. Frosted tiles around it: an app icon, the project list, the description with tags and tools, and a three-dot switcher. Pick a project and the middle card changes.",
-        node: <VibeBento projects={PROJECTS} />,
+        node: <VibeBento projects={PROJECTS} scroll />,
     },
     {
         letter: "F",

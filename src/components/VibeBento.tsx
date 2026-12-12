@@ -3,9 +3,10 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Figtree } from "next/font/google";
 import Image from "next/image";
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 
 import { ToolIcons } from "./Tools";
+import { useScrollSelect } from "./useScrollSelect";
 import type { VibeProject } from "./VibeCard";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-read", display: "swap" });
@@ -16,14 +17,22 @@ const DOTS = ["#e0533f", "#6a8cff", "#f2a83b"];
 const GLASS =
     "bg-bg shadow-[0_18px_40px_-26px_rgba(60,40,20,0.35)] ring-1 ring-line dark:bg-white/[0.06] dark:shadow-none dark:ring-white/10";
 
-export function VibeBento({ projects }: { projects: VibeProject[] }) {
+export function VibeBento({
+    projects,
+    scroll = false,
+}: {
+    projects: VibeProject[];
+    scroll?: boolean;
+}) {
     const [active, setActive] = useState(0);
+    const { track, pinned, pick } = useScrollSelect(projects.length, setActive);
+    const choose = scroll ? pick : setActive;
     const reduce = useReducedMotion();
     const p = projects[active];
     const external = p.href.startsWith("http");
     const link = external ? { target: "_blank", rel: "noreferrer" } : {};
 
-    return (
+    const body = (
         <div className="grid gap-4 md:grid-cols-[236px_minmax(0,1fr)_224px] md:gap-5">
             <div className="relative min-h-[360px] overflow-hidden rounded-[10px] bg-[#141318] shadow-[0_24px_50px_-26px_rgba(30,20,50,0.7)] max-md:order-1 md:col-start-2 md:row-start-1 md:min-h-[420px]">
                 <AnimatePresence initial={false}>
@@ -98,7 +107,7 @@ export function VibeBento({ projects }: { projects: VibeProject[] }) {
                                 <button
                                     type="button"
                                     aria-pressed={on}
-                                    onClick={() => setActive(i)}
+                                    onClick={() => choose(i)}
                                     className={`flex w-full items-center gap-3 rounded-md p-2 text-left transition-[background-color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-[0.97] motion-reduce:active:scale-100 ${
                                         on
                                             ? "bg-white/90 shadow-[0_6px_14px_-10px_rgba(60,40,80,0.5)] dark:bg-white/10 dark:shadow-none"
@@ -165,7 +174,7 @@ export function VibeBento({ projects }: { projects: VibeProject[] }) {
                                 type="button"
                                 aria-label={`Show ${project.name}`}
                                 aria-pressed={i === active}
-                                onClick={() => setActive(i)}
+                                onClick={() => choose(i)}
                                 className="grid size-6 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink active:scale-[0.9] motion-reduce:active:scale-100"
                             >
                                 <span
@@ -176,6 +185,26 @@ export function VibeBento({ projects }: { projects: VibeProject[] }) {
                         ))}
                     </span>
                 </div>
+            </div>
+        </div>
+    );
+
+    if (!scroll) return body;
+
+    return (
+        <div
+            ref={track}
+            style={
+                {
+                    "--steps": projects.length,
+                    "--body-h": "480px",
+                    "--pin": "15svh",
+                } as CSSProperties
+            }
+            className="md:h-[calc(var(--body-h)+var(--steps)*40svh)]"
+        >
+            <div ref={pinned} className="md:sticky md:top-[var(--pin)]">
+                {body}
             </div>
         </div>
     );
