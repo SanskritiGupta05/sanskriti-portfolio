@@ -22,3 +22,21 @@ export function ctaText(p: VibeProject) {
 export function linkProps(p: VibeProject) {
     return p.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {};
 }
+
+export const ACCENTS = ["#e0533f", "#7a5cf0", "#e29a1f"];
+export const FILL = ["00", "30", "5c", "96", "e0"];
+export const EDGE = ["00", "58", "8c", "c4", "ff"];
+export const NEUTRAL = [
+    "border-[#f4f4f6] bg-[#f4f4f6] dark:border-[#1f2329] dark:bg-[#1f2329]",
+    "border-[#f6d3c7] bg-[#fdeee8] dark:border-[#5a342b] dark:bg-[#3a2420]",
+    "border-[#eeb09c] bg-[#f9d6c8] dark:border-[#8a4434] dark:bg-[#5e3027]",
+    "border-[#dd8068] bg-[#f0ae98] dark:border-[#c05f47] dark:bg-[#8f4535]",
+];
+
+export function seeded(seed: number) {
+    let value = seed;
+    return () => {
+        value = (value * 1664525 + 1013904223) % 4294967296;
+        return value / 4294967296;
+    };
+}

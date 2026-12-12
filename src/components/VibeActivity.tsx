@@ -6,8 +6,21 @@ import { type CSSProperties, type KeyboardEvent, type ReactNode, useState } from
 import { ToolIcons } from "./Tools";
 import { useScrollSelect } from "./useScrollSelect";
 import type { VibeProject } from "./VibeCard";
-import { ctaText, figtree, FRAME, linkProps, READ, SUBTLE } from "./vibeShared";
+import {
+    ACCENTS,
+    ctaText,
+    EDGE,
+    figtree,
+    FILL,
+    FRAME,
+    linkProps,
+    NEUTRAL,
+    READ,
+    seeded,
+    SUBTLE,
+} from "./vibeShared";
 import { Shot } from "./VibeShot";
+import { VibeTimeline } from "./VibeTimeline";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 const COLUMNS = 58;
@@ -18,26 +31,8 @@ const CLUSTERS = [
     { start: 23, end: 34 },
     { start: 41, end: 52 },
 ];
-const ACCENTS = ["#e0533f", "#7a5cf0", "#e29a1f"];
-const FILL = ["00", "30", "5c", "96", "e0"];
-const EDGE = ["00", "58", "8c", "c4", "ff"];
 const BASE = "aspect-square md:border";
 const HIGHLIGHT = "md:shadow-[inset_1px_1px_0_rgba(255,255,255,0.6)]";
-const NEUTRAL = [
-    "border-[#f4f4f6] bg-[#f4f4f6] dark:border-[#1f2329] dark:bg-[#1f2329]",
-    "border-[#f6d3c7] bg-[#fdeee8] dark:border-[#5a342b] dark:bg-[#3a2420]",
-    "border-[#eeb09c] bg-[#f9d6c8] dark:border-[#8a4434] dark:bg-[#5e3027]",
-    "border-[#dd8068] bg-[#f0ae98] dark:border-[#c05f47] dark:bg-[#8f4535]",
-];
-
-function seeded(seed: number) {
-    let value = seed;
-    return () => {
-        value = (value * 1664525 + 1013904223) % 4294967296;
-        return value / 4294967296;
-    };
-}
-
 const CELLS = (() => {
     const next = seeded(7);
     const out: { cluster: number; level: number; delay: number }[] = [];
@@ -84,100 +79,105 @@ export function VibeActivity({
     };
 
     const body = (
-        <div
-            role="group"
-            aria-label="Vibe-coded projects"
-            onKeyDown={onKeyDown}
-            className="grid gap-6 lg:gap-7"
-        >
-            <p className="sr-only" aria-live="polite">
-                Showing {p.name}, project {active + 1} of {count}
-            </p>
-            <div className="[container-type:inline-size]">
-                <div className="relative">
-                    <div
-                        aria-hidden="true"
-                        className="grid w-full grid-flow-col gap-[2px] md:gap-[3px]"
-                        style={{
-                            gridTemplateColumns: `repeat(${COLUMNS}, minmax(0, 1fr))`,
-                            gridTemplateRows: `repeat(${ROWS}, auto)`,
-                        }}
-                    >
-                        {CELLS.map((cell, i) => {
-                            const lit = cell.cluster === active && cell.cluster >= 0;
-                            return (
-                                <span
-                                    key={i}
-                                    className={`block transition-[background-color,border-color,opacity] duration-300 ease-[steps(4,end)] motion-reduce:transition-none ${BASE} ${cell.level > 0 ? HIGHLIGHT : ""} ${lit ? "" : NEUTRAL[Math.min(cell.level, 3)]}`}
-                                    style={
-                                        lit
-                                            ? {
-                                                  backgroundColor: `${accent}${FILL[cell.level]}`,
-                                                  borderColor:
-                                                      cell.level === 4
-                                                          ? `color-mix(in srgb, ${accent}, #000 12%)`
-                                                          : `${accent}${EDGE[cell.level]}`,
-                                                  transitionDelay: reduce
-                                                      ? "0ms"
-                                                      : `${cell.delay % 120}ms`,
-                                              }
-                                            : undefined
-                                    }
-                                />
-                            );
-                        })}
-                    </div>
-                    {projects.map((project, i) => (
-                        <button
-                            key={project.slug}
-                            type="button"
-                            aria-label={project.name}
-                            aria-pressed={i === active}
-                            onClick={() => choose(i)}
-                            className="absolute -inset-y-1.5 -mx-0.5 rounded-md px-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-black/[0.04] dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.06]"
-                            style={{
-                                left: `${(CLUSTERS[i].start / COLUMNS) * 100}%`,
-                                width: `${((CLUSTERS[i].end - CLUSTERS[i].start + 1) / COLUMNS) * 100}%`,
-                            }}
-                        />
-                    ))}
-                </div>
+        <>
+            <div className="md:hidden">
+                <VibeTimeline projects={projects} active={active} onActive={setActive} />
             </div>
-
-            <motion.div
-                key={p.slug}
-                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.28, ease: EASE }}
-                className="grid items-center gap-6 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-8"
+            <div
+                role="group"
+                aria-label="Vibe-coded projects"
+                onKeyDown={onKeyDown}
+                className="grid gap-6 max-md:hidden lg:gap-7"
             >
-                <div className={FRAME}>
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface">
-                        <Shot key={p.slug} p={p} reduce={reduce} />
+                <p className="sr-only" aria-live="polite">
+                    Showing {p.name}, project {active + 1} of {count}
+                </p>
+                <div className="[container-type:inline-size]">
+                    <div className="relative">
+                        <div
+                            aria-hidden="true"
+                            className="grid w-full grid-flow-col gap-[2px] md:gap-[3px]"
+                            style={{
+                                gridTemplateColumns: `repeat(${COLUMNS}, minmax(0, 1fr))`,
+                                gridTemplateRows: `repeat(${ROWS}, auto)`,
+                            }}
+                        >
+                            {CELLS.map((cell, i) => {
+                                const lit = cell.cluster === active && cell.cluster >= 0;
+                                return (
+                                    <span
+                                        key={i}
+                                        className={`block transition-[background-color,border-color,opacity] duration-300 ease-[steps(4,end)] motion-reduce:transition-none ${BASE} ${cell.level > 0 ? HIGHLIGHT : ""} ${lit ? "" : NEUTRAL[Math.min(cell.level, 3)]}`}
+                                        style={
+                                            lit
+                                                ? {
+                                                      backgroundColor: `${accent}${FILL[cell.level]}`,
+                                                      borderColor:
+                                                          cell.level === 4
+                                                              ? `color-mix(in srgb, ${accent}, #000 12%)`
+                                                              : `${accent}${EDGE[cell.level]}`,
+                                                      transitionDelay: reduce
+                                                          ? "0ms"
+                                                          : `${cell.delay % 120}ms`,
+                                                  }
+                                                : undefined
+                                        }
+                                    />
+                                );
+                            })}
+                        </div>
+                        {projects.map((project, i) => (
+                            <button
+                                key={project.slug}
+                                type="button"
+                                aria-label={project.name}
+                                aria-pressed={i === active}
+                                onClick={() => choose(i)}
+                                className="absolute -inset-y-1.5 -mx-0.5 rounded-md px-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-black/[0.04] dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.06]"
+                                style={{
+                                    left: `${(CLUSTERS[i].start / COLUMNS) * 100}%`,
+                                    width: `${((CLUSTERS[i].end - CLUSTERS[i].start + 1) / COLUMNS) * 100}%`,
+                                }}
+                            />
+                        ))}
                     </div>
                 </div>
-                <div className="grid min-w-0 justify-items-start gap-4">
-                    <h3 className="font-serif text-[24px] leading-tight text-head md:text-[28px]">
-                        {p.name}
-                    </h3>
-                    <p className={`${figtree.variable} ${READ} max-w-[46ch]`}>{p.line}</p>
-                    <ul className="flex flex-wrap gap-2">
-                        {p.tags.map((t) => (
-                            <li
-                                key={t}
-                                className="border border-dashed border-line bg-surface px-2.5 py-1 text-[13px] text-[#625c54] dark:text-[#b6b3ad]"
-                            >
-                                {t}
-                            </li>
-                        ))}
-                    </ul>
-                    <ToolIcons tools={p.tools} />
-                    <a href={p.href} {...linkProps(p)} className={SUBTLE}>
-                        {ctaText(p)}
-                    </a>
-                </div>
-            </motion.div>
-        </div>
+
+                <motion.div
+                    key={p.slug}
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.28, ease: EASE }}
+                    className="grid items-center gap-6 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-8"
+                >
+                    <div className={FRAME}>
+                        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface">
+                            <Shot key={p.slug} p={p} reduce={reduce} />
+                        </div>
+                    </div>
+                    <div className="grid min-w-0 justify-items-start gap-4">
+                        <h3 className="font-serif text-[24px] leading-tight text-head md:text-[28px]">
+                            {p.name}
+                        </h3>
+                        <p className={`${figtree.variable} ${READ} max-w-[46ch]`}>{p.line}</p>
+                        <ul className="flex flex-wrap gap-2">
+                            {p.tags.map((t) => (
+                                <li
+                                    key={t}
+                                    className="border border-dashed border-line bg-surface px-2.5 py-1 text-[13px] text-[#625c54] dark:text-[#b6b3ad]"
+                                >
+                                    {t}
+                                </li>
+                            ))}
+                        </ul>
+                        <ToolIcons tools={p.tools} />
+                        <a href={p.href} {...linkProps(p)} className={SUBTLE}>
+                            {ctaText(p)}
+                        </a>
+                    </div>
+                </motion.div>
+            </div>
+        </>
     );
 
     if (!scroll)
