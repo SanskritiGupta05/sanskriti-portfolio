@@ -7,7 +7,6 @@ import { useRef } from "react";
 import type { VibeProject } from "./VibeCard";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
-const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
 
 const ACCENTS: Record<string, [string, string]> = {
     "spider-verse": ["#e0533f", "#6a8cff"],
@@ -59,7 +58,7 @@ function Tile({ p, index }: { p: VibeProject; index: number }) {
                             {external ? "Open project" : "View case study"}
                             <span
                                 aria-hidden="true"
-                                className={`transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${HOVER}:group-hover:translate-x-0.5 ${HOVER}:group-hover:-translate-y-0.5`}
+                                className={`transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5`}
                             >
                                 ↗
                             </span>
@@ -74,7 +73,7 @@ function Tile({ p, index }: { p: VibeProject; index: number }) {
                     }}
                 >
                     <span
-                        className={`absolute inset-x-[11%] top-[16%] block overflow-hidden rounded-t-lg bg-[#fbfaf7] shadow-[0_18px_36px_-18px_rgba(30,20,10,0.55)] ring-1 ring-black/10 transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none dark:bg-[#1c1b1f] dark:ring-white/10 ${HOVER}:group-hover:-translate-y-1.5`}
+                        className={`absolute inset-x-[11%] top-[16%] block overflow-hidden rounded-t-lg bg-[#fbfaf7] shadow-[0_18px_36px_-18px_rgba(30,20,10,0.55)] ring-1 ring-black/10 transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none dark:bg-[#1c1b1f] dark:ring-white/10 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-1.5`}
                     >
                         <span className="flex h-6 items-center bg-[#efece6] px-2.5 dark:bg-[#141318]">
                             <Lights />

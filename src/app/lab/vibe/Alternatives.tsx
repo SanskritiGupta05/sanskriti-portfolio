@@ -9,7 +9,6 @@ import { SakuraButtonLink } from "@/components/ui/sakura-button";
 import type { VibeProject } from "@/components/VibeCard";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
-const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
 
 function Lights() {
     return (
@@ -129,7 +128,7 @@ export function EditorDemo({ projects }: { projects: VibeProject[] }) {
                                     className={`w-full rounded-sm px-2 py-1 text-left transition-[background-color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#c6e04b] active:scale-[0.97] motion-reduce:active:scale-100 md:pl-5 ${
                                         i === active
                                             ? "bg-white/10 text-white"
-                                            : `text-[#b6b3ad] ${HOVER}:hover:bg-white/5`
+                                            : `text-[#b6b3ad] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/5`
                                     }`}
                                 >
                                     <span className={B}>{project.slug}</span>.ts
@@ -239,7 +238,7 @@ export function InstallDemo({ projects }: { projects: VibeProject[] }) {
                         <a
                             href={p.href}
                             {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                            className={`group flex items-center gap-4 rounded-2xl bg-surface p-3 font-mono ring-1 ring-line transition-[scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 ${HOVER}:hover:-translate-y-0.5`}
+                            className={`group flex items-center gap-4 rounded-2xl bg-surface p-3 font-mono ring-1 ring-line transition-[scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5`}
                         >
                             <span className="relative size-16 shrink-0 overflow-hidden rounded-[18px] bg-[#141318] shadow-[0_8px_18px_-10px_rgba(40,30,20,0.5)] ring-1 ring-black/10">
                                 <Image
@@ -357,7 +356,9 @@ export function InspectorDemo({ projects }: { projects: VibeProject[] }) {
                                         aim(null);
                                     }}
                                     className={`block w-full rounded-sm py-0.5 pl-6 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#c6e04b] ${
-                                        on ? "bg-white/10" : `${HOVER}:hover:bg-white/5`
+                                        on
+                                            ? "bg-white/10"
+                                            : `[@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/5`
                                     }`}
                                 >
                                     <span className={G}>{on ? "▾ " : "▸ "}</span>

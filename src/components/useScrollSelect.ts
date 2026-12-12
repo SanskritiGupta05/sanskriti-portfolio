@@ -34,7 +34,7 @@ export function useScrollSelect(
         const centre = () =>
             box.style.setProperty(
                 "--pin",
-                `${Math.max(24, (window.innerHeight - el.offsetHeight) / 2)}px`,
+                `${Math.max(16, (window.innerHeight - el.offsetHeight) / 2 - 28)}px`,
             );
         size();
         centre();
