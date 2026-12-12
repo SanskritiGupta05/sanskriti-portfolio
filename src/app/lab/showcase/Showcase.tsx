@@ -44,7 +44,7 @@ function PixelArrow() {
             viewBox="0 0 8 8"
             shapeRendering="crispEdges"
             aria-hidden="true"
-            className="block size-3.5"
+            className="block size-6"
         >
             {shapes(ARROW)}
         </svg>
