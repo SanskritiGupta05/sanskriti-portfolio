@@ -96,7 +96,7 @@ export function Showcase({ mark = "panel" }: { mark?: MarkStyle }) {
                         return (
                             <li
                                 key={p.name}
-                                className={`border-b transition-colors duration-200 ${open || i === on - 1 || i === PROJECTS.length - 1 ? "border-transparent" : "border-black/[0.07] dark:border-white/10"}`}
+                                className={`border-b transition-colors duration-200 ${i === PROJECTS.length - 1 || (mark === "panel" && (open || i === on - 1)) ? "border-transparent" : "border-black/[0.07] dark:border-white/10"}`}
                             >
                                 <div
                                     className={`my-1.5 rounded-2xl transition-colors duration-200 ${open && mark === "panel" ? "skeu-sunk" : ""}`}
