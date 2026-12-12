@@ -57,7 +57,7 @@ export function VibeBento({
                                 className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/35"
                             />
                             <span className="absolute inset-x-5 bottom-5 grid gap-4">
-                                <span className="font-serif text-[30px] leading-[1.05] text-white md:text-[34px]">
+                                <span className="font-serif text-[22px] leading-[1.15] text-white md:text-[24px]">
                                     {p.name}
                                 </span>
                                 <a
