@@ -3,19 +3,19 @@
 import { motion, useReducedMotion } from "motion/react";
 import { Figtree } from "next/font/google";
 import Image from "next/image";
-import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useState } from "react";
 
 import { Pixel, type PixelName, shapes } from "./about/pixel";
 import { PixelArrow } from "./ProjectShowcase";
 import { ToolIcons } from "./Tools";
 import { useScrollSelect } from "./useScrollSelect";
-import { drawPixels, type VibeProject } from "./VibeCard";
+import type { VibeProject } from "./VibeCard";
+import { Console } from "./VibeConsole";
+import { Shot } from "./VibeShot";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-read", display: "swap" });
 
 const EASE = [0.23, 1, 0.32, 1] as const;
-const COLUMNS = [6, 10, 17, 30, 60, 120];
-const STEP = 60;
 const FRAME =
     "rounded-[22px] bg-bg shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)] ring-1 ring-line";
 const MUTED = "text-[#625c54] dark:text-[#b6b3ad]";
@@ -38,67 +38,6 @@ const ICONS: Record<string, PixelName> = {
 const WIDE = "(min-width: 1024px) and (min-height: 700px)";
 const GAP = 96;
 const MINOR = 8;
-
-export function Shot({ p, reduce }: { p: VibeProject; reduce: boolean | null }) {
-    const image = useRef<HTMLImageElement>(null);
-    const canvas = useRef<HTMLCanvasElement>(null);
-    const [sharp, setSharp] = useState(false);
-
-    useEffect(() => {
-        if (reduce) {
-            const id = requestAnimationFrame(() => setSharp(true));
-            return () => cancelAnimationFrame(id);
-        }
-        let cancelled = false;
-        const timers = new Set<number>();
-        const wait = (ms: number) =>
-            new Promise<void>((resolve) => {
-                const id = window.setTimeout(() => {
-                    timers.delete(id);
-                    if (!cancelled) resolve();
-                }, ms);
-                timers.add(id);
-            });
-        const run = async () => {
-            await wait(0);
-            const el = image.current;
-            if (el) await Promise.race([el.decode().catch(() => undefined), wait(1200)]);
-            if (el?.naturalWidth) {
-                for (const columns of COLUMNS) {
-                    const surface = canvas.current;
-                    if (!surface) return;
-                    drawPixels(surface, el, columns);
-                    await wait(STEP);
-                }
-            }
-            if (cancelled) return;
-            setSharp(true);
-        };
-        run();
-        return () => {
-            cancelled = true;
-            timers.forEach((id) => window.clearTimeout(id));
-        };
-    }, [p.slug, reduce]);
-
-    return (
-        <>
-            <Image
-                ref={image}
-                src={p.img}
-                alt={`${p.name}: project preview`}
-                fill
-                sizes="(min-width: 1024px) 360px, (min-width: 768px) 560px, 100vw"
-                className={`object-cover ${sharp ? "" : "opacity-0"}`}
-            />
-            <canvas
-                ref={canvas}
-                aria-hidden="true"
-                className={`absolute inset-0 size-full [image-rendering:pixelated] ${sharp ? "opacity-0" : ""}`}
-            />
-        </>
-    );
-}
 
 function Glyph({ rows, className = "" }: { rows: string[]; className?: string }) {
     return (
@@ -260,10 +199,12 @@ export function VibeBento({
     projects,
     scroll = false,
     header,
+    middle = "tuner",
 }: {
     projects: VibeProject[];
     scroll?: boolean;
     header?: ReactNode;
+    middle?: "tuner" | "console";
 }) {
     const [active, setActive] = useState(0);
     const { track, pinned, pick } = useScrollSelect(projects.length, setActive, WIDE);
@@ -280,13 +221,23 @@ export function VibeBento({
                 Showing {p.name}, project {active + 1} of {projects.length}
             </p>
 
-            <Featured
-                projects={projects}
-                active={active}
-                onSelect={choose}
-                hint={scroll}
-                className="max-md:order-1 md:col-span-2 md:mx-auto md:w-full md:max-w-[560px] lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:max-w-none"
-            />
+            {middle === "console" ? (
+                <Console
+                    projects={projects}
+                    active={active}
+                    onSelect={choose}
+                    scroll={scroll}
+                    className="max-md:order-1 md:col-span-2 md:mx-auto md:w-full md:max-w-[560px] lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:max-w-none"
+                />
+            ) : (
+                <Featured
+                    projects={projects}
+                    active={active}
+                    onSelect={choose}
+                    hint={scroll}
+                    className="max-md:order-1 md:col-span-2 md:mx-auto md:w-full md:max-w-[560px] lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:max-w-none"
+                />
+            )}
 
             <div className="flex flex-col gap-4 max-md:order-2 lg:col-start-1 lg:row-start-1">
                 <ul className={`grid p-2.5 ${FRAME}`}>
