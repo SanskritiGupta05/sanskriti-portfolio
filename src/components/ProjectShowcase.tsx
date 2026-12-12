@@ -121,10 +121,12 @@ export function ProjectShowcase({
     mark = "pixel",
     className = "",
     scroll = false,
+    header,
 }: {
     mark?: MarkStyle;
     className?: string;
     scroll?: boolean;
+    header?: ReactNode;
 }) {
     const [on, setOn] = useState(0);
     const reduce = useReducedMotion();
@@ -142,18 +144,24 @@ export function ProjectShowcase({
         const el = pinned.current;
         const box = track.current;
         if (!scroll || !el || !box) return;
-        const fit = () => {
-            const h = el.offsetHeight;
-            box.style.setProperty("--body-h", `${h}px`);
-            box.style.setProperty("--pin", `${Math.max(24, (window.innerHeight - h) / 2)}px`);
-        };
-        fit();
-        const ro = new ResizeObserver(fit);
+        const size = () => box.style.setProperty("--body-h", `${el.offsetHeight}px`);
+        const centre = () =>
+            box.style.setProperty(
+                "--pin",
+                `${Math.max(24, (window.innerHeight - el.offsetHeight) / 2)}px`,
+            );
+        size();
+        centre();
+        const ro = new ResizeObserver(size);
         ro.observe(el);
-        window.addEventListener("resize", fit);
+        const onResize = () => {
+            size();
+            centre();
+        };
+        window.addEventListener("resize", onResize);
         return () => {
             ro.disconnect();
-            window.removeEventListener("resize", fit);
+            window.removeEventListener("resize", onResize);
         };
     }, [scroll]);
 
@@ -190,7 +198,7 @@ export function ProjectShowcase({
 
     const body = (
         <div
-            className={`grid items-start gap-10 md:items-center md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 ${scroll ? "md:w-full" : className}`}
+            className={`grid items-start gap-10 md:items-center md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 ${className}`}
         >
             <ul className="grid">
                 {PROJECTS.map((p, i) => {
@@ -315,7 +323,13 @@ export function ProjectShowcase({
         </div>
     );
 
-    if (!scroll) return body;
+    if (!scroll)
+        return (
+            <>
+                {header}
+                {body}
+            </>
+        );
 
     return (
         <div
@@ -327,9 +341,10 @@ export function ProjectShowcase({
                     "--pin": "15svh",
                 } as CSSProperties
             }
-            className={`md:h-[calc(var(--body-h)+var(--steps)*40svh)] ${className}`}
+            className="md:h-[calc(var(--body-h)+var(--steps)*40svh)]"
         >
             <div ref={pinned} className="md:sticky md:top-[var(--pin)]">
+                {header}
                 {body}
             </div>
         </div>
