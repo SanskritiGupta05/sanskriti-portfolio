@@ -10,18 +10,18 @@ import { ctaText, figtree, FRAME, linkProps, READ, SUBTLE } from "./vibeShared";
 import { Shot } from "./VibeShot";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
-const COLUMNS = 41;
+const COLUMNS = 58;
 const ROWS = 7;
 const WIDE = "(min-width: 1024px) and (min-height: 700px)";
 const CLUSTERS = [
-    { start: 4, end: 12 },
-    { start: 16, end: 24 },
-    { start: 29, end: 37 },
+    { start: 6, end: 17 },
+    { start: 23, end: 34 },
+    { start: 41, end: 52 },
 ];
 const ACCENTS = ["#e0533f", "#7a5cf0", "#e29a1f"];
 const FILL = ["00", "30", "5c", "96", "e0"];
 const EDGE = ["00", "58", "8c", "c4", "ff"];
-const BASE = "aspect-square border md:border-2 shadow-[inset_1px_1px_0_rgba(255,255,255,0.6)]";
+const BASE = "aspect-square md:border md:shadow-[inset_1px_1px_0_rgba(255,255,255,0.6)]";
 const NEUTRAL = [
     "border-[#e3e3e8] bg-[#f4f4f6] dark:border-[#2b2f36] dark:bg-[#1f2329]",
     "border-[#f6d3c7] bg-[#fdeee8] dark:border-[#5a342b] dark:bg-[#3a2420]",
@@ -96,7 +96,7 @@ export function VibeActivity({
                 <div className="relative">
                     <div
                         aria-hidden="true"
-                        className="grid w-full grid-flow-col gap-[2px] md:gap-1"
+                        className="grid w-full grid-flow-col gap-[2px] md:gap-[3px]"
                         style={{
                             gridTemplateColumns: `repeat(${COLUMNS}, minmax(0, 1fr))`,
                             gridTemplateRows: `repeat(${ROWS}, auto)`,
@@ -133,7 +133,7 @@ export function VibeActivity({
                             aria-label={project.name}
                             aria-pressed={i === active}
                             onClick={() => choose(i)}
-                            className="absolute inset-y-0 -mx-0.5 rounded-md px-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-black/[0.04] dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.06]"
+                            className="absolute -inset-y-1.5 -mx-0.5 rounded-md px-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-black/[0.04] dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.06]"
                             style={{
                                 left: `${(CLUSTERS[i].start / COLUMNS) * 100}%`,
                                 width: `${((CLUSTERS[i].end - CLUSTERS[i].start + 1) / COLUMNS) * 100}%`,
