@@ -82,14 +82,9 @@ const ARROW = [
     "kk......",
 ];
 
-function PixelArrow() {
+export function PixelArrow({ className = "block size-6" }: { className?: string }) {
     return (
-        <svg
-            viewBox="0 0 8 8"
-            shapeRendering="crispEdges"
-            aria-hidden="true"
-            className="block size-6"
-        >
+        <svg viewBox="0 0 8 8" shapeRendering="crispEdges" aria-hidden="true" className={className}>
             {shapes(ARROW)}
         </svg>
     );
