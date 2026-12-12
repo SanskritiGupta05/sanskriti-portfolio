@@ -292,7 +292,7 @@ export function CaseStudyFrame({
             {bar}
             <div className="md:grid md:grid-cols-[minmax(220px,22vw)_1fr] md:items-start">
                 <BracketNav toc={toc} active={active} activeSub={activeSub} back={back} />
-                <div className="relative mt-6 ml-3 md:mt-5 md:ml-[60px]">
+                <div className="relative mt-4 ml-3 md:mt-3 md:ml-10">
                     <Folder />
                     <div className="relative">
                         <PaperEdge />
@@ -311,13 +311,10 @@ export function CaseStudyFrame({
                             Case study
                         </span>
                         <div
-                            className={`relative ${figtree.variable} [font-family:var(--font-read),system-ui,sans-serif] [&_:where(.label)]:[font-family:var(--font-mono)] [&_:where(.label)]:[-webkit-text-stroke:0.5px_currentColor] max-w-[1040px] px-6 pt-12 pb-24 sm:pr-10 sm:pl-[68px] [&_h2]:max-w-[44ch] [&_p.printed]:max-w-[82ch] [&_.printed]:[filter:none] [&_.printed]:[text-shadow:none] [&_.printed]:[-webkit-text-stroke:0]`}
+                            className={`relative ${figtree.variable} [font-family:var(--font-read),system-ui,sans-serif] [&_:where(.label)]:[font-family:var(--font-mono)] [&_:where(.label)]:[-webkit-text-stroke:0.5px_currentColor] max-w-[1040px] px-5 pt-8 pb-16 sm:pr-7 sm:pl-[68px] [&_h2]:max-w-[44ch] [&_p.printed]:max-w-[82ch] [&_.printed]:[filter:none] [&_.printed]:[text-shadow:none] [&_.printed]:[-webkit-text-stroke:0]`}
                         >
                             {intro}
-                            <article
-                                ref={body}
-                                className={`mt-12 grid min-w-0 gap-16 ${HIDE_BODY}`}
-                            >
+                            <article ref={body} className={`mt-8 grid min-w-0 gap-16 ${HIDE_BODY}`}>
                                 {children}
                             </article>
                         </div>
