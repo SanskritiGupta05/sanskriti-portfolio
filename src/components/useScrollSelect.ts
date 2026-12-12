@@ -55,20 +55,30 @@ export function useScrollSelect(
         const el = pinned.current;
         const box = track.current;
         if (!el || !box) return;
-        const size = () => box.style.setProperty("--body-h", `${el.offsetHeight}px`);
+        let tallest = 0;
+        const size = () => {
+            tallest = Math.max(tallest, el.offsetHeight);
+            el.style.minHeight = `${tallest}px`;
+            box.style.setProperty("--body-h", `${tallest}px`);
+        };
         const centre = () =>
             box.style.setProperty(
                 "--pin",
                 `${Math.max(
                     window.matchMedia("(max-width: 767px)").matches ? 16 : 72,
-                    (window.innerHeight - el.offsetHeight) / 2 - 28,
+                    (window.innerHeight - tallest) / 2 - 28,
                 )}px`,
             );
         size();
         centre();
-        const ro = new ResizeObserver(size);
+        const ro = new ResizeObserver(() => {
+            size();
+            centre();
+        });
         ro.observe(el);
         const onResize = () => {
+            tallest = 0;
+            el.style.minHeight = "";
             size();
             centre();
         };

@@ -280,7 +280,7 @@ export function ProjectShowcase({
                         "--pin": "15svh",
                     } as CSSProperties
                 }
-                className="[@media(max-width:767px)_and_(min-height:640px)]:h-[calc(var(--body-h)+var(--steps)*60svh)] md:h-[calc(var(--body-h)+var(--steps)*40svh)]"
+                className="[overflow-anchor:none] [@media(max-width:767px)_and_(min-height:640px)]:h-[calc(var(--body-h)+var(--steps)*60svh)] md:h-[calc(var(--body-h)+var(--steps)*40svh)]"
             >
                 <div
                     ref={pinned}
