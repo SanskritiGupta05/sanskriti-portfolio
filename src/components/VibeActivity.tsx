@@ -19,14 +19,16 @@ const CLUSTERS = [
     { start: 37, end: 47 },
 ];
 const ACCENTS = ["#e0533f", "#7a5cf0", "#e29a1f"];
-const ALPHA = ["00", "40", "73", "b3", "ff"];
-const BEVEL = "shadow-[inset_1px_1px_0_rgba(255,255,255,0.4),inset_-1px_-1px_0_rgba(0,0,0,0.14)]";
-const BEVEL_SOFT =
-    "shadow-[inset_1px_1px_0_rgba(255,255,255,0.35),inset_-1px_-1px_0_rgba(120,40,20,0.1)]";
+const FILL = ["00", "38", "66", "a6", "ff"];
+const EDGE = ["00", "7a", "a6", "d9", "ff"];
+const HIGHLIGHT =
+    "shadow-[inset_1px_1px_0_rgba(255,255,255,0.5)] md:shadow-[inset_2px_2px_0_rgba(255,255,255,0.45)]";
+const BASE = `border md:border-2 ${HIGHLIGHT}`;
 const NEUTRAL = [
-    "bg-black/[0.05] dark:bg-white/[0.07]",
-    "bg-[#f8dfd6] dark:bg-[#4a2a24]",
-    "bg-[#efb9a8] dark:bg-[#7a3a2c]",
+    "border-[#dcdce1] bg-[#f1f1f3] dark:border-[#2b2f36] dark:bg-[#1f2329]",
+    "border-[#f0b9a8] bg-[#fbe3da] dark:border-[#6b3a2e] dark:bg-[#4a2a24]",
+    "border-[#e2937d] bg-[#f5c4b2] dark:border-[#a04a38] dark:bg-[#7a3a2c]",
+    "border-[#c8553b] bg-[#e8957c] dark:border-[#d9694f] dark:bg-[#b0503a]",
 ];
 
 function seeded(seed: number) {
@@ -96,7 +98,7 @@ export function VibeActivity({
                 <div className="relative">
                     <div
                         aria-hidden="true"
-                        className="grid aspect-[52/7] w-full grid-flow-col gap-[2px] md:gap-[3px]"
+                        className="grid aspect-[52/7] w-full grid-flow-col gap-[2px]"
                         style={{
                             gridTemplateColumns: `repeat(${COLUMNS}, minmax(0, 1fr))`,
                             gridTemplateRows: `repeat(${ROWS}, minmax(0, 1fr))`,
@@ -108,11 +110,15 @@ export function VibeActivity({
                             return (
                                 <span
                                     key={i}
-                                    className={`block transition-[background-color,opacity] duration-300 ease-[steps(4,end)] motion-reduce:transition-none ${lit ? BEVEL : NEUTRAL[Math.min(cell.level, 2)]} ${cell.level > 0 && !lit ? BEVEL_SOFT : ""} ${accentCell && !lit ? "opacity-70" : ""}`}
+                                    className={`block transition-[background-color,border-color,opacity] duration-300 ease-[steps(4,end)] motion-reduce:transition-none ${BASE} ${lit ? "" : NEUTRAL[Math.min(cell.level, 3)]} ${accentCell && !lit ? "opacity-80" : ""}`}
                                     style={
                                         lit
                                             ? {
-                                                  backgroundColor: `${accent}${ALPHA[cell.level]}`,
+                                                  backgroundColor: `${accent}${FILL[cell.level]}`,
+                                                  borderColor:
+                                                      cell.level === 4
+                                                          ? `color-mix(in srgb, ${accent}, #000 28%)`
+                                                          : `${accent}${EDGE[cell.level]}`,
                                                   transitionDelay: reduce
                                                       ? "0ms"
                                                       : `${cell.delay % 120}ms`,
