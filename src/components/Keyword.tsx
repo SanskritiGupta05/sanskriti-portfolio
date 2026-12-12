@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const TILE =
     "grid size-10 place-items-center rounded-[10px] shadow-[0_8px_18px_-8px_rgba(40,20,10,0.55),inset_0_0_0_1px_rgba(255,255,255,0.08)] [-webkit-text-stroke:0] [text-shadow:none]";
@@ -255,17 +255,92 @@ export const TOOLS = {
 } as const;
 export type Tool = keyof typeof TOOLS;
 
-export function Keyword({ children, tools = [] }: { children: React.ReactNode; tools?: Tool[] }) {
+const GAP = 46;
+const EDGE = 8;
+const HINT_START = 3000;
+const HINT_STEP = 2000;
+const HINT_SHOW = 1700;
+
+let hintsStopped = false;
+
+export function Keyword({
+    children,
+    tools = [],
+    hint,
+}: {
+    children: React.ReactNode;
+    tools?: Tool[];
+    hint?: number;
+}) {
     const [open, setOpen] = useState(false);
+    const [shift, setShift] = useState(0);
+    const root = useRef<HTMLSpanElement>(null);
+    const pointer = useRef("mouse");
     const mid = (tools.length - 1) / 2;
+
+    useEffect(() => {
+        if (hint === undefined || !tools.length) return;
+        if (!window.matchMedia("(hover: none)").matches) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const on = window.setTimeout(
+            () => {
+                if (!hintsStopped) setOpen(true);
+            },
+            HINT_START + hint * HINT_STEP,
+        );
+        const off = window.setTimeout(
+            () => {
+                if (!hintsStopped) setOpen(false);
+            },
+            HINT_START + hint * HINT_STEP + HINT_SHOW,
+        );
+        return () => {
+            window.clearTimeout(on);
+            window.clearTimeout(off);
+        };
+    }, [hint, tools.length]);
+
+    useEffect(() => {
+        if (!open || !root.current) return;
+        const box = root.current.getBoundingClientRect();
+        const centre = box.left + box.width / 2;
+        const half = mid * GAP + 20 + EDGE;
+        const room = window.innerWidth;
+        if (centre - half < EDGE) setShift(EDGE - (centre - half));
+        else if (centre + half > room - EDGE) setShift(room - EDGE - (centre + half));
+        else setShift(0);
+    }, [open, mid]);
+
+    useEffect(() => {
+        if (!open) return;
+        const away = (e: PointerEvent) => {
+            if (root.current && !root.current.contains(e.target as Node)) setOpen(false);
+        };
+        document.addEventListener("pointerdown", away);
+        return () => document.removeEventListener("pointerdown", away);
+    }, [open]);
+
     return (
         <span
-            className="relative inline-block"
-            onPointerEnter={() => setOpen(true)}
-            onPointerLeave={() => setOpen(false)}
-            onFocus={() => setOpen(true)}
+            ref={root}
+            className="relative inline-block touch-manipulation [-webkit-tap-highlight-color:transparent]"
+            onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
+            onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
+            onPointerDown={(e) => {
+                pointer.current = e.pointerType;
+                hintsStopped = true;
+            }}
+            onFocus={(e) => e.currentTarget.matches(":focus-visible") && setOpen(true)}
             onBlur={() => setOpen(false)}
-            onClick={() => setOpen((o) => !o)}
+            onClick={() => pointer.current !== "mouse" && setOpen((o) => !o)}
+            onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setOpen((o) => !o);
+                }
+            }}
+            role={tools.length ? "button" : undefined}
+            aria-expanded={tools.length ? open : undefined}
             tabIndex={tools.length ? 0 : undefined}
             aria-label={
                 tools.length
@@ -290,17 +365,17 @@ export function Keyword({ children, tools = [] }: { children: React.ReactNode; t
                                 aria-hidden="true"
                                 title={TOOLS[t].name}
                                 className="pointer-events-none absolute bottom-full left-1/2 z-20 -ml-5"
-                                initial={{ opacity: 0, x: 0, y: 14, scale: 0.8, rotate: 0 }}
+                                initial={{ opacity: 0, x: shift, y: 14, scale: 0.8, rotate: 0 }}
                                 animate={{
                                     opacity: 1,
-                                    x: d * 46,
+                                    x: d * GAP + shift,
                                     y: -10 - (mid - Math.abs(d)) * 6,
                                     scale: 1,
                                     rotate: d * 10,
                                 }}
                                 exit={{
                                     opacity: 0,
-                                    x: d * 14,
+                                    x: d * 14 + shift,
                                     y: 10,
                                     scale: 0.9,
                                     rotate: 0,
@@ -311,7 +386,7 @@ export function Keyword({ children, tools = [] }: { children: React.ReactNode; t
                                     stiffness: 420,
                                     damping: 20,
                                     mass: 0.7,
-                                    delay: (i - 0) * 0.04,
+                                    delay: i * 0.04,
                                 }}
                             >
                                 {TOOLS[t].icon}
