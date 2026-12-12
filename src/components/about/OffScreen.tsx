@@ -122,8 +122,8 @@ export function OffScreen() {
                         alt="Two small acrylic canvases: a cat in a lion mane and a crocodile hugging a Diet Coke"
                         tilt={-4}
                         at={1.8}
-                        desk={[376, 408, 170]}
-                        phone={[244, 470, 96]}
+                        desk={[336, 396, 250]}
+                        phone={[222, 462, 126]}
                     />
                     <Stick
                         name="butterfly"

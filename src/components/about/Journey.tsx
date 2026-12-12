@@ -10,7 +10,6 @@ import devfestGroup from "../../../public/assets/about/devfest-group.jpg";
 import devfestScreen from "../../../public/assets/about/devfest-screen.jpg";
 import devfestSelfie from "../../../public/assets/about/devfest-selfie.jpg";
 import gdscLead from "../../../public/assets/about/gdsc-open-source-lead.jpg";
-import keploySwag from "../../../public/assets/about/keploy-swag.jpg";
 import majorProject from "../../../public/assets/about/major-project.jpg";
 import wisteria from "../../../public/assets/about/painting-wisteria.jpg";
 import swans from "../../../public/assets/about/pastel-swans.jpg";
@@ -24,19 +23,14 @@ import talkApis from "../../../public/assets/about/talk-apis.webp";
 import talkRoles from "../../../public/assets/about/talk-design-roles.jpg";
 import tweetCss from "../../../public/assets/about/tweet-css-notes.png";
 import tweetHacktoberfest from "../../../public/assets/about/tweet-hacktoberfest.png";
-import builderFridays from "../../../public/assets/cases/dualite/builder-fridays-banner.webp";
-import podcast from "../../../public/assets/cases/dualite/podcast-developer.webp";
 import gfgColor from "../../../public/assets/cases/gfg/banner-color-theory.webp";
 import gfgNetflix from "../../../public/assets/cases/gfg/banner-netflix.webp";
 import gfgVisual from "../../../public/assets/cases/gfg/banner-visual-design.webp";
 import gfgCake from "../../../public/assets/cases/gfg/office-farewell-cake.webp";
 import gfgLogoWall from "../../../public/assets/cases/gfg/office-logo-wall.webp";
 import gfgSelfie from "../../../public/assets/cases/gfg/office-selfie.webp";
-import keployCards from "../../../public/assets/cases/keploy/card-illustrations.webp";
-import keployGraphic from "../../../public/assets/cases/keploy/graphic-2.webp";
 import logoAppx from "../../../public/assets/work/logos/appx-mark.webp";
 import logoDreamlaunch from "../../../public/assets/work/logos/dreamlaunch.webp";
-import logoDualite from "../../../public/assets/work/logos/dualite-mark.webp";
 import logoGfg from "../../../public/assets/work/logos/gfg.webp";
 import logoKeploy from "../../../public/assets/work/logos/keploy-mark.webp";
 import { Computer } from "./Computer";
@@ -45,7 +39,7 @@ import { Mark, Slip } from "./mark";
 import { Pixel, Sticker, type StickerProps } from "./pixel";
 import { Card, Cue, Film, Line, Note, Say, Scene, Snap } from "./scrap";
 
-export const HOLDS = { dad: 2.8, art: 5.6, cards: 6.2, film: 5.1, work: 5.8, build: DREAM };
+export const HOLDS = { dad: 2.8, art: 5.6, cards: 6.2, film: 5.1, work: 3.8, build: DREAM };
 
 const workStops: {
     role: string;
@@ -67,13 +61,6 @@ const workStops: {
         logo: logoKeploy,
         when: "Freelance",
         href: "/work/keploy",
-    },
-    {
-        role: "Freelance designer",
-        place: "Dualite",
-        logo: logoDualite,
-        when: "Freelance",
-        href: "/work/dualite",
     },
     {
         role: "Product designer",
@@ -450,17 +437,12 @@ export function Journey() {
                                     sub={
                                         <>
                                             First as an{" "}
-                                            <Mark at={0.1}>intern at GeeksforGeeks</Mark>, then
-                                            freelancing for{" "}
-                                            <Mark at={0.22} kind="pink">
-                                                founders in Bangalore
-                                            </Mark>{" "}
-                                            as a visual and product designer, then at a{" "}
-                                            <Mark at={0.34} kind="green">
+                                            <Mark at={0.1}>intern at GeeksforGeeks</Mark>, then at a{" "}
+                                            <Mark at={0.25} kind="green">
                                                 design studio
                                             </Mark>
                                             , and now at{" "}
-                                            <Mark at={0.45} kind="blue">
+                                            <Mark at={0.4} kind="blue">
                                                 AppX, a YC-backed company
                                             </Mark>
                                             .
@@ -478,25 +460,11 @@ export function Journey() {
                         </Say>
                         <Say
                             at={2}
-                            title="Keploy"
-                            sub="Freelance designer. I revamped the VS Code extension UI, improved the sign-up flow, and drew illustrations for the website and docs."
-                        >
-                            <Visit href="/work/keploy" name="Keploy" />
-                        </Say>
-                        <Say
-                            at={3}
-                            title="Dualite"
-                            sub="Freelance designer. I made launch creatives, podcast covers and video thumbnails for the marketing team."
-                        >
-                            <Visit href="/work/dualite" name="Dualite" />
-                        </Say>
-                        <Say
-                            at={4}
                             title="Then a design studio, and now AppX"
                             sub="I was a product designer at DreamLaunch. Today I design products at AppX (YC'21)."
                         />
-                        <Line at={5}>
-                            <Note at={5} title="All of it, in order.">
+                        <Line at={3}>
+                            <Note at={3} title="All of it, in order.">
                                 <Visit href="/#work" name="all my work" />
                             </Note>
                             <div aria-hidden="true" className="stickers">
@@ -572,56 +540,6 @@ export function Journey() {
                     out={1.9}
                 />
                 <Snap
-                    src={keployCards}
-                    alt="Sanskriti's illustrations for Keploy's API, unit and integration testing cards"
-                    x={0}
-                    y={0}
-                    w={420}
-                    tilt={-1.5}
-                    at={2}
-                    out={2.9}
-                />
-                <Snap
-                    src={keployGraphic}
-                    alt="Sanskriti's Keploy graphic showing floating dashboard panels"
-                    x={170}
-                    y={270}
-                    w={345}
-                    tilt={2}
-                    at={2}
-                    out={2.9}
-                />
-                <Snap
-                    src={keploySwag}
-                    alt="A black Keploy T-shirt and Keploy rabbit stickers next to a laptop"
-                    x={0}
-                    y={318}
-                    w={150}
-                    tilt={-3}
-                    at={2}
-                    out={2.9}
-                />
-                <Snap
-                    src={podcast}
-                    alt="Sanskriti's Design to Dev podcast cover: changing definition of a developer"
-                    x={0}
-                    y={10}
-                    w={250}
-                    tilt={-2}
-                    at={3}
-                    out={3.9}
-                />
-                <Snap
-                    src={builderFridays}
-                    alt="Sanskriti's pixel-art Builder Fridays episode 3 banner for Dualite"
-                    x={190}
-                    y={270}
-                    w={325}
-                    tilt={2}
-                    at={3}
-                    out={3.9}
-                />
-                <Snap
                     src={siteDreamlaunch}
                     alt="The DreamLaunch landing page: AI-native design and development partner for startups and SMEs"
                     caption="DreamLaunch"
@@ -629,8 +547,8 @@ export function Journey() {
                     y={0}
                     w={360}
                     tilt={-1.5}
-                    at={4}
-                    out={4.9}
+                    at={2}
+                    out={2.9}
                 />
                 <Snap
                     src={siteAppx}
@@ -640,10 +558,10 @@ export function Journey() {
                     y={268}
                     w={360}
                     tilt={1.5}
-                    at={4.15}
-                    out={4.9}
+                    at={2.15}
+                    out={2.9}
                 />
-                <Cue at={5} x={30} y={60} w={460}>
+                <Cue at={3} x={30} y={60} w={460}>
                     <svg
                         aria-hidden="true"
                         viewBox="0 0 20 52"
