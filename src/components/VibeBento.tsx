@@ -14,7 +14,8 @@ const figtree = Figtree({ subsets: ["latin"], variable: "--font-read", display: 
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 const DOTS = ["#e0533f", "#6a8cff", "#f2a83b"];
-const GLASS = "border-2 border-dotted border-black/15 bg-bg dark:border-white/20";
+const GLASS =
+    "rounded-[22px] bg-bg shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)] ring-1 ring-line";
 
 export function VibeBento({
     projects,
@@ -34,7 +35,7 @@ export function VibeBento({
     const body = (
         <div className="grid gap-4 md:grid-cols-[236px_minmax(0,1fr)_224px] md:gap-5">
             <div className={`p-1.5 max-md:order-1 md:col-start-2 md:row-start-1 ${GLASS}`}>
-                <div className="relative h-full min-h-[360px] overflow-hidden bg-[#141318] md:min-h-[420px]">
+                <div className="relative h-full min-h-[360px] overflow-hidden rounded-2xl bg-[#141318] md:min-h-[420px]">
                     <AnimatePresence initial={false}>
                         <motion.div
                             key={p.slug}
@@ -72,7 +73,7 @@ export function VibeBento({
                     </AnimatePresence>
                     <span
                         aria-hidden="true"
-                        className="absolute top-4 left-4 bg-black/55 px-2.5 py-1 font-mono text-[11px] text-white/85"
+                        className="absolute top-4 left-4 rounded-md bg-black/55 px-2.5 py-1 font-mono text-[11px] text-white/85"
                     >
                         {"// vibe-coded"}
                     </span>
@@ -90,7 +91,7 @@ export function VibeBento({
                     <AnimatePresence initial={false}>
                         <motion.span
                             key={p.slug}
-                            className="absolute inset-2 block overflow-hidden"
+                            className="absolute inset-2 block overflow-hidden rounded-2xl"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
@@ -117,7 +118,7 @@ export function VibeBento({
                                     <span className="grid w-4 shrink-0 place-items-center">
                                         {on && <PixelArrow className="block size-4" />}
                                     </span>
-                                    <span className="relative size-11 shrink-0 overflow-hidden bg-[#141318]">
+                                    <span className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-[#141318]">
                                         <Image
                                             src={project.img}
                                             alt=""
