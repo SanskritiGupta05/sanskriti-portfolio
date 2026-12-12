@@ -134,7 +134,28 @@ export function ProjectShowcase({
     const hold = useRef<number | null>(null);
     const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
 
+    const pinned = useRef<HTMLDivElement>(null);
+
     const wide = () => window.matchMedia("(min-width: 768px)").matches;
+
+    useEffect(() => {
+        const el = pinned.current;
+        const box = track.current;
+        if (!scroll || !el || !box) return;
+        const fit = () => {
+            const h = el.offsetHeight;
+            box.style.setProperty("--body-h", `${h}px`);
+            box.style.setProperty("--pin", `${Math.max(24, (window.innerHeight - h) / 2)}px`);
+        };
+        fit();
+        const ro = new ResizeObserver(fit);
+        ro.observe(el);
+        window.addEventListener("resize", fit);
+        return () => {
+            ro.disconnect();
+            window.removeEventListener("resize", fit);
+        };
+    }, [scroll]);
 
     useMotionValueEvent(scrollYProgress, "change", (v) => {
         if (!scroll || !wide()) return;
@@ -299,10 +320,18 @@ export function ProjectShowcase({
     return (
         <div
             ref={track}
-            style={{ "--steps": PROJECTS.length } as CSSProperties}
-            className={`md:h-[calc(100svh+var(--steps)*40svh)] ${className}`}
+            style={
+                {
+                    "--steps": PROJECTS.length,
+                    "--body-h": "520px",
+                    "--pin": "15svh",
+                } as CSSProperties
+            }
+            className={`md:h-[calc(var(--body-h)+var(--steps)*40svh)] ${className}`}
         >
-            <div className="md:sticky md:top-0 md:flex md:h-svh md:items-center">{body}</div>
+            <div ref={pinned} className="md:sticky md:top-[var(--pin)]">
+                {body}
+            </div>
         </div>
     );
 }
