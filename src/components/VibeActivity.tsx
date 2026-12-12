@@ -3,7 +3,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { type CSSProperties, type KeyboardEvent, type ReactNode, useState } from "react";
 
-import { Pixel, type PixelName } from "./about/pixel";
 import { ToolIcons } from "./Tools";
 import { useScrollSelect } from "./useScrollSelect";
 import type { VibeProject } from "./VibeCard";
@@ -21,16 +20,14 @@ const CLUSTERS = [
 ];
 const ACCENTS = ["#e0533f", "#7a5cf0", "#e29a1f"];
 const ALPHA = ["00", "40", "73", "b3", "ff"];
+const BEVEL = "shadow-[inset_1px_1px_0_rgba(255,255,255,0.4),inset_-1px_-1px_0_rgba(0,0,0,0.14)]";
+const BEVEL_SOFT =
+    "shadow-[inset_1px_1px_0_rgba(255,255,255,0.35),inset_-1px_-1px_0_rgba(120,40,20,0.1)]";
 const NEUTRAL = [
     "bg-black/[0.05] dark:bg-white/[0.07]",
     "bg-[#f8dfd6] dark:bg-[#4a2a24]",
     "bg-[#efb9a8] dark:bg-[#7a3a2c]",
 ];
-const ICONS: Record<string, PixelName> = {
-    "spider-verse": "mouse",
-    "ux-laws": "book",
-    "little-lights": "sparkle",
-};
 
 function seeded(seed: number) {
     let value = seed;
@@ -96,72 +93,50 @@ export function VibeActivity({
                 Showing {p.name}, project {active + 1} of {count}
             </p>
             <div className="[container-type:inline-size]">
-                <div
-                    aria-hidden="true"
-                    className="grid aspect-[52/7] w-full grid-flow-col gap-[2px] md:gap-[3px]"
-                    style={{
-                        gridTemplateColumns: `repeat(${COLUMNS}, minmax(0, 1fr))`,
-                        gridTemplateRows: `repeat(${ROWS}, minmax(0, 1fr))`,
-                    }}
-                >
-                    {CELLS.map((cell, i) => {
-                        const lit = cell.cluster === active && cell.cluster >= 0;
-                        const accentCell = cell.cluster >= 0 && cell.level > 0;
-                        return (
-                            <span
-                                key={i}
-                                className={`block rounded-[2px] transition-[background-color,opacity] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${lit ? "" : NEUTRAL[Math.min(cell.level, 2)]} ${accentCell && !lit ? "opacity-70" : ""}`}
-                                style={
-                                    lit
-                                        ? {
-                                              backgroundColor: `${accent}${ALPHA[cell.level]}`,
-                                              transitionDelay: reduce
-                                                  ? "0ms"
-                                                  : `${cell.delay % 120}ms`,
-                                          }
-                                        : undefined
-                                }
-                            />
-                        );
-                    })}
-                </div>
-                <div className="relative mt-2 h-[76px]">
-                    {projects.map((project, i) => {
-                        const cluster = CLUSTERS[i];
-                        const center = ((cluster.start + cluster.end + 1) / 2 / COLUMNS) * 100;
-                        const on = i === active;
-                        return (
-                            <button
-                                key={project.slug}
-                                type="button"
-                                aria-pressed={on}
-                                onClick={() => choose(i)}
-                                className="absolute top-0 flex w-[30cqw] -translate-x-1/2 flex-col items-center gap-1.5 px-1 pt-3 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:w-[22cqw]"
-                                style={{ left: `${center}%` }}
-                            >
-                                {on && (
-                                    <motion.span
-                                        layoutId="vibe-playhead"
-                                        aria-hidden="true"
-                                        transition={
-                                            reduce ? { duration: 0 } : { duration: 0.3, ease: EASE }
-                                        }
-                                        className="absolute bottom-full left-1/2 h-[calc(100cqw*7/52+8px)] w-0.5 -translate-x-1/2 rounded-full"
-                                        style={{ backgroundColor: accent }}
-                                    />
-                                )}
-                                <Pixel
-                                    name={ICONS[project.slug] ?? "sparkle"}
-                                    className={`block size-6 shrink-0 transition-opacity duration-200 ${on ? "" : "opacity-55"}`}
-                                />
+                <div className="relative">
+                    <div
+                        aria-hidden="true"
+                        className="grid aspect-[52/7] w-full grid-flow-col gap-[2px] md:gap-[3px]"
+                        style={{
+                            gridTemplateColumns: `repeat(${COLUMNS}, minmax(0, 1fr))`,
+                            gridTemplateRows: `repeat(${ROWS}, minmax(0, 1fr))`,
+                        }}
+                    >
+                        {CELLS.map((cell, i) => {
+                            const lit = cell.cluster === active && cell.cluster >= 0;
+                            const accentCell = cell.cluster >= 0 && cell.level > 0;
+                            return (
                                 <span
-                                    className={`font-serif text-[14px] leading-tight transition-colors duration-200 md:text-[17px] ${on ? "text-head" : "text-[#625c54] dark:text-[#b6b3ad]"}`}
-                                >
-                                    {project.name}
-                                </span>
-                            </button>
-                        );
-                    })}
+                                    key={i}
+                                    className={`block transition-[background-color,opacity] duration-300 ease-[steps(4,end)] motion-reduce:transition-none ${lit ? BEVEL : NEUTRAL[Math.min(cell.level, 2)]} ${cell.level > 0 && !lit ? BEVEL_SOFT : ""} ${accentCell && !lit ? "opacity-70" : ""}`}
+                                    style={
+                                        lit
+                                            ? {
+                                                  backgroundColor: `${accent}${ALPHA[cell.level]}`,
+                                                  transitionDelay: reduce
+                                                      ? "0ms"
+                                                      : `${cell.delay % 120}ms`,
+                                              }
+                                            : undefined
+                                    }
+                                />
+                            );
+                        })}
+                    </div>
+                    {projects.map((project, i) => (
+                        <button
+                            key={project.slug}
+                            type="button"
+                            aria-label={project.name}
+                            aria-pressed={i === active}
+                            onClick={() => choose(i)}
+                            className="absolute inset-y-0 -mx-0.5 rounded-md px-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-black/[0.04] dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.06]"
+                            style={{
+                                left: `${(CLUSTERS[i].start / COLUMNS) * 100}%`,
+                                width: `${((CLUSTERS[i].end - CLUSTERS[i].start + 1) / COLUMNS) * 100}%`,
+                            }}
+                        />
+                    ))}
                 </div>
             </div>
 
@@ -170,7 +145,7 @@ export function VibeActivity({
                 initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.28, ease: EASE }}
-                className="grid items-center gap-6 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-10"
+                className="grid items-center gap-6 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-8"
             >
                 <div className={FRAME}>
                     <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface">
