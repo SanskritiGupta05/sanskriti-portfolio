@@ -10,25 +10,23 @@ import { ctaText, figtree, FRAME, linkProps, READ, SUBTLE } from "./vibeShared";
 import { Shot } from "./VibeShot";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
-const COLUMNS = 52;
+const COLUMNS = 41;
 const ROWS = 7;
 const WIDE = "(min-width: 1024px) and (min-height: 700px)";
 const CLUSTERS = [
-    { start: 5, end: 15 },
-    { start: 21, end: 31 },
-    { start: 37, end: 47 },
+    { start: 4, end: 12 },
+    { start: 16, end: 24 },
+    { start: 29, end: 37 },
 ];
 const ACCENTS = ["#e0533f", "#7a5cf0", "#e29a1f"];
-const FILL = ["00", "38", "66", "a6", "ff"];
-const EDGE = ["00", "7a", "a6", "d9", "ff"];
-const HIGHLIGHT =
-    "shadow-[inset_1px_1px_0_rgba(255,255,255,0.5)] md:shadow-[inset_2px_2px_0_rgba(255,255,255,0.45)]";
-const BASE = `border md:border-2 ${HIGHLIGHT}`;
+const FILL = ["00", "30", "5c", "96", "e0"];
+const EDGE = ["00", "58", "8c", "c4", "ff"];
+const BASE = "aspect-square border md:border-2 shadow-[inset_1px_1px_0_rgba(255,255,255,0.6)]";
 const NEUTRAL = [
-    "border-[#dcdce1] bg-[#f1f1f3] dark:border-[#2b2f36] dark:bg-[#1f2329]",
-    "border-[#f0b9a8] bg-[#fbe3da] dark:border-[#6b3a2e] dark:bg-[#4a2a24]",
-    "border-[#e2937d] bg-[#f5c4b2] dark:border-[#a04a38] dark:bg-[#7a3a2c]",
-    "border-[#c8553b] bg-[#e8957c] dark:border-[#d9694f] dark:bg-[#b0503a]",
+    "border-[#e3e3e8] bg-[#f4f4f6] dark:border-[#2b2f36] dark:bg-[#1f2329]",
+    "border-[#f6d3c7] bg-[#fdeee8] dark:border-[#5a342b] dark:bg-[#3a2420]",
+    "border-[#eeb09c] bg-[#f9d6c8] dark:border-[#8a4434] dark:bg-[#5e3027]",
+    "border-[#dd8068] bg-[#f0ae98] dark:border-[#c05f47] dark:bg-[#8f4535]",
 ];
 
 function seeded(seed: number) {
@@ -98,26 +96,25 @@ export function VibeActivity({
                 <div className="relative">
                     <div
                         aria-hidden="true"
-                        className="grid aspect-[52/7] w-full grid-flow-col gap-[2px]"
+                        className="grid w-full grid-flow-col gap-[2px] md:gap-1"
                         style={{
                             gridTemplateColumns: `repeat(${COLUMNS}, minmax(0, 1fr))`,
-                            gridTemplateRows: `repeat(${ROWS}, minmax(0, 1fr))`,
+                            gridTemplateRows: `repeat(${ROWS}, auto)`,
                         }}
                     >
                         {CELLS.map((cell, i) => {
                             const lit = cell.cluster === active && cell.cluster >= 0;
-                            const accentCell = cell.cluster >= 0 && cell.level > 0;
                             return (
                                 <span
                                     key={i}
-                                    className={`block transition-[background-color,border-color,opacity] duration-300 ease-[steps(4,end)] motion-reduce:transition-none ${BASE} ${lit ? "" : NEUTRAL[Math.min(cell.level, 3)]} ${accentCell && !lit ? "opacity-80" : ""}`}
+                                    className={`block transition-[background-color,border-color,opacity] duration-300 ease-[steps(4,end)] motion-reduce:transition-none ${BASE} ${lit ? "" : NEUTRAL[Math.min(cell.level, 3)]}`}
                                     style={
                                         lit
                                             ? {
                                                   backgroundColor: `${accent}${FILL[cell.level]}`,
                                                   borderColor:
                                                       cell.level === 4
-                                                          ? `color-mix(in srgb, ${accent}, #000 28%)`
+                                                          ? `color-mix(in srgb, ${accent}, #000 12%)`
                                                           : `${accent}${EDGE[cell.level]}`,
                                                   transitionDelay: reduce
                                                       ? "0ms"
