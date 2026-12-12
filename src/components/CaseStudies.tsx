@@ -7,7 +7,7 @@ import { EightThumb } from "@/components/casestudy/EightThumb";
 import { LuckyCat } from "./LuckyCat";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
 
-const PROJECTS: {
+export const PROJECTS: {
     name: string;
     line: string;
     label: string;
@@ -129,7 +129,7 @@ export function CaseStudies() {
     );
 }
 
-function WithYC({ name }: { name: string }) {
+export function WithYC({ name }: { name: string }) {
     const [before, after] = name.split("YC");
     return (
         <span className="whitespace-nowrap">
@@ -149,7 +149,7 @@ function WithYC({ name }: { name: string }) {
     );
 }
 
-function Logo({ name }: { name: "bounce" | "appx" | "eight" }) {
+export function Logo({ name }: { name: "bounce" | "appx" | "eight" }) {
     if (name === "bounce")
         return (
             <Image
