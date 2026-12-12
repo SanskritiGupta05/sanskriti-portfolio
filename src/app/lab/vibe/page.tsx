@@ -3,14 +3,43 @@ import type { Metadata } from "next";
 import { PROJECTS } from "@/components/VibeProjects";
 import { VibeTerminal } from "@/components/VibeTerminal";
 
+import { EditorDemo, InspectorDemo, InstallDemo } from "./Alternatives";
+
 export const metadata: Metadata = {
-    title: "Vibe-coded projects · terminal",
+    title: "Vibe-coded projects · directions",
     robots: { index: false },
 };
 
+const OPTIONS = [
+    {
+        letter: "A",
+        title: "Terminal",
+        note: "Projects are files you open. The command types, builds and prints the details, while a preview window pixel-builds.",
+        node: <VibeTerminal projects={PROJECTS} />,
+    },
+    {
+        letter: "B",
+        title: "Code editor",
+        note: "Each project is a file in the explorer. Its details show as code, with a preview pane and a status bar.",
+        node: <EditorDemo projects={PROJECTS} />,
+    },
+    {
+        letter: "C",
+        title: "App install",
+        note: "The three projects install one after another with progress bars, then become launchable app tiles.",
+        node: <InstallDemo projects={PROJECTS} />,
+    },
+    {
+        letter: "D",
+        title: "Dev-tools inspector",
+        note: "An Elements tree next to the rendered card. Hover a line to light up that part of the card with its real size.",
+        node: <InspectorDemo projects={PROJECTS} />,
+    },
+];
+
 export default function VibeLab() {
     return (
-        <main className="mx-auto grid w-full max-w-[874px] gap-10 px-6 py-16">
+        <main className="mx-auto grid w-full max-w-[874px] grid-cols-1 gap-24 px-6 py-16">
             <div className="grid gap-4">
                 <span className="label">Vibe-coded projects</span>
                 <h1 className="font-serif text-h2m text-head italic md:text-h2">
@@ -21,7 +50,16 @@ export default function VibeLab() {
                     + AI.
                 </p>
             </div>
-            <VibeTerminal projects={PROJECTS} />
+            {OPTIONS.map((o) => (
+                <section key={o.letter} className="grid grid-cols-1 gap-8">
+                    <div className="grid gap-1.5 border-b border-dashed border-black/10 pb-5 dark:border-white/10">
+                        <span className="label">Option {o.letter}</span>
+                        <p className="font-serif text-[22px] leading-tight text-head">{o.title}</p>
+                        <p className="text-[15px] text-muted-foreground">{o.note}</p>
+                    </div>
+                    {o.node}
+                </section>
+            ))}
         </main>
     );
 }

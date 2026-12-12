@@ -16,6 +16,7 @@ import { shapes } from "@/components/about/pixel";
 import { AppxThumb } from "@/components/casestudy/AppxThumb";
 import { BounceThumb } from "@/components/casestudy/BounceThumb";
 import { EightThumb } from "@/components/casestudy/EightThumb";
+import { SakuraButtonLink } from "@/components/ui/sakura-button";
 
 export const PROJECTS: {
     name: string;
@@ -276,18 +277,19 @@ export function ProjectShowcase({
                                             >
                                                 {p.line}
                                             </p>
-                                            <div className="flex items-center justify-between gap-3">
-                                                <span className="label">{p.label}</span>
-                                                {p.href ? (
-                                                    <a
+                                            <span className="label">{p.label}</span>
+                                            {p.href ? (
+                                                <div className="pt-1">
+                                                    <SakuraButtonLink
                                                         href={p.href}
-                                                        className="label inline-flex items-center gap-1.5 rounded-sm !text-[#c8553b] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                                                        tone="lacquer"
+                                                        arrow="up-right"
+                                                        finish="raised"
                                                     >
-                                                        Read case study{" "}
-                                                        <span aria-hidden="true">↗</span>
-                                                    </a>
-                                                ) : null}
-                                            </div>
+                                                        Read case study
+                                                    </SakuraButtonLink>
+                                                </div>
+                                            ) : null}
                                             <div className="rounded-[18px] bg-bg p-1.5 shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)] ring-1 ring-line md:hidden">
                                                 <div className="overflow-hidden rounded-xl">
                                                     {open && <Thumb logo={p.logo} sizes="100vw" />}

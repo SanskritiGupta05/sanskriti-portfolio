@@ -5,6 +5,7 @@ import Image from "next/image";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 
 import { TOOLS } from "./Tools";
+import { SakuraButtonLink } from "./ui/sakura-button";
 import { drawPixels, type VibeProject } from "./VibeCard";
 
 type Stage = "idle" | "typing" | "building" | "done";
@@ -46,13 +47,13 @@ function Cursor() {
 function Line({ order, children }: { order: number; children: React.ReactNode }) {
     const reduce = useReducedMotion();
     return (
-        <motion.p
+        <motion.div
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, ease: EASE, delay: order * 0.07 }}
         >
             {children}
-        </motion.p>
+        </motion.div>
     );
 }
 
@@ -229,13 +230,20 @@ export function VibeTerminal({ projects }: { projects: VibeProject[] }) {
                                 </span>
                             </Line>
                             <Line order={3}>
-                                <a
-                                    href={p.href}
-                                    {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                                    className={`inline-block rounded-sm underline decoration-[#7ee787]/50 underline-offset-4 transition-[scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6e04b] active:scale-[0.97] motion-reduce:active:scale-100 ${GREEN}`}
-                                >
-                                    → open {p.slug} ↗
-                                </a>
+                                <div className="pt-2">
+                                    <SakuraButtonLink
+                                        href={p.href}
+                                        {...(external
+                                            ? { target: "_blank", rel: "noreferrer" }
+                                            : {})}
+                                        tone="lacquer"
+                                        arrow="up-right"
+                                        finish="raised"
+                                        className="whitespace-nowrap"
+                                    >
+                                        {external ? "Open project" : "View case study"}
+                                    </SakuraButtonLink>
+                                </div>
                             </Line>
                         </div>
                     )}
