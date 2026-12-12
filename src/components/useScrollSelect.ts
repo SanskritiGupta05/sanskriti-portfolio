@@ -64,9 +64,12 @@ export function useScrollSelect(
         const centre = () =>
             box.style.setProperty(
                 "--pin",
-                `${Math.max(
-                    window.matchMedia("(max-width: 767px)").matches ? 16 : 72,
-                    (window.innerHeight - tallest) / 2 - 28,
+                `${Math.min(
+                    Math.max(
+                        window.matchMedia("(max-width: 767px)").matches ? 16 : 72,
+                        (window.innerHeight - tallest) / 2 - 28,
+                    ),
+                    window.innerHeight - tallest - 16,
                 )}px`,
             );
         size();

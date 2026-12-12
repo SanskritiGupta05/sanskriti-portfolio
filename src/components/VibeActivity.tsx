@@ -25,7 +25,7 @@ import { Shot } from "./VibeShot";
 const EASE = [0.23, 1, 0.32, 1] as const;
 const COLUMNS = 58;
 const ROWS = 7;
-const WIDE = "(max-width: 767px), (min-width: 1024px) and (min-height: 660px)";
+const WIDE = "all";
 const CLUSTERS = [
     { start: 6, end: 17 },
     { start: 23, end: 34 },
@@ -209,12 +209,9 @@ export function VibeActivity({
                     "--pin": "15svh",
                 } as CSSProperties
             }
-            className="max-md:h-[calc(var(--body-h)+var(--steps)*60svh)] [@media(min-width:1024px)_and_(min-height:660px)]:h-[calc(var(--body-h)+var(--steps)*40svh)]"
+            className="h-[calc(var(--body-h)+var(--steps)*60svh)] lg:h-[calc(var(--body-h)+var(--steps)*40svh)]"
         >
-            <div
-                ref={pinned}
-                className="grid gap-8 max-md:sticky max-md:top-[var(--pin)] [@media(min-width:1024px)_and_(min-height:660px)]:sticky [@media(min-width:1024px)_and_(min-height:660px)]:top-[var(--pin)]"
-            >
+            <div ref={pinned} className="grid gap-8 sticky top-[var(--pin)]">
                 {header}
                 {body}
             </div>

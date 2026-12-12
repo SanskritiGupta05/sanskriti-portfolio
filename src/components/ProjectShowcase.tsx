@@ -12,7 +12,7 @@ import { BounceThumb } from "@/components/casestudy/BounceThumb";
 import { EightThumb } from "@/components/casestudy/EightThumb";
 import { useScrollSelect } from "@/components/useScrollSelect";
 
-const PIN_QUERY = "(min-width: 768px), (max-width: 767px) and (min-height: 640px)";
+const PIN_QUERY = "all";
 
 export const PROJECTS: {
     name: string;
@@ -280,12 +280,9 @@ export function ProjectShowcase({
                         "--pin": "15svh",
                     } as CSSProperties
                 }
-                className="[overflow-anchor:none] [@media(max-width:767px)_and_(min-height:640px)]:h-[calc(var(--body-h)+var(--steps)*60svh)] md:h-[calc(var(--body-h)+var(--steps)*40svh)]"
+                className="[overflow-anchor:none] h-[calc(var(--body-h)+var(--steps)*60svh)] md:h-[calc(var(--body-h)+var(--steps)*40svh)]"
             >
-                <div
-                    ref={pinned}
-                    className="md:sticky md:top-[var(--pin)] [@media(max-width:767px)_and_(min-height:640px)]:sticky [@media(max-width:767px)_and_(min-height:640px)]:top-[var(--pin)]"
-                >
+                <div ref={pinned} className="sticky top-[var(--pin)]">
                     <div className={headerPhone ? "max-md:hidden" : undefined}>{header}</div>
                     {body}
                 </div>
