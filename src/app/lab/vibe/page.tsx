@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { PROJECTS } from "@/components/VibeProjects";
 import { VibeTerminal } from "@/components/VibeTerminal";
+import { VibeTiles } from "@/components/VibeTiles";
 import { VibeWindows } from "@/components/VibeWindows";
 
 import { EditorDemo, InspectorDemo, InstallDemo } from "./Alternatives";
@@ -12,6 +13,12 @@ export const metadata: Metadata = {
 };
 
 const OPTIONS = [
+    {
+        letter: "F",
+        title: "Three tiles (from your reference)",
+        note: "Three cards side by side: heading and text on top, a coloured corner square, the thumbnail inside a mini terminal window on a soft colour wash. The whole card is the link.",
+        node: <VibeTiles projects={PROJECTS} />,
+    },
     {
         letter: "E",
         title: "Window cards (new)",
