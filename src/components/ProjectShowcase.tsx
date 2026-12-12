@@ -12,7 +12,7 @@ import { BounceThumb } from "@/components/casestudy/BounceThumb";
 import { EightThumb } from "@/components/casestudy/EightThumb";
 import { useScrollSelect } from "@/components/useScrollSelect";
 
-const PIN_QUERY = "(min-width: 768px), (max-width: 767px) and (min-height: 790px)";
+const PIN_QUERY = "(min-width: 768px), (max-width: 767px) and (min-height: 640px)";
 
 export const PROJECTS: {
     name: string;
@@ -114,11 +114,13 @@ export function ProjectShowcase({
     className = "",
     scroll = false,
     header,
+    headerPhone,
 }: {
     mark?: MarkStyle;
     className?: string;
     scroll?: boolean;
     header?: ReactNode;
+    headerPhone?: ReactNode;
 }) {
     const [on, setOn] = useState(0);
     const reduce = useReducedMotion();
@@ -147,7 +149,7 @@ export function ProjectShowcase({
                                     aria-expanded={open}
                                     aria-controls={`${uid}-${i}`}
                                     onClick={() => choose(i)}
-                                    className={`flex w-full items-center gap-4 rounded-2xl py-3 text-left md:py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${mark === "panel" ? "px-4" : ""}`}
+                                    className={`flex w-full items-center gap-4 rounded-2xl py-2.5 text-left md:py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${mark === "panel" ? "px-4" : ""}`}
                                 >
                                     {mark === "pixel" ? (
                                         <span
@@ -198,12 +200,15 @@ export function ProjectShowcase({
                                     id={`${uid}-${i}`}
                                     className={`grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                                 >
-                                    <div className="overflow-hidden" inert={!open}>
+                                    <div
+                                        className={`-mx-5 -mb-5 overflow-hidden px-5 pb-5 transition-[visibility] duration-0 ${open ? "visible delay-0" : "invisible delay-300"}`}
+                                        inert={!open}
+                                    >
                                         <div
                                             className={`grid gap-3 pb-7 md:gap-4 md:pb-5 ${mark === "panel" ? "px-4 md:pl-14" : "md:pl-10"}`}
                                         >
                                             <p
-                                                className={`${figtree.variable} text-[15px] leading-relaxed text-pretty text-ink [font-family:var(--font-read),system-ui,sans-serif]`}
+                                                className={`${figtree.variable} text-[14px] leading-relaxed md:text-[15px] text-pretty text-ink [font-family:var(--font-read),system-ui,sans-serif]`}
                                             >
                                                 {p.line}
                                             </p>
@@ -264,25 +269,28 @@ export function ProjectShowcase({
         );
 
     return (
-        <div
-            ref={track}
-            style={
-                {
-                    "--steps": PROJECTS.length,
-                    "--body-h": "520px",
-                    "--pin": "15svh",
-                } as CSSProperties
-            }
-            className="[@media(max-width:767px)_and_(min-height:790px)]:h-[calc(var(--body-h)+var(--steps)*60svh)] md:h-[calc(var(--body-h)+var(--steps)*40svh)]"
-        >
+        <>
+            {headerPhone && <div className="md:hidden">{headerPhone}</div>}
             <div
-                ref={pinned}
-                className="md:sticky md:top-[var(--pin)] [@media(max-width:767px)_and_(min-height:790px)]:sticky [@media(max-width:767px)_and_(min-height:790px)]:top-[var(--pin)]"
+                ref={track}
+                style={
+                    {
+                        "--steps": PROJECTS.length,
+                        "--body-h": "520px",
+                        "--pin": "15svh",
+                    } as CSSProperties
+                }
+                className="[@media(max-width:767px)_and_(min-height:640px)]:h-[calc(var(--body-h)+var(--steps)*60svh)] md:h-[calc(var(--body-h)+var(--steps)*40svh)]"
             >
-                {header}
-                {body}
+                <div
+                    ref={pinned}
+                    className="md:sticky md:top-[var(--pin)] [@media(max-width:767px)_and_(min-height:640px)]:sticky [@media(max-width:767px)_and_(min-height:640px)]:top-[var(--pin)]"
+                >
+                    <div className={headerPhone ? "max-md:hidden" : undefined}>{header}</div>
+                    {body}
+                </div>
             </div>
-        </div>
+        </>
     );
 }
 

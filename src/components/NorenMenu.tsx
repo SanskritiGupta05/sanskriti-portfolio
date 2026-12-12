@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
 
-import { Pixel, type PixelName } from "./about/pixel";
+import type { PixelName } from "./about/pixel";
 import { VisitorCount } from "./VisitorCount";
 
 export const NAV_LINKS: { href: string; name: string; jp: string; icon: PixelName }[] = [
@@ -63,7 +63,7 @@ export function NorenMenu() {
             <div id={id} className="noren-drop">
                 <div aria-hidden="true" className="noren-rod" />
                 <ul className="noren-cloth">
-                    {NAV_LINKS.map(({ href, name, jp, icon }, i) => (
+                    {NAV_LINKS.map(({ href, name, jp }, i) => (
                         <li
                             key={href}
                             className="noren-panel"
@@ -78,7 +78,6 @@ export function NorenMenu() {
                                 <span aria-hidden="true" lang="ja" className="noren-jp">
                                     {jp}
                                 </span>
-                                <Pixel name={icon} className="size-6" />
                                 <span className="noren-name">{name}</span>
                             </Link>
                         </li>
