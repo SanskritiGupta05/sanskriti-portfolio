@@ -12,22 +12,24 @@ import { VisitorCount } from "./VisitorCount";
 const SECTIONS = ["work", "vibe"];
 
 const POINTER = [
-    "kk.......",
-    "krrkk....",
-    "krrrrkk..",
-    "krrrrrrrk",
-    "krrrrkk..",
-    "krrkk....",
-    "kk.......",
+    "kk....",
+    "krk...",
+    "krrk..",
+    "krrrk.",
+    "krrrrk",
+    "krrrk.",
+    "krrk..",
+    "krk...",
+    "kk....",
 ];
 
 function Pointer() {
     return (
         <svg
-            viewBox="0 0 9 7"
+            viewBox="0 0 6 9"
             shapeRendering="crispEdges"
             aria-hidden="true"
-            className="block h-[17px] w-[22px]"
+            className="block h-[18px] w-[12px]"
         >
             {shapes(POINTER)}
         </svg>
@@ -67,7 +69,7 @@ export function Nav() {
         <header className="max-sm:relative max-sm:z-[15] max-sm:pt-6 max-sm:pb-5 sm:relative sm:h-[88px]">
             <NorenMenu />
             <div
-                className={`${figtree.variable} absolute top-0 left-1/2 z-40 hidden w-screen -translate-x-1/2 border-b-2 border-dotted border-black/15 sm:block`}
+                className={`${figtree.variable} absolute top-0 left-1/2 z-40 hidden w-screen -translate-x-1/2 sm:block`}
             >
                 <nav aria-label="Main" className="flex items-center gap-6 px-6 py-3">
                     <ul className="flex items-center gap-1">
@@ -82,7 +84,7 @@ export function Nav() {
                                     >
                                         <span
                                             aria-hidden="true"
-                                            className={`overflow-hidden transition-[width,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${on ? "w-[22px] opacity-100" : "w-0 opacity-0"}`}
+                                            className={`overflow-hidden transition-[width,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${on ? "w-[12px] opacity-100" : "w-0 opacity-0"}`}
                                         >
                                             <Pointer />
                                         </span>
