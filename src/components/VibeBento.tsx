@@ -21,7 +21,7 @@ export function VibeBento({ projects }: { projects: VibeProject[] }) {
     const link = external ? { target: "_blank", rel: "noreferrer" } : {};
 
     return (
-        <div className="grid gap-4 rounded-[32px] bg-gradient-to-b from-[#ebe8f6] via-[#f3eaf0] to-[#f7e9df] p-4 md:grid-cols-[218px_minmax(0,1fr)_208px] md:gap-4 md:p-6 dark:from-[#1c1a26] dark:via-[#211c27] dark:to-[#26201f]">
+        <div className="grid gap-4 rounded-[32px] bg-surface p-4 md:grid-cols-[218px_minmax(0,1fr)_208px] md:gap-4 md:p-6">
             <div className="relative min-h-[360px] overflow-hidden rounded-[28px] bg-[#141318] shadow-[0_24px_50px_-26px_rgba(30,20,50,0.7)] max-md:order-1 md:col-start-2 md:row-start-1 md:min-h-[420px]">
                 <AnimatePresence initial={false}>
                     <motion.div
