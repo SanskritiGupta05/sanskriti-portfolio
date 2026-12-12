@@ -14,8 +14,7 @@ const figtree = Figtree({ subsets: ["latin"], variable: "--font-read", display: 
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 const DOTS = ["#e0533f", "#6a8cff", "#f2a83b"];
-const GLASS =
-    "rounded-[22px] bg-bg shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)] ring-1 ring-line";
+const GLASS = "bg-bg shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)] ring-1 ring-line";
 
 export function VibeBento({
     projects,
@@ -34,7 +33,9 @@ export function VibeBento({
 
     const body = (
         <div className="grid gap-4 md:grid-cols-[236px_minmax(0,1fr)_224px] md:gap-5">
-            <div className={`p-1.5 max-md:order-1 md:col-start-2 md:row-start-1 ${GLASS}`}>
+            <div
+                className={`rounded-[22px] p-1.5 max-md:order-1 md:col-start-2 md:row-start-1 ${GLASS}`}
+            >
                 <div className="relative h-full min-h-[360px] overflow-hidden rounded-2xl bg-[#141318] md:min-h-[420px]">
                     <AnimatePresence initial={false}>
                         <motion.div
@@ -86,12 +87,12 @@ export function VibeBento({
                     {...link}
                     tabIndex={-1}
                     aria-hidden="true"
-                    className={`relative ml-auto hidden size-[92px] overflow-hidden md:block ${GLASS} p-2`}
+                    className={`relative ml-auto hidden size-[92px] overflow-hidden md:block ${GLASS} rounded-lg p-2`}
                 >
                     <AnimatePresence initial={false}>
                         <motion.span
                             key={p.slug}
-                            className="absolute inset-2 block overflow-hidden rounded-2xl"
+                            className="absolute inset-2 block overflow-hidden rounded-[3px]"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
@@ -101,7 +102,7 @@ export function VibeBento({
                         </motion.span>
                     </AnimatePresence>
                 </a>
-                <ul className={`grid p-2.5 ${GLASS}`}>
+                <ul className={`grid rounded-[22px] p-2.5 ${GLASS}`}>
                     {projects.map((project, i) => {
                         const on = i === active;
                         return (
@@ -145,7 +146,7 @@ export function VibeBento({
             </div>
 
             <div className="flex flex-col justify-between gap-4 max-md:order-3 md:col-start-3 md:row-start-1">
-                <div className={`grid gap-4 p-5 ${GLASS}`}>
+                <div className={`grid gap-4 rounded-[22px] p-5 ${GLASS}`}>
                     <p
                         key={p.slug}
                         className={`${figtree.variable} text-[15px] leading-relaxed text-pretty text-ink [font-family:var(--font-read),system-ui,sans-serif]`}
@@ -165,7 +166,7 @@ export function VibeBento({
                     <ToolIcons tools={p.tools} />
                 </div>
                 <div
-                    className={`flex items-center justify-between gap-3 px-5 py-4 md:w-fit md:flex-col md:items-start md:self-start ${GLASS}`}
+                    className={`flex items-center justify-between gap-3 rounded-[22px] px-5 py-4 md:w-fit md:flex-col md:items-start md:self-start ${GLASS}`}
                 >
                     <span className="font-serif text-[28px] leading-none text-head tabular-nums">
                         {String(active + 1).padStart(2, "0")}
