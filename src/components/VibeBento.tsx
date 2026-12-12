@@ -11,7 +11,7 @@ const EASE = [0.23, 1, 0.32, 1] as const;
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
 const DOTS = ["#e0533f", "#6a8cff", "#f2a83b"];
 const GLASS =
-    "bg-white/65 ring-1 ring-white/80 shadow-[0_14px_34px_-22px_rgba(70,50,90,0.45)] backdrop-blur-md dark:bg-white/[0.06] dark:shadow-none dark:ring-white/10";
+    "bg-bg shadow-[0_18px_40px_-26px_rgba(60,40,20,0.35)] ring-1 ring-line dark:bg-white/[0.06] dark:shadow-none dark:ring-white/10";
 
 export function VibeBento({ projects }: { projects: VibeProject[] }) {
     const [active, setActive] = useState(0);
@@ -21,8 +21,8 @@ export function VibeBento({ projects }: { projects: VibeProject[] }) {
     const link = external ? { target: "_blank", rel: "noreferrer" } : {};
 
     return (
-        <div className="grid gap-4 rounded-[32px] bg-surface p-4 md:grid-cols-[218px_minmax(0,1fr)_208px] md:gap-4 md:p-6">
-            <div className="relative min-h-[360px] overflow-hidden rounded-[28px] bg-[#141318] shadow-[0_24px_50px_-26px_rgba(30,20,50,0.7)] max-md:order-1 md:col-start-2 md:row-start-1 md:min-h-[420px]">
+        <div className="grid gap-4 md:grid-cols-[236px_minmax(0,1fr)_224px] md:gap-5">
+            <div className="relative min-h-[360px] overflow-hidden rounded-[10px] bg-[#141318] shadow-[0_24px_50px_-26px_rgba(30,20,50,0.7)] max-md:order-1 md:col-start-2 md:row-start-1 md:min-h-[420px]">
                 <AnimatePresence initial={false}>
                     <motion.div
                         key={p.slug}
@@ -60,7 +60,7 @@ export function VibeBento({ projects }: { projects: VibeProject[] }) {
                 </AnimatePresence>
                 <span
                     aria-hidden="true"
-                    className="absolute top-4 left-4 rounded-full bg-black/45 px-2.5 py-1 font-mono text-[11px] text-white/85 backdrop-blur-sm"
+                    className="absolute top-4 left-4 rounded-sm bg-black/45 px-2.5 py-1 font-mono text-[11px] text-white/85 backdrop-blur-sm"
                 >
                     {"// vibe-coded"}
                 </span>
@@ -72,12 +72,12 @@ export function VibeBento({ projects }: { projects: VibeProject[] }) {
                     {...link}
                     tabIndex={-1}
                     aria-hidden="true"
-                    className={`relative ml-auto hidden size-[92px] overflow-hidden rounded-[28px] md:block ${GLASS} p-2`}
+                    className={`relative ml-auto hidden size-[92px] overflow-hidden rounded-[10px] md:block ${GLASS} p-2`}
                 >
                     <AnimatePresence initial={false}>
                         <motion.span
                             key={p.slug}
-                            className="absolute inset-2 block overflow-hidden rounded-[20px]"
+                            className="absolute inset-2 block overflow-hidden rounded-md"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
@@ -87,7 +87,7 @@ export function VibeBento({ projects }: { projects: VibeProject[] }) {
                         </motion.span>
                     </AnimatePresence>
                 </a>
-                <ul className={`grid gap-1.5 rounded-[28px] p-2.5 ${GLASS}`}>
+                <ul className={`grid gap-1.5 rounded-[10px] p-2.5 ${GLASS}`}>
                     {projects.map((project, i) => {
                         const on = i === active;
                         return (
@@ -96,13 +96,13 @@ export function VibeBento({ projects }: { projects: VibeProject[] }) {
                                     type="button"
                                     aria-pressed={on}
                                     onClick={() => setActive(i)}
-                                    className={`flex w-full items-center gap-3 rounded-[20px] p-2 text-left transition-[background-color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-[0.97] motion-reduce:active:scale-100 ${
+                                    className={`flex w-full items-center gap-3 rounded-md p-2 text-left transition-[background-color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-[0.97] motion-reduce:active:scale-100 ${
                                         on
                                             ? "bg-white/90 shadow-[0_6px_14px_-10px_rgba(60,40,80,0.5)] dark:bg-white/10 dark:shadow-none"
                                             : `${HOVER}:hover:bg-white/50 dark:${HOVER}:hover:bg-white/5`
                                     }`}
                                 >
-                                    <span className="relative size-11 shrink-0 overflow-hidden rounded-[14px] bg-[#141318]">
+                                    <span className="relative size-11 shrink-0 overflow-hidden rounded-md bg-[#141318]">
                                         <Image
                                             src={project.img}
                                             alt=""
@@ -127,7 +127,7 @@ export function VibeBento({ projects }: { projects: VibeProject[] }) {
             </div>
 
             <div className="flex flex-col justify-between gap-4 max-md:order-3 md:col-start-3 md:row-start-1">
-                <div className={`grid gap-4 rounded-[28px] p-5 ${GLASS}`}>
+                <div className={`grid gap-4 rounded-[10px] p-5 ${GLASS}`}>
                     <p key={p.slug} className="printed text-sm leading-relaxed text-pretty">
                         {p.line}
                     </p>
@@ -135,7 +135,7 @@ export function VibeBento({ projects }: { projects: VibeProject[] }) {
                         {p.tags.map((t) => (
                             <span
                                 key={t}
-                                className="rounded-full bg-black/5 px-3 py-1 text-[13px] text-muted-foreground dark:bg-white/10"
+                                className="rounded-sm bg-black/5 px-3 py-1 text-[13px] text-muted-foreground dark:bg-white/10"
                             >
                                 {t}
                             </span>
@@ -144,7 +144,7 @@ export function VibeBento({ projects }: { projects: VibeProject[] }) {
                     <ToolIcons tools={p.tools} />
                 </div>
                 <div
-                    className={`flex items-center justify-between gap-3 rounded-[28px] px-5 py-4 md:w-fit md:flex-col md:items-start md:self-start ${GLASS}`}
+                    className={`flex items-center justify-between gap-3 rounded-[10px] px-5 py-4 md:w-fit md:flex-col md:items-start md:self-start ${GLASS}`}
                 >
                     <span className="font-serif text-[28px] leading-none text-head tabular-nums">
                         {String(active + 1).padStart(2, "0")}
