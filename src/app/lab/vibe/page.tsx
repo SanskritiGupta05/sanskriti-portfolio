@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { VibeBento } from "@/components/VibeBento";
 import { PROJECTS } from "@/components/VibeProjects";
 import { VibeTerminal } from "@/components/VibeTerminal";
 import { VibeTiles } from "@/components/VibeTiles";
@@ -13,6 +14,12 @@ export const metadata: Metadata = {
 };
 
 const OPTIONS = [
+    {
+        letter: "G",
+        title: "Bento collage (from your second reference)",
+        note: "One big featured card in the middle with the heading and case study button. Frosted tiles around it: an app icon, the project list, the description with tags and tools, and a three-dot switcher. Pick a project and the middle card changes.",
+        node: <VibeBento projects={PROJECTS} />,
+    },
     {
         letter: "F",
         title: "Three tiles (from your reference)",
