@@ -2,7 +2,7 @@ import { Reveal } from "./Reveal";
 import { Tamagotchi } from "./Tamagotchi";
 import { VibeCard, type VibeProject } from "./VibeCard";
 
-const PROJECTS: VibeProject[] = [
+export const PROJECTS: VibeProject[] = [
     {
         name: "Spider-Verse Interaction",
         slug: "spider-verse",

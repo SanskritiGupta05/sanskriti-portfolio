@@ -25,7 +25,7 @@ const PIXEL_STEP = 110;
 const DECODE_TIME = 600;
 const IMAGE_TIMEOUT = 1500;
 
-function drawPixels(canvas: HTMLCanvasElement, img: HTMLImageElement, columns: number) {
+export function drawPixels(canvas: HTMLCanvasElement, img: HTMLImageElement, columns: number) {
     const ratio = canvas.clientWidth / canvas.clientHeight || 4 / 3;
     canvas.width = columns;
     canvas.height = Math.max(1, Math.round(columns / ratio));
