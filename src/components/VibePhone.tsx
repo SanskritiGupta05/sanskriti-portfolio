@@ -81,7 +81,7 @@ export function VibePhone({
     const y = useTransform(progress, stops, offsets);
 
     return (
-        <div className="grid grid-cols-[64px_minmax(0,1fr)] gap-4 -ml-6">
+        <div className="grid grid-cols-[40px_minmax(0,1fr)] gap-4 -ml-6">
             <div
                 aria-hidden="true"
                 className="relative overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)]"
