@@ -21,9 +21,10 @@ const CLUSTERS = [
 const ACCENTS = ["#e0533f", "#7a5cf0", "#e29a1f"];
 const FILL = ["00", "30", "5c", "96", "e0"];
 const EDGE = ["00", "58", "8c", "c4", "ff"];
-const BASE = "aspect-square md:border md:shadow-[inset_1px_1px_0_rgba(255,255,255,0.6)]";
+const BASE = "aspect-square md:border";
+const HIGHLIGHT = "md:shadow-[inset_1px_1px_0_rgba(255,255,255,0.6)]";
 const NEUTRAL = [
-    "border-[#e3e3e8] bg-[#f4f4f6] dark:border-[#2b2f36] dark:bg-[#1f2329]",
+    "border-[#f4f4f6] bg-[#f4f4f6] dark:border-[#1f2329] dark:bg-[#1f2329]",
     "border-[#f6d3c7] bg-[#fdeee8] dark:border-[#5a342b] dark:bg-[#3a2420]",
     "border-[#eeb09c] bg-[#f9d6c8] dark:border-[#8a4434] dark:bg-[#5e3027]",
     "border-[#dd8068] bg-[#f0ae98] dark:border-[#c05f47] dark:bg-[#8f4535]",
@@ -107,7 +108,7 @@ export function VibeActivity({
                             return (
                                 <span
                                     key={i}
-                                    className={`block transition-[background-color,border-color,opacity] duration-300 ease-[steps(4,end)] motion-reduce:transition-none ${BASE} ${lit ? "" : NEUTRAL[Math.min(cell.level, 3)]}`}
+                                    className={`block transition-[background-color,border-color,opacity] duration-300 ease-[steps(4,end)] motion-reduce:transition-none ${BASE} ${cell.level > 0 ? HIGHLIGHT : ""} ${lit ? "" : NEUTRAL[Math.min(cell.level, 3)]}`}
                                     style={
                                         lit
                                             ? {
