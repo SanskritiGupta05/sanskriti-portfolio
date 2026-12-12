@@ -16,8 +16,8 @@ export default function BounceThumbLab() {
                     Animated thumbnail
                 </h1>
                 <p className="max-w-[62ch] text-[15px] text-muted-foreground">
-                    The scooter rides in and parks, the hub pin drops, then the phone walks through
-                    the booking flow on a 10 second loop. Scroll away and back to replay.
+                    The scooter rides in and parks, the hub pin drops, then the booking flow on a
+                    quick loop. Scroll away and back to replay.
                 </p>
             </div>
             <BounceThumb sizes="960px" screenSizes="300px" />

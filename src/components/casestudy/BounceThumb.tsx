@@ -12,8 +12,8 @@ const SCREENS = [
     "screen-4-pay-success-v1",
 ];
 
-const LOOP = 10000;
-const SLIDE = 320;
+const LOOP = 6500;
+const SLIDE = 260;
 
 const screenKeyframes = SCREENS.map((_, i) => {
     const at = ((i + 1) * 100) / (SCREENS.length + 1);
@@ -23,7 +23,7 @@ const screenKeyframes = SCREENS.map((_, i) => {
     ${done.toFixed(2)}%, 96% { transform: translateX(0); opacity: 1; }
     100% { transform: translateX(0); opacity: 0; }
 }
-.bt-on .bt-screen-${i} { animation: bt-screen-${i} ${LOOP}ms linear 1600ms infinite both; }`;
+.bt-on .bt-screen-${i} { animation: bt-screen-${i} ${LOOP}ms linear 900ms infinite both; }`;
 }).join("\n");
 
 const CSS = `
@@ -58,15 +58,15 @@ ${screenKeyframes}
 .bt-on .bt-scooter {
     opacity: 1;
     transform-origin: 70% 100%;
-    animation: bt-drive 1100ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation: bt-drive 650ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
-.bt-on .bt-scooter-body { animation: bt-idle 520ms ease-in-out 1100ms infinite; }
-.bt-on .bt-shadow { animation: bt-shadow 1100ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.bt-on .bt-scooter-body { animation: bt-idle 520ms ease-in-out 650ms infinite; }
+.bt-on .bt-shadow { animation: bt-shadow 650ms cubic-bezier(0.23, 1, 0.32, 1) both; }
 .bt-on .bt-pin {
     transform-origin: 50% 100%;
     animation:
-        bt-drop 420ms cubic-bezier(0.23, 1, 0.32, 1) 950ms both,
-        bt-float 2400ms ease-in-out 1500ms infinite;
+        bt-drop 300ms cubic-bezier(0.23, 1, 0.32, 1) 550ms both,
+        bt-float 1800ms ease-in-out 850ms infinite;
 }
 @media (prefers-reduced-motion: reduce) {
     .bt-scooter, .bt-shadow, .bt-pin { opacity: 1; }

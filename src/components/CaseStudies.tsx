@@ -1,6 +1,8 @@
 import Image from "next/image";
 
+import { AppxThumb } from "@/components/casestudy/AppxThumb";
 import { BounceThumb } from "@/components/casestudy/BounceThumb";
+import { EightThumb } from "@/components/casestudy/EightThumb";
 
 import { LuckyCat } from "./LuckyCat";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
@@ -113,14 +115,13 @@ export function CaseStudies() {
                                             <BounceThumb
                                                 className={`transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${p.href ? "[@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]" : ""}`}
                                             />
+                                        ) : p.logo === "appx" ? (
+                                            <AppxThumb
+                                                className={`transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${p.href ? "[@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]" : ""}`}
+                                            />
                                         ) : (
-                                            <Image
-                                                src={p.img}
-                                                alt=""
-                                                width={p.size[0]}
-                                                height={p.size[1]}
-                                                sizes="(min-width: 768px) 280px, 384px"
-                                                className={`block h-auto w-full transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${p.href ? "[@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]" : ""}`}
+                                            <EightThumb
+                                                className={`transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${p.href ? "[@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]" : ""}`}
                                             />
                                         )}
                                     </span>
