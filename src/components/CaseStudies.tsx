@@ -60,12 +60,6 @@ export function CaseStudies() {
                     />
                 </div>
             </Reveal>
-            <Reveal>
-                <p className="printed mt-4 text-pretty">
-                    A collection of products I&apos;ve helped shape, from early ideas and messy
-                    problems to thoughtful, real-world experiences.
-                </p>
-            </Reveal>
 
             <Stagger
                 as="ul"

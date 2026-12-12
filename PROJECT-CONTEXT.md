@@ -928,3 +928,5 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 - The header reel on /work/ux-laws now plays the UXie launch film (`public/assets/cases/uxie/film.mp4`, 1280×720, 54s, with music; poster `film.jpg` is the end card).
 - It plays muted while in view, with a "Sound on / Sound off" button that restarts it with sound. Reduced motion keeps it paused until sound is turned on.
 - The old 4:3 `showreel.mp4/.jpg` was removed (nothing else used it).
+
+- **2026-12-12:** Removed the intro line under "From problems to shipped products." ("A collection of products I've helped shape…") from `CaseStudies.tsx` (her ask). The heading now goes straight to the cards, on both Home and `/work`.
