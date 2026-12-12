@@ -53,7 +53,7 @@ export function Showcase() {
                                         onClick={() => setOn(i)}
                                         className="flex w-full items-center gap-4 rounded-2xl px-4 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                                     >
-                                        <span className="label w-6 shrink-0 tabular-nums">
+                                        <span className="label w-6 shrink-0 tabular-nums max-md:hidden">
                                             {String(i + 1).padStart(2, "0")}
                                         </span>
                                         <span
@@ -72,7 +72,7 @@ export function Showcase() {
                                         className={`grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                                     >
                                         <div className="overflow-hidden" inert={!open}>
-                                            <div className="grid gap-4 px-4 pb-5 pl-14">
+                                            <div className="grid gap-4 px-4 pb-5 md:pl-14">
                                                 <p className="printed text-sm leading-relaxed text-pretty">
                                                     {p.line}
                                                 </p>
