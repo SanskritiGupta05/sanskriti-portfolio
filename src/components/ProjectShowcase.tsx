@@ -109,6 +109,28 @@ function Scribble({ show, children }: { show: boolean; children: ReactNode }) {
     return <span ref={ref}>{children}</span>;
 }
 
+function Preview({
+    href,
+    className,
+    children,
+}: {
+    href?: string;
+    className: string;
+    children: ReactNode;
+}) {
+    if (!href) return <div className={className}>{children}</div>;
+    return (
+        <a
+            href={href}
+            tabIndex={-1}
+            aria-hidden="true"
+            className={`${className} block transition-[translate,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5`}
+        >
+            {children}
+        </a>
+    );
+}
+
 export function ProjectShowcase({
     mark = "pixel",
     className = "",
@@ -225,11 +247,14 @@ export function ProjectShowcase({
                                                     </a>
                                                 ) : null}
                                             </div>
-                                            <div className="rounded-[18px] bg-bg p-1.5 shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)] ring-1 ring-line md:hidden">
+                                            <Preview
+                                                href={p.href}
+                                                className="rounded-[18px] bg-bg p-1.5 shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)] ring-1 ring-line md:hidden"
+                                            >
                                                 <div className="overflow-hidden rounded-xl">
                                                     {open && <Thumb logo={p.logo} sizes="100vw" />}
                                                 </div>
-                                            </div>
+                                            </Preview>
                                         </div>
                                     </div>
                                 </div>
@@ -249,11 +274,14 @@ export function ProjectShowcase({
                         transition={{ duration: 0.28, ease: EASE }}
                         className="absolute inset-0 grid place-items-center"
                     >
-                        <div className="w-full rounded-[22px] bg-bg p-1.5 shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)] ring-1 ring-line">
+                        <Preview
+                            href={active.href}
+                            className="w-full rounded-[22px] bg-bg p-1.5 shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)] ring-1 ring-line"
+                        >
                             <div className="overflow-hidden rounded-2xl">
                                 <Thumb logo={active.logo} sizes="560px" />
                             </div>
-                        </div>
+                        </Preview>
                     </motion.div>
                 </AnimatePresence>
             </div>
