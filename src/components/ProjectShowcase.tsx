@@ -125,7 +125,7 @@ export function ProjectShowcase({
 
     return (
         <div
-            className={`grid items-start gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 ${className}`}
+            className={`grid items-start gap-10 md:items-center md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 ${className}`}
         >
             <ul className="grid">
                 {PROJECTS.map((p, i) => {
@@ -143,7 +143,7 @@ export function ProjectShowcase({
                                     aria-expanded={open}
                                     aria-controls={`${uid}-${i}`}
                                     onClick={() => setOn(i)}
-                                    className="flex w-full items-center gap-4 rounded-2xl px-4 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                                    className={`flex w-full items-center gap-4 rounded-2xl py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${mark === "panel" ? "px-4" : ""}`}
                                 >
                                     {mark === "pixel" ? (
                                         <span
@@ -195,7 +195,9 @@ export function ProjectShowcase({
                                     className={`grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                                 >
                                     <div className="overflow-hidden" inert={!open}>
-                                        <div className="grid gap-4 px-4 pb-5 md:pl-14">
+                                        <div
+                                            className={`grid gap-4 pb-5 ${mark === "panel" ? "px-4 md:pl-14" : "md:pl-10"}`}
+                                        >
                                             <p
                                                 className={`${figtree.variable} text-[15px] leading-relaxed text-pretty text-ink [font-family:var(--font-read),system-ui,sans-serif]`}
                                             >
