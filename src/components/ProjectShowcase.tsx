@@ -16,7 +16,6 @@ import { shapes } from "@/components/about/pixel";
 import { AppxThumb } from "@/components/casestudy/AppxThumb";
 import { BounceThumb } from "@/components/casestudy/BounceThumb";
 import { EightThumb } from "@/components/casestudy/EightThumb";
-import { SakuraButtonLink } from "@/components/ui/sakura-button";
 
 export const PROJECTS: {
     name: string;
@@ -275,14 +274,12 @@ export function ProjectShowcase({
                                             <span className="label">{p.label}</span>
                                             {p.href ? (
                                                 <div className="pt-1">
-                                                    <SakuraButtonLink
+                                                    <a
                                                         href={p.href}
-                                                        tone="lacquer"
-                                                        arrow="up-right"
-                                                        finish="raised"
+                                                        className="inline-flex min-h-11 items-center rounded-full border-2 border-dotted border-black/25 px-5 font-serif text-[15px] leading-none text-head transition-[scale,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-[0.97] motion-reduce:active:scale-100 dark:border-white/30 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-surface"
                                                     >
                                                         Read case study
-                                                    </SakuraButtonLink>
+                                                    </a>
                                                 </div>
                                             ) : null}
                                             <div className="rounded-[18px] bg-bg p-1.5 shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)] ring-1 ring-line md:hidden">

@@ -66,12 +66,6 @@ export function VibeProjects() {
                                 />
                             </div>
                         </Reveal>
-                        <Reveal>
-                            <p className="printed mt-4 text-pretty">
-                                Playful experiments, creative interactions and ideas I brought to
-                                life with code + AI.
-                            </p>
-                        </Reveal>
                     </div>
                 }
             />

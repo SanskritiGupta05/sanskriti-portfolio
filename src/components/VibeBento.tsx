@@ -5,7 +5,7 @@ import { Figtree } from "next/font/google";
 import Image from "next/image";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 
-import { Pixel } from "./about/pixel";
+import { Pixel, type PixelName, shapes } from "./about/pixel";
 import { PixelArrow } from "./ProjectShowcase";
 import { ToolIcons } from "./Tools";
 import { useScrollSelect } from "./useScrollSelect";
@@ -19,6 +19,22 @@ const STEP = 60;
 const FRAME =
     "rounded-[22px] bg-bg shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)] ring-1 ring-line";
 const MUTED = "text-[#625c54] dark:text-[#b6b3ad]";
+const ARROW_R = [
+    "kk......",
+    "krk.....",
+    "krrk....",
+    "krrrk...",
+    "krrrk...",
+    "krrk....",
+    "krk.....",
+    "kk......",
+];
+const ARROW_L = ARROW_R.map((row) => [...row].reverse().join(""));
+const ICONS: Record<string, PixelName> = {
+    "spider-verse": "mouse",
+    "ux-laws": "book",
+    "little-lights": "sparkle",
+};
 const WIDE = "(min-width: 1024px) and (min-height: 700px)";
 const GAP = 96;
 const MINOR = 8;
@@ -47,12 +63,15 @@ function Shot({ p, reduce }: { p: VibeProject; reduce: boolean | null }) {
             await wait(0);
             const el = image.current;
             if (el) await Promise.race([el.decode().catch(() => undefined), wait(1200)]);
-            if (el?.naturalWidth && canvas.current) {
+            if (el?.naturalWidth) {
                 for (const columns of COLUMNS) {
-                    drawPixels(canvas.current, el, columns);
+                    const surface = canvas.current;
+                    if (!surface) return;
+                    drawPixels(surface, el, columns);
                     await wait(STEP);
                 }
             }
+            if (cancelled) return;
             setSharp(true);
         };
         run();
@@ -81,16 +100,44 @@ function Shot({ p, reduce }: { p: VibeProject; reduce: boolean | null }) {
     );
 }
 
+function Glyph({ rows }: { rows: string[] }) {
+    return (
+        <svg viewBox="0 0 8 8" shapeRendering="crispEdges" aria-hidden="true" className="size-6">
+            {shapes(rows)}
+        </svg>
+    );
+}
+
+function Doodle({ d, className }: { d: string; className?: string }) {
+    const reduce = useReducedMotion();
+    return (
+        <motion.path
+            d={d}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.9}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={className}
+            initial={reduce ? { pathLength: 1 } : { pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
+        />
+    );
+}
+
 function Featured({
     projects,
     active,
     onSelect,
     className,
+    hint,
 }: {
     projects: VibeProject[];
     active: number;
     onSelect: (index: number) => void;
     className: string;
+    hint: boolean;
 }) {
     const reduce = useReducedMotion();
     const count = projects.length;
@@ -100,19 +147,34 @@ function Featured({
     for (let x = -2 * GAP; x <= (count + 1) * GAP; x += GAP / MINOR) ticks.push(x);
     const go = (step: number) => onSelect((active + step + count) % count);
     const key =
-        "grid min-h-11 place-items-center rounded-xl bg-white/15 transition-[scale,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.97] motion-reduce:active:scale-100 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/25";
+        "grid size-11 shrink-0 place-items-center rounded-full border-2 border-dotted border-black/25 transition-[scale,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-[0.95] motion-reduce:active:scale-100 dark:border-white/30 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-surface";
 
     return (
-        <article
-            aria-label="Project tuner"
-            onKeyDown={(event) => {
-                if (event.key === "ArrowLeft") go(-1);
-                else if (event.key === "ArrowRight") go(1);
-            }}
-            className={`rounded-[22px] bg-[#b84a30] p-1.5 text-white ${className}`}
-        >
-            <div className="relative rounded-2xl bg-[#fff6ea] p-1.5 dark:bg-[#2a2622]">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-surface">
+        <div className={className}>
+            <article
+                aria-label="Project tuner"
+                onKeyDown={(event) => {
+                    if (event.key === "ArrowLeft") go(-1);
+                    else if (event.key === "ArrowRight") go(1);
+                }}
+                className="relative rounded-[22px] bg-bg p-1.5 shadow-[0_10px_28px_-18px_rgba(60,40,20,0.22)] ring-1 ring-line"
+            >
+                <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-9 left-8 z-10"
+                >
+                    <svg
+                        key={p.slug}
+                        viewBox="0 0 28 14"
+                        className="absolute -top-1 left-1/2 h-3.5 w-7 -translate-x-1/2 -translate-y-full text-[#c8553b]"
+                    >
+                        <Doodle d="M14 12 Q13 8 14.5 3" />
+                        <Doodle d="M6 12 Q4 9 2.5 6" />
+                        <Doodle d="M22 12 Q24 9 25.5 6" />
+                    </svg>
+                    <Pixel name="face" className="block size-12" />
+                </span>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface ring-1 ring-black/5">
                     <Shot key={p.slug} p={p} reduce={reduce} />
                 </div>
                 <motion.div
@@ -120,94 +182,90 @@ function Featured({
                     initial={reduce ? { opacity: 0 } : { opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.25, ease: EASE }}
-                    className="grid gap-2 px-3 pt-4 pb-9"
+                    className="flex items-center gap-2 px-3 py-3.5"
                 >
-                    <span className={`font-mono text-[12px] ${MUTED}`}>
-                        <span aria-hidden="true" className="text-[#c8553b] dark:text-[#7ee787]">
-                            {"//"}
-                        </span>{" "}
-                        vibe-coded
-                        <span aria-hidden="true">
-                            {" "}
-                            · {String(active + 1).padStart(2, "0")}/{String(count).padStart(2, "0")}
-                        </span>
+                    <Pixel name={ICONS[p.slug] ?? "sparkle"} className="block size-6 shrink-0" />
+                    <span aria-hidden="true" className={`font-mono text-[12px] ${MUTED}`}>
+                        {String(active + 1).padStart(2, "0")}/{String(count).padStart(2, "0")}
                     </span>
-                    <h3 className="font-serif text-h1m leading-tight text-head md:text-h1">
-                        {p.name}
-                    </h3>
+                    <h3 className="sr-only">{p.name}</h3>
                 </motion.div>
-                <span aria-hidden="true" className="absolute right-6 bottom-0 translate-y-[38%]">
-                    <Pixel name="face" className="block size-12" />
-                </span>
-            </div>
-            <div
-                aria-hidden="true"
-                className="relative mt-2 h-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_16%,black_84%,transparent)]"
-            >
-                <motion.div
-                    className="absolute top-0 left-1/2 h-full w-0"
-                    animate={{ x: -active * GAP }}
-                    transition={reduce ? { duration: 0 } : { duration: 0.3, ease: EASE }}
+                <div
+                    aria-hidden="true"
+                    className="relative mx-1.5 h-12 overflow-hidden border-t-2 border-dotted border-black/15 [mask-image:linear-gradient(to_right,transparent,black_16%,black_84%,transparent)] dark:border-white/20"
                 >
-                    {ticks.map((x) => {
-                        const major = Math.round(x) % GAP === 0;
-                        return (
-                            <span
-                                key={x}
-                                className={`absolute top-1 w-px ${major ? "h-5 bg-white" : "h-2.5 bg-white/55"}`}
-                                style={{ left: x }}
-                            />
-                        );
-                    })}
-                    {projects.map((project, i) => (
-                        <span
-                            key={project.slug}
-                            className="absolute top-7 -translate-x-1/2 font-mono text-[11px] text-white"
-                            style={{ left: i * GAP }}
-                        >
-                            {String(i + 1).padStart(2, "0")}
-                        </span>
-                    ))}
-                </motion.div>
-                <span className="absolute top-0 left-1/2 h-8 w-0.5 -translate-x-1/2 bg-[#ffd36e]" />
-            </div>
-            <div className="mt-1 grid grid-cols-[1fr_3fr_1fr] gap-1.5">
-                <button
-                    type="button"
-                    aria-label="Previous project"
-                    onClick={() => go(-1)}
-                    className={key}
-                >
-                    <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 fill-current">
-                        <path d="M2 2h2v12H2zM14 2v12L5 8z" />
-                    </svg>
-                </button>
-                <a
-                    href={p.href}
-                    {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                    className="group/cta inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#fff6ea] px-3 font-serif text-[15px] leading-none whitespace-nowrap text-[#b84a30] transition-[scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.97] motion-reduce:active:scale-100"
-                >
-                    {external ? "Open project" : "View case study"}
-                    <span
-                        aria-hidden="true"
-                        className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover/cta:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover/cta:translate-x-0.5"
+                    <motion.div
+                        className="absolute top-0 left-1/2 h-full w-0"
+                        animate={{ x: -active * GAP }}
+                        transition={reduce ? { duration: 0 } : { duration: 0.3, ease: EASE }}
                     >
-                        ↗
-                    </span>
-                    {external && <span className="sr-only"> (opens in a new tab)</span>}
-                </a>
-                <button
-                    type="button"
-                    aria-label="Next project"
-                    onClick={() => go(1)}
-                    className={key}
+                        {ticks.map((x) => {
+                            const major = Math.round(x) % GAP === 0;
+                            return (
+                                <span
+                                    key={x}
+                                    className={`absolute top-2 w-px ${major ? "h-5 bg-[#2b2a28] dark:bg-white/80" : "h-2.5 bg-[#2b2a28]/35 dark:bg-white/35"}`}
+                                    style={{ left: x }}
+                                />
+                            );
+                        })}
+                        {projects.map((project, i) => (
+                            <span
+                                key={project.slug}
+                                className={`absolute top-[30px] -translate-x-1/2 font-mono text-[11px] ${MUTED}`}
+                                style={{ left: i * GAP }}
+                            >
+                                {String(i + 1).padStart(2, "0")}
+                                {i === active && (
+                                    <svg
+                                        viewBox="0 0 34 22"
+                                        className="absolute top-1/2 left-1/2 h-[22px] w-[34px] -translate-x-1/2 -translate-y-1/2 text-[#c8553b]"
+                                    >
+                                        <Doodle d="M17 2.5 C26 2 32.5 6 31.5 11.5 C30.5 17.5 23 20 15.5 19.5 C8 19 2.5 15 3.5 9.5 C4.5 4.5 11 2.5 19 3" />
+                                    </svg>
+                                )}
+                            </span>
+                        ))}
+                    </motion.div>
+                    <span className="absolute top-0 left-1/2 h-9 w-0.5 -translate-x-1/2 bg-[#c8553b]" />
+                </div>
+                <div className="flex items-center gap-2 p-1.5 pt-1">
+                    <button
+                        type="button"
+                        aria-label="Previous project"
+                        onClick={() => go(-1)}
+                        className={key}
+                    >
+                        <Glyph rows={ARROW_L} />
+                    </button>
+                    <a
+                        href={p.href}
+                        {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                        className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full border-2 border-dotted border-black/25 px-3 font-serif text-[15px] leading-none whitespace-nowrap text-head transition-[scale,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-[0.97] motion-reduce:active:scale-100 dark:border-white/30 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-surface"
+                    >
+                        {external ? "Open project" : "View case study"}
+                        <span className="sr-only">: {p.name}</span>
+                        {external && <span className="sr-only"> (opens in a new tab)</span>}
+                    </a>
+                    <button
+                        type="button"
+                        aria-label="Next project"
+                        onClick={() => go(1)}
+                        className={key}
+                    >
+                        <Glyph rows={ARROW_R} />
+                    </button>
+                </div>
+            </article>
+            {hint && (
+                <p
+                    aria-hidden="true"
+                    className={`mt-3 hidden text-center font-mono text-[11px] lg:block ${MUTED}`}
                 >
-                    <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 fill-current">
-                        <path d="M12 2h2v12h-2zM2 2l9 6-9 6z" />
-                    </svg>
-                </button>
-            </div>
-        </article>
+                    scroll to tune · or use ← →
+                </p>
+            )}
+        </div>
     );
 }
 
@@ -239,6 +297,7 @@ export function VibeBento({
                 projects={projects}
                 active={active}
                 onSelect={choose}
+                hint={scroll}
                 className="max-md:order-1 md:col-span-2 md:mx-auto md:w-full md:max-w-[560px] lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:max-w-none"
             />
 
