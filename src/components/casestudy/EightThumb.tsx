@@ -111,9 +111,9 @@ export function EightThumb({
             threshold: 0.35,
         });
         io.observe(el);
-        const ro = new ResizeObserver(() => {
-            const r = el.getBoundingClientRect();
-            if (r.width) setMatrix(quadMatrix(SW, SH, r.width, r.height));
+        const ro = new ResizeObserver(([entry]) => {
+            const { width, height } = entry.contentRect;
+            if (width) setMatrix(quadMatrix(SW, SH, width, height));
         });
         ro.observe(el);
         return () => {
