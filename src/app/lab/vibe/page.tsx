@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { PROJECTS } from "@/components/VibeProjects";
 import { VibeTerminal } from "@/components/VibeTerminal";
+import { VibeWindows } from "@/components/VibeWindows";
 
 import { EditorDemo, InspectorDemo, InstallDemo } from "./Alternatives";
 
@@ -11,6 +12,12 @@ export const metadata: Metadata = {
 };
 
 const OPTIONS = [
+    {
+        letter: "E",
+        title: "Window cards (new)",
+        note: "Each project is its own little terminal window with its thumbnail and heading inside. Light window in light mode, dark in dark mode. The heading types in when the card scrolls into view.",
+        node: <VibeWindows projects={PROJECTS} />,
+    },
     {
         letter: "A",
         title: "Terminal",
