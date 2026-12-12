@@ -6,7 +6,7 @@ export function CaseStudies() {
     return (
         <section aria-labelledby="work-title" className="pt-20">
             <ProjectShowcase
-                className="mt-12"
+                className="mt-6 md:mt-12"
                 scroll
                 header={
                     <Reveal>

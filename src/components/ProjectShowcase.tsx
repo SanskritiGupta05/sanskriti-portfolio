@@ -1,12 +1,6 @@
 "use client";
 
-import {
-    AnimatePresence,
-    motion,
-    useMotionValueEvent,
-    useReducedMotion,
-    useScroll,
-} from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Figtree } from "next/font/google";
 import Image from "next/image";
 import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from "react";
@@ -16,6 +10,9 @@ import { shapes } from "@/components/about/pixel";
 import { AppxThumb } from "@/components/casestudy/AppxThumb";
 import { BounceThumb } from "@/components/casestudy/BounceThumb";
 import { EightThumb } from "@/components/casestudy/EightThumb";
+import { useScrollSelect } from "@/components/useScrollSelect";
+
+const PIN_QUERY = "(min-width: 768px), (max-width: 767px) and (min-height: 790px)";
 
 export const PROJECTS: {
     name: string;
@@ -127,69 +124,8 @@ export function ProjectShowcase({
     const reduce = useReducedMotion();
     const uid = useId();
     const active = PROJECTS[on];
-    const track = useRef<HTMLDivElement>(null);
-    const hold = useRef<number | null>(null);
-    const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
-
-    const pinned = useRef<HTMLDivElement>(null);
-
-    const wide = () => window.matchMedia("(min-width: 768px)").matches;
-
-    useEffect(() => {
-        const el = pinned.current;
-        const box = track.current;
-        if (!scroll || !el || !box) return;
-        const size = () => box.style.setProperty("--body-h", `${el.offsetHeight}px`);
-        const centre = () =>
-            box.style.setProperty(
-                "--pin",
-                `${Math.max(24, (window.innerHeight - el.offsetHeight) / 2)}px`,
-            );
-        size();
-        centre();
-        const ro = new ResizeObserver(size);
-        ro.observe(el);
-        const onResize = () => {
-            size();
-            centre();
-        };
-        window.addEventListener("resize", onResize);
-        return () => {
-            ro.disconnect();
-            window.removeEventListener("resize", onResize);
-        };
-    }, [scroll]);
-
-    useMotionValueEvent(scrollYProgress, "change", (v) => {
-        if (!scroll || !wide()) return;
-        const i = Math.min(PROJECTS.length - 1, Math.max(0, Math.floor(v * PROJECTS.length)));
-        if (hold.current !== null) {
-            if (i !== hold.current) return;
-            hold.current = null;
-        }
-        setOn(i);
-    });
-
-    const pick = (i: number) => {
-        setOn(i);
-        const el = track.current;
-        if (!scroll || !el || !wide()) return;
-        const top = el.getBoundingClientRect().top + window.scrollY;
-        const span = el.offsetHeight - window.innerHeight;
-        if (span <= 0) return;
-        hold.current = i;
-        window.addEventListener(
-            "scrollend",
-            () => {
-                hold.current = null;
-            },
-            { once: true },
-        );
-        window.scrollTo({
-            top: top + ((i + 0.5) / PROJECTS.length) * span,
-            behavior: reduce ? "auto" : "smooth",
-        });
-    };
+    const { track, pinned, pick } = useScrollSelect(PROJECTS.length, setOn, PIN_QUERY);
+    const choose = scroll ? pick : setOn;
 
     const body = (
         <div
@@ -210,8 +146,8 @@ export function ProjectShowcase({
                                     type="button"
                                     aria-expanded={open}
                                     aria-controls={`${uid}-${i}`}
-                                    onClick={() => pick(i)}
-                                    className={`flex w-full items-center gap-4 rounded-2xl py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${mark === "panel" ? "px-4" : ""}`}
+                                    onClick={() => choose(i)}
+                                    className={`flex w-full items-center gap-4 rounded-2xl py-3 text-left md:py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${mark === "panel" ? "px-4" : ""}`}
                                 >
                                     {mark === "pixel" ? (
                                         <span
@@ -264,7 +200,7 @@ export function ProjectShowcase({
                                 >
                                     <div className="overflow-hidden" inert={!open}>
                                         <div
-                                            className={`grid gap-4 pb-5 ${mark === "panel" ? "px-4 md:pl-14" : "md:pl-10"}`}
+                                            className={`grid gap-3 pb-7 md:gap-4 md:pb-5 ${mark === "panel" ? "px-4 md:pl-14" : "md:pl-10"}`}
                                         >
                                             <p
                                                 className={`${figtree.variable} text-[15px] leading-relaxed text-pretty text-ink [font-family:var(--font-read),system-ui,sans-serif]`}
@@ -337,9 +273,12 @@ export function ProjectShowcase({
                     "--pin": "15svh",
                 } as CSSProperties
             }
-            className="md:h-[calc(var(--body-h)+var(--steps)*40svh)]"
+            className="[@media(max-width:767px)_and_(min-height:790px)]:h-[calc(var(--body-h)+var(--steps)*60svh)] md:h-[calc(var(--body-h)+var(--steps)*40svh)]"
         >
-            <div ref={pinned} className="md:sticky md:top-[var(--pin)]">
+            <div
+                ref={pinned}
+                className="md:sticky md:top-[var(--pin)] [@media(max-width:767px)_and_(min-height:790px)]:sticky [@media(max-width:767px)_and_(min-height:790px)]:top-[var(--pin)]"
+            >
                 {header}
                 {body}
             </div>
