@@ -118,7 +118,7 @@ export function VibeBento({
                                     <span className="grid w-4 shrink-0 place-items-center">
                                         {on && <PixelArrow className="block size-4" />}
                                     </span>
-                                    <span className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-[#141318]">
+                                    <span className="relative size-11 shrink-0 overflow-hidden rounded-[3px] bg-[#141318]">
                                         <Image
                                             src={project.img}
                                             alt=""
