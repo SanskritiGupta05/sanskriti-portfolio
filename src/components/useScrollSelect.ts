@@ -5,7 +5,11 @@ import { useEffect, useRef } from "react";
 
 const WIDE = "(min-width: 768px)";
 
-export function useScrollSelect(count: number, select: (index: number) => void) {
+export function useScrollSelect(
+    count: number,
+    select: (index: number) => void,
+    query: string = WIDE,
+) {
     const track = useRef<HTMLDivElement>(null);
     const pinned = useRef<HTMLDivElement>(null);
     const hold = useRef<number | null>(null);
@@ -13,7 +17,7 @@ export function useScrollSelect(count: number, select: (index: number) => void) 
     const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
 
     useMotionValueEvent(scrollYProgress, "change", (value) => {
-        if (!window.matchMedia(WIDE).matches) return;
+        if (!window.matchMedia(query).matches) return;
         const index = Math.min(count - 1, Math.max(0, Math.floor(value * count)));
         if (hold.current !== null) {
             if (index !== hold.current) return;
@@ -50,7 +54,7 @@ export function useScrollSelect(count: number, select: (index: number) => void) 
     const pick = (index: number) => {
         select(index);
         const el = track.current;
-        if (!el || !window.matchMedia(WIDE).matches) return;
+        if (!el || !window.matchMedia(query).matches) return;
         const span = el.offsetHeight - window.innerHeight;
         if (span <= 0) return;
         hold.current = index;
