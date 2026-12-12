@@ -111,7 +111,7 @@ export function OffScreen() {
                     <Photo
                         src={pixelArt}
                         alt="Pixel-art Pikachu, a flower and a butterfly coloured with markers on grid notebooks"
-                        caption="pixel art, by hand"
+                        caption="pixel art"
                         tilt={-1.6}
                         at={1.8}
                         desk={[24, 160, 400]}
