@@ -1,8 +1,9 @@
 "use client";
 
+import { Volume2, VolumeX } from "lucide-react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import Image from "next/image";
-import { type ReactNode, useEffect, useRef } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 const RED = "#c8553b";
 
@@ -47,22 +48,46 @@ export function Clip({
 export function Reel() {
     const ref = useRef<HTMLVideoElement>(null);
     const still = useReducedMotion();
+    const seen = useInView(ref, { margin: "100px" });
+    const [muted, setMuted] = useState(true);
     useEffect(() => {
-        if (still) ref.current?.pause();
-    }, [still]);
+        const v = ref.current;
+        if (!v) return;
+        if (seen && (!still || !muted)) v.play().catch(() => {});
+        else v.pause();
+    }, [seen, still, muted]);
+    const toggle = () => {
+        const v = ref.current;
+        if (!v) return;
+        v.muted = !muted;
+        if (muted) {
+            v.currentTime = 0;
+            v.play().catch(() => {});
+        }
+        setMuted(!muted);
+    };
     return (
-        <div className="overflow-hidden rounded-[16px] border border-line bg-surface/40">
+        <div className="relative overflow-hidden rounded-[16px] border border-line bg-surface/40">
             <video
                 ref={ref}
-                src="/assets/cases/uxie/showreel.mp4"
-                poster="/assets/cases/uxie/showreel.jpg"
-                autoPlay={!still}
-                muted
+                src="/assets/cases/uxie/film.mp4"
+                poster="/assets/cases/uxie/film.jpg"
+                muted={muted}
                 loop
                 playsInline
-                aria-label="UXie showreel"
-                className="block aspect-[4/3] h-auto w-full object-cover"
+                preload="metadata"
+                aria-label="UXie launch film"
+                className="block aspect-video h-auto w-full object-cover"
             />
+            <button
+                type="button"
+                onClick={toggle}
+                aria-label={muted ? "Play with sound" : "Mute"}
+                className="label absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1.5 text-white backdrop-blur-sm transition hover:bg-black/85"
+            >
+                {muted ? <VolumeX className="size-3.5" /> : <Volume2 className="size-3.5" />}
+                {muted ? "Sound on" : "Sound off"}
+            </button>
         </div>
     );
 }
