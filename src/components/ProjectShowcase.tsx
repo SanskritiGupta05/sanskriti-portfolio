@@ -18,7 +18,7 @@ export const PROJECTS: {
     name: string;
     line: string;
     label: string;
-    logo: "bounce" | "appx" | "eight";
+    logo: "bounce" | "appx" | "eight" | "keploy";
     img: string;
     size: [number, number];
     href?: string;
@@ -49,6 +49,15 @@ export const PROJECTS: {
         size: [1440, 976],
         href: "/work/eight-money",
     },
+    {
+        name: "Keploy",
+        line: "Open-source test-case generation for developers: the VS Code extension UI, the sign-up flow, illustrations, social and event graphics.",
+        label: "Freelance",
+        logo: "keploy",
+        img: "/assets/cases/early-keploy.webp",
+        size: [1800, 1324],
+        href: "/work/keploy",
+    },
 ];
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-read", display: "swap" });
@@ -58,6 +67,18 @@ const EASE = [0.23, 1, 0.32, 1] as const;
 function Thumb({ logo, sizes }: { logo: string; sizes: string }) {
     if (logo === "bounce") return <BounceThumb sizes={sizes} />;
     if (logo === "appx") return <AppxThumb sizes={sizes} />;
+    if (logo === "keploy")
+        return (
+            <span className="relative block aspect-[1800/1324] w-full">
+                <Image
+                    src="/assets/cases/early-keploy.webp"
+                    alt=""
+                    fill
+                    sizes={sizes}
+                    className="object-cover"
+                />
+            </span>
+        );
     return <EightThumb sizes={sizes} />;
 }
 
@@ -339,7 +360,17 @@ export function WithYC({ name }: { name: string }) {
     );
 }
 
-export function Logo({ name }: { name: "bounce" | "appx" | "eight" }) {
+export function Logo({ name }: { name: "bounce" | "appx" | "eight" | "keploy" }) {
+    if (name === "keploy")
+        return (
+            <Image
+                src="/assets/cases/keploy/keploy-icon.webp"
+                alt=""
+                width={197}
+                height={251}
+                className="h-10 w-auto shrink-0"
+            />
+        );
     if (name === "bounce")
         return (
             <Image
