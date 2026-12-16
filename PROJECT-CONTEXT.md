@@ -993,3 +993,6 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 ### 2026-12-16 · Keploy back as a primary case study
 - `/work` redirects to the home page, so the Early Career list (the only link to `/work/keploy`) was hidden and the Keploy page had no way in.
 - Keploy is now the 4th card in the home page's primary case studies (`ProjectShowcase.tsx` `PROJECTS`): logo `keploy/keploy-icon.webp`, label "Freelance", static thumbnail `early-keploy.webp` (1800×1324), linking to `/work/keploy`.
+
+### 2026-12-16 · Primary case studies: preview follows the active row
+- On desktop the preview thumbnail now slides to line up with the top of the open case study row (`ProjectShowcase` measures the row's offset in the list and animates the preview's `y`). It is capped so the preview stays inside the list or the screen, so on short laptop screens the last card (Keploy) sits slightly higher than its row instead of running off the bottom.

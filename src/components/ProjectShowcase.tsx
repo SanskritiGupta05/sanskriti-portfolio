@@ -171,12 +171,36 @@ export function ProjectShowcase({
     const active = PROJECTS[on];
     const { track, pinned, pick } = useScrollSelect(PROJECTS.length, setOn, PIN_QUERY);
     const choose = scroll ? pick : setOn;
+    const list = useRef<HTMLUListElement>(null);
+    const stage = useRef<HTMLDivElement>(null);
+    const [shift, setShift] = useState(0);
+
+    useEffect(() => {
+        const ul = list.current;
+        const box = stage.current;
+        if (!ul || !box) return;
+        const measure = () => {
+            const row = ul.children[on] as HTMLElement | undefined;
+            if (!row) return;
+            const listRoom = ul.offsetHeight - box.offsetHeight;
+            const viewRoom =
+                window.innerHeight - 32 - ul.getBoundingClientRect().top - box.offsetHeight;
+            setShift(
+                Math.max(0, Math.min(row.offsetTop - ul.offsetTop, Math.max(listRoom, viewRoom))),
+            );
+        };
+        measure();
+        const ro = new ResizeObserver(measure);
+        ro.observe(ul);
+        ro.observe(box);
+        return () => ro.disconnect();
+    }, [on]);
 
     const body = (
         <div
-            className={`grid items-start gap-10 md:items-center md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 ${className}`}
+            className={`grid items-start gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 ${className}`}
         >
-            <ul className="grid">
+            <ul ref={list} className="grid">
                 {PROJECTS.map((p, i) => {
                     const open = i === on;
                     return (
@@ -285,7 +309,13 @@ export function ProjectShowcase({
                 })}
             </ul>
 
-            <div aria-hidden="true" className="relative hidden aspect-[1440/1024] md:block">
+            <motion.div
+                ref={stage}
+                aria-hidden="true"
+                animate={{ y: shift }}
+                transition={reduce ? { duration: 0 } : { duration: 0.35, ease: EASE }}
+                className="relative hidden aspect-[1440/1024] md:block"
+            >
                 <AnimatePresence initial={false}>
                     <motion.div
                         key={active.name}
@@ -293,7 +323,7 @@ export function ProjectShowcase({
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.28, ease: EASE }}
-                        className="absolute inset-0 grid place-items-center"
+                        className="absolute inset-0 grid content-start"
                     >
                         <Preview
                             href={active.href}
@@ -305,7 +335,7 @@ export function ProjectShowcase({
                         </Preview>
                     </motion.div>
                 </AnimatePresence>
-            </div>
+            </motion.div>
         </div>
     );
 
