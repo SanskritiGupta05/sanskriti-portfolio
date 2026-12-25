@@ -21,6 +21,13 @@ const CLIPS = [
         alt: "A tutor chat interface with lively message animations",
     },
     {
+        name: "lesson-complete",
+        w: 310,
+        h: 680,
+        screen: true,
+        alt: "A coding-lesson app on a phone: a brain mascot celebrates 'Lesson complete!' with a 92% accuracy bar, XP, streak and time, then a party pop and a 7 day streak screen",
+    },
+    {
         name: "pixel-buddy",
         w: 1920,
         h: 1150,

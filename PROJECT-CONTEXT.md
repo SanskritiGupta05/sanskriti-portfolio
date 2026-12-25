@@ -996,3 +996,8 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 
 ### 2026-12-16 · Primary case studies: preview follows the active row
 - On desktop the preview thumbnail now slides to line up with the top of the open case study row (`ProjectShowcase` measures the row's offset in the list and animates the preview's `y`). It is capped so the preview stays inside the list or the screen, so on short laptop screens the last card (Keploy) sits slightly higher than its row instead of running off the bottom.
+
+### 2026-12-26 · Lesson-complete video (carousel + playground)
+- New recording of a coding-lesson app (brain mascot, "Lesson complete!", 92% accuracy bar, party pop, 7 day streak) added in two cuts from the same 29.5s screen recording.
+- Home carousel: phone screen cropped out, `playground/carousel/lesson-complete.mp4` (310×680, 30fps) + `-poster.webp`, placed between the chat and pixel-buddy clips in `VideoCarousel` `CLIPS` (`screen: true`) so two phones never sit side by side.
+- Playground page: full framed phone, `playground/lesson-complete.mp4` (816×1028) + `-poster.jpg`, its own row in `pieces.ts` right after Spider-Verse/mood, no caption.

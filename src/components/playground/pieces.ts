@@ -56,6 +56,14 @@ export const ROWS: Piece[][] = [
     ],
     [
         vid(
+            "lesson-complete",
+            816,
+            1028,
+            "A coding-lesson app on a phone: a brain mascot celebrates 'Lesson complete!' with a 92% accuracy bar, XP, streak and time, then a party pop and a 7 day streak screen",
+        ),
+    ],
+    [
+        vid(
             "pixel-buddy",
             1920,
             1150,
