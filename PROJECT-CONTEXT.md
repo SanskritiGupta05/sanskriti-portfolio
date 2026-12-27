@@ -1004,3 +1004,6 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 
 ### 2026-12-28 · Home label: Selected work
 - The small label above "From problems to shipped products." now reads "Selected work" instead of "Primary case studies" (`CaseStudies.tsx`).
+
+### 2026-12-28 · Vibe-coded projects order
+- UX Laws comes first, then Spider-Verse, then Little Lights (`PROJECTS` in `VibeProjects.tsx`, used on the home page).

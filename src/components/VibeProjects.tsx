@@ -5,15 +5,6 @@ import type { VibeProject } from "./VibeCard";
 
 export const PROJECTS: VibeProject[] = [
     {
-        name: "Spider-Verse Interaction",
-        slug: "spider-verse",
-        line: "What if a mystery card could come to life? An interactive Spider-Verse-inspired experiment with a little cinematic magic.",
-        tags: ["Creative Coding", "AI"],
-        tools: ["chatgpt", "figma", "cursor", "xcode"],
-        img: "/assets/cases/spider-verse.webp",
-        href: "/work/spider-verse",
-    },
-    {
         name: "UX Laws: Learn Design Psychology",
         slug: "ux-laws",
         line: "An interactive way to explore UX laws, understand the psychology behind better design and make it easier to remember.",
@@ -21,6 +12,15 @@ export const PROJECTS: VibeProject[] = [
         tools: ["figma", "claude", "xcode"],
         img: "/assets/cases/uxie.webp",
         href: "/work/ux-laws",
+    },
+    {
+        name: "Spider-Verse Interaction",
+        slug: "spider-verse",
+        line: "What if a mystery card could come to life? An interactive Spider-Verse-inspired experiment with a little cinematic magic.",
+        tags: ["Creative Coding", "AI"],
+        tools: ["chatgpt", "figma", "cursor", "xcode"],
+        img: "/assets/cases/spider-verse.webp",
+        href: "/work/spider-verse",
     },
     {
         name: "Little Lights",
