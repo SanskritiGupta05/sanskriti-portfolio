@@ -129,7 +129,7 @@ function BracketNav({
     return (
         <nav
             aria-label="Contents"
-            className={`font-mono hidden md:sticky md:top-0 md:block md:max-h-dvh md:overflow-y-auto md:pr-4 md:pb-12 [scrollbar-width:none] [-webkit-text-stroke:0.5px_currentColor] md:pl-[max(24px,3vw)] md:pt-12`}
+            className={`font-mono hidden md:sticky md:top-0 md:block md:max-h-dvh md:overflow-y-auto md:pr-10 md:pb-12 [scrollbar-width:none] [-webkit-text-stroke:0.5px_currentColor] md:pl-[max(24px,3vw)] md:pt-12`}
         >
             <p className="mb-6 text-[13px] leading-6 tracking-[0.04em] text-head uppercase">
                 <Link
@@ -152,7 +152,7 @@ function BracketNav({
                             >
                                 <span
                                     aria-hidden="true"
-                                    className="relative flex w-[3ch] shrink-0 justify-between"
+                                    className="relative flex h-6 w-[3ch] shrink-0 justify-between"
                                 >
                                     <span>[</span>
                                     <span
@@ -290,9 +290,9 @@ export function CaseStudyFrame({
             style={{ "--cs-accent": accent, "--cs-brand": accentText } as React.CSSProperties}
         >
             {bar}
-            <div className="md:grid md:grid-cols-[minmax(220px,22vw)_1fr] md:items-start">
+            <div className="md:grid md:grid-cols-[minmax(256px,18vw)_1fr] md:items-start">
                 <BracketNav toc={toc} active={active} activeSub={activeSub} back={back} />
-                <div className="relative mt-4 ml-3 md:mt-3 md:ml-10">
+                <div className="relative mt-10 ml-3 md:mt-12 md:ml-6">
                     <Folder />
                     <div className="relative">
                         <PaperEdge />
