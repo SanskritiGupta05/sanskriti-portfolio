@@ -5,7 +5,7 @@ import { Reveal } from "./Reveal";
 function Head({ id }: { id?: string }) {
     return (
         <Reveal>
-            <span className="label">Primary case studies</span>
+            <span className="label">Selected work</span>
 
             <div className="relative mt-3 w-fit">
                 <h2 id={id} className="font-serif text-h2m text-head md:text-h2">

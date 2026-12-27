@@ -1001,3 +1001,6 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 - New recording of a coding-lesson app (brain mascot, "Lesson complete!", 92% accuracy bar, party pop, 7 day streak) added in two cuts from the same 29.5s screen recording.
 - Home carousel: phone screen cropped out, `playground/carousel/lesson-complete.mp4` (310×680, 30fps) + `-poster.webp`, placed between the chat and pixel-buddy clips in `VideoCarousel` `CLIPS` (`screen: true`) so two phones never sit side by side.
 - Playground page: full framed phone, `playground/lesson-complete.mp4` (816×1028) + `-poster.jpg`, its own row in `pieces.ts` right after Spider-Verse/mood, no caption.
+
+### 2026-12-28 · Home label: Selected work
+- The small label above "From problems to shipped products." now reads "Selected work" instead of "Primary case studies" (`CaseStudies.tsx`).
