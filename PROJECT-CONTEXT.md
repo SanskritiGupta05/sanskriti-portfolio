@@ -1040,4 +1040,4 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 - Skill pills: 6px side padding, 2px top and bottom, 8px corner radius (her exact values).
 - The speech bubble is a typewriter with one message at a time (`SpeechBubble.tsx`): types "Hey, i’m / Sanskriti", the name flashes to Japanese and back, it backspaces, then types "currently designing / at AppX (YC’21)" in the same bubble, and loops. The bubble has no fixed width: it grows and shrinks with the text. Its height stays at two lines so the page never moves.
 - Description: "I am a product designer with an engineering mindset, crafting thoughtful experiences through UX, Motion & AI-assisted design + dev."
-- The second button says "My work". The `/lab/hero` demo page is removed; older demos are in git history.
+- The second button says "Work". The `/lab/hero` demo page is removed; older demos are in git history.
