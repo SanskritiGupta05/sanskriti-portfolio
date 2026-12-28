@@ -7,13 +7,21 @@ import { ACTIVITIES, buildFrame, toSVG } from "../../assets/mascot/mascot.js";
 type Activity = keyof typeof ACTIVITIES;
 const ORDER = Object.keys(ACTIVITIES) as Activity[];
 const HOLD_MS = 7000;
+const FLUSH_LEFT: Record<Activity, string> = {
+    coffee: "-translate-x-[14.25%]",
+    reading: "-translate-x-[6.3%]",
+    ramen: "-translate-x-[13.5%]",
+    drawing: "translate-x-0",
+};
 
 export function Mascot({
     start = "coffee",
     className = "",
+    flushLeft = false,
 }: {
     start?: Activity;
     className?: string;
+    flushLeft?: boolean;
 }) {
     const [state, setState] = useState({ act: start, frame: 0, blink: false });
 
@@ -56,7 +64,7 @@ export function Mascot({
             onClick={next}
             aria-label={`Pixel Sanskriti, ${ACTIVITIES[state.act].label}. Click to change what she's doing.`}
             title={ACTIVITIES[state.act].label}
-            className={`block cursor-pointer [&_svg]:block [&_svg]:h-auto [&_svg]:w-full ${className}`}
+            className={`block cursor-pointer [&_svg]:block [&_svg]:h-auto [&_svg]:w-full ${flushLeft ? FLUSH_LEFT[state.act] : ""} ${className}`}
             dangerouslySetInnerHTML={{
                 __html: toSVG(buildFrame(state.act, state.frame, { blink: state.blink }), 300),
             }}

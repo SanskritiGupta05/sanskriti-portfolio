@@ -30,8 +30,8 @@ function Headline() {
 function Stacked() {
     return (
         <section className="mx-auto max-w-[600px] pt-2 pb-2">
-            <Reveal order={0} className="flex items-center gap-4">
-                <Mascot start="coffee" className="-ml-5 w-[128px] shrink-0" />
+            <Reveal order={0} className="flex items-center gap-3">
+                <Mascot start="coffee" flushLeft className="w-[128px] shrink-0" />
                 <Bubble tail={TAIL_LEFT} />
             </Reveal>
             <div className="mt-4 grid gap-4">
@@ -44,9 +44,10 @@ function Stacked() {
                         Currently designing at <AppXChip />
                     </p>
                     <p className="max-w-[56ch] text-base text-pretty text-[var(--muted-ink)]">
-                        Product designer with an engineering mindset, bringing ideas to life through
-                        thoughtful UX, visual storytelling, motion and{" "}
-                        <span className="whitespace-nowrap">AI-assisted</span> design + dev.
+                        Product designer with an engineering mindset, crafting thoughtful
+                        experiences through UX, motion and{" "}
+                        <span className="whitespace-nowrap">AI-assisted</span>{" "}
+                        <span className="whitespace-nowrap">design + dev.</span>
                     </p>
                 </Reveal>
                 <Reveal order={3} className="pt-1">
