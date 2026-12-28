@@ -285,11 +285,11 @@ export function Keyword({
     const [shift, setShift] = useState(0);
     const root = useRef<HTMLSpanElement>(null);
     const pointer = useRef("mouse");
+    const touched = useRef(false);
     const mid = (tools.length - 1) / 2;
 
     useEffect(() => {
         if (hint === undefined || !tools.length) return;
-        if (!window.matchMedia("(hover: none)").matches) return;
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const on = window.setTimeout(
             () => {
@@ -299,7 +299,7 @@ export function Keyword({
         );
         const off = window.setTimeout(
             () => {
-                if (!hintsStopped) setOpen(false);
+                if (!touched.current) setOpen(false);
             },
             HINT_START + hint * HINT_STEP + HINT_SHOW,
         );
@@ -333,11 +333,17 @@ export function Keyword({
         <span
             ref={root}
             className="relative inline-block touch-manipulation [-webkit-tap-highlight-color:transparent]"
-            onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
+            onPointerEnter={(e) => {
+                if (e.pointerType !== "mouse") return;
+                hintsStopped = true;
+                touched.current = true;
+                setOpen(true);
+            }}
             onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
             onPointerDown={(e) => {
                 pointer.current = e.pointerType;
                 hintsStopped = true;
+                touched.current = true;
             }}
             onFocus={(e) => e.currentTarget.matches(":focus-visible") && setOpen(true)}
             onBlur={() => setOpen(false)}

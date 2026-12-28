@@ -1020,6 +1020,7 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 ### 2026-12-28 · Home hero is now demo A
 - Her pick. Left-aligned: mascot and bubble, "Designing at the intersection of technology and curiosity.", "Currently designing at" + AppX pill, short description, smaller blossom buttons. Lives in `src/components/home/` (`HeroSection`, `HeroGreeting`, `HeroBio`, `AppXChip`); `AppXBadge` removed. On `/lab/hero`, "Now" is this hero, next to B and C.
 - UX, motion and AI-assisted design + dev each have a small two-tone colour icon (`SkillIcons.tsx`: blue tiles and cursor, purple trailing circles, orange sparkle), after her pill reference. `Keyword` takes an `icon`. The tags and the AppX pill are pure white with neutral grey outlines and shadows: she doesn't like beige tags.
+- The tags' tool icons now pop up by themselves on desktop too (her ask), same as phones: once per load, one tag at a time from 3s. Hovering or tapping any tag stops the sequence; off for reduced motion.
 - Still on the old headline: the link preview image, its alt text and `/lab/og-render`.
 
 ### 2026-12-28 · "Selected work" tag
