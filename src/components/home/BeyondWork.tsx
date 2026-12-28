@@ -378,7 +378,7 @@ export function BeyondWork() {
                             Beyond product work.
                         </h2>
                         <Daruma
-                            className="absolute bottom-0 left-full ml-8 hidden md:block"
+                            className="absolute bottom-0 left-full ml-6 hidden md:block"
                             px={1.9}
                         />
                     </div>
