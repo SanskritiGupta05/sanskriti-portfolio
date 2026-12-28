@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useAnimationControls, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const W = 34;
 const H = 38;
@@ -23,7 +23,7 @@ const C = {
 type Cell = string | null;
 type Grid = Cell[][];
 type Tone = { base: string; hi: string; shade: string };
-type Look = "waiting" | "blink" | "wish" | "wishBlink";
+type Look = "open" | "blink" | "happy";
 
 const inEllipse = (x: number, y: number, cx: number, cy: number, rx: number, ry: number) =>
     ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1;
@@ -52,9 +52,10 @@ const stamp = (g: Grid, rows: string[], x0: number, y0: number, key: Record<stri
     );
 
 const BROW = ["..####", "######", "##...."];
-const EYE = [".####.", "#wwww#", "#wwww#", "#wwww#", "#wwww#", ".####."];
-const EYE_INKED = [".####.", "#wwww#", "#w##w#", "#w##w#", "#wwww#", ".####."];
+const EYE_OPEN = [".####.", "#wwww#", "#w##w#", "#w##w#", "#wwww#", ".####."];
 const EYE_SHUT = ["......", "......", "......", "#....#", ".####.", "......"];
+const EYE_HAPPY = ["......", "..##..", ".#..#.", "#....#", "......", "......"];
+const EYES: Record<Look, string[]> = { open: EYE_OPEN, blink: EYE_SHUT, happy: EYE_HAPPY };
 const MOUTH = ["#....#", ".####."];
 const BELLY = [
     "g....gg....g",
@@ -80,12 +81,10 @@ function draw(look: Look): Grid {
         shade: C.faceShade,
     });
     const ink = { "#": C.ink, w: C.white };
-    const shut = look === "blink" || look === "wishBlink";
-    const wished = look === "wish" || look === "wishBlink";
     stamp(g, flip(BROW), 9, 8, ink);
     stamp(g, BROW, 19, 8, ink);
-    stamp(g, shut ? EYE_SHUT : EYE_INKED, 9, 12, ink);
-    stamp(g, shut ? EYE_SHUT : wished ? EYE_INKED : EYE, 19, 12, ink);
+    stamp(g, EYES[look], 9, 12, ink);
+    stamp(g, EYES[look], 19, 12, ink);
     stamp(g, ["bb"], 8, 19, { b: C.blush });
     stamp(g, ["bb"], 24, 19, { b: C.blush });
     stamp(g, MOUTH, 14, 20, ink);
@@ -94,17 +93,19 @@ function draw(look: Look): Grid {
 }
 
 const LOOKS: Record<Look, Grid> = {
-    waiting: draw("waiting"),
+    open: draw("open"),
     blink: draw("blink"),
-    wish: draw("wish"),
-    wishBlink: draw("wishBlink"),
+    happy: draw("happy"),
 };
 
 export function Daruma({ className = "", px = 2 }: { className?: string; px?: number }) {
     const still = useReducedMotion();
     const controls = useAnimationControls();
     const [shut, setShut] = useState(false);
-    const [wished, setWished] = useState(false);
+    const [happy, setHappy] = useState(false);
+    const calm = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+    useEffect(() => () => clearTimeout(calm.current), []);
 
     useEffect(() => {
         if (still) return;
@@ -119,8 +120,10 @@ export function Daruma({ className = "", px = 2 }: { className?: string; px?: nu
         };
     }, [still]);
 
-    const wish = () => {
-        setWished((w) => !w);
+    const nudge = () => {
+        setHappy(true);
+        clearTimeout(calm.current);
+        calm.current = setTimeout(() => setHappy(false), 1300);
         if (still) return;
         controls.start({
             rotate: [0, -16, 12, -8, 5, -2, 0],
@@ -128,14 +131,14 @@ export function Daruma({ className = "", px = 2 }: { className?: string; px?: nu
         });
     };
 
-    const look: Look = wished ? (shut ? "wishBlink" : "wish") : shut ? "blink" : "waiting";
+    const look: Look = happy ? "happy" : shut ? "blink" : "open";
 
     return (
         <button
             type="button"
-            onClick={wish}
-            aria-label="Make a wish on the daruma"
-            title="Make a wish!"
+            onClick={nudge}
+            aria-label="Nudge the little pixel daruma"
+            title="Give me a nudge!"
             className={`cursor-pointer transition-transform hover:-rotate-6 active:scale-95 ${className}`}
         >
             <motion.svg

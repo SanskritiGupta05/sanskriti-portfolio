@@ -1047,4 +1047,4 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 
 ### 2026-12-29 · Beyond product work header
 - Now matches the other two Home headers: left-aligned, `SectionTag` ("Playground & about", compass keycap), serif heading, pixel character beside it from `md` up. The red underline and ticks are gone. Her intro line stays, left-aligned under the heading.
-- New `src/components/Daruma.tsx`: shaded pixel daruma in the LuckyCat / Tamagotchi style. It blinks; a click rocks it and paints its second eye (click again to clear). Reduced motion: no blink or rocking.
+- New `src/components/Daruma.tsx`: shaded pixel daruma in the LuckyCat / Tamagotchi style. Both eyes are painted from the start (her ask). It blinks; a click rocks it and gives it happy closed eyes for a moment. Reduced motion: no blink or rocking.
