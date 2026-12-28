@@ -45,9 +45,23 @@ function Stacked() {
                     </p>
                     <p className="max-w-[56ch] text-base text-pretty text-[var(--muted-ink)]">
                         Product designer with an engineering mindset, crafting thoughtful
-                        experiences through UX, motion and{" "}
-                        <span className="whitespace-nowrap">AI-assisted</span>{" "}
-                        <span className="whitespace-nowrap">design + dev.</span>
+                        experiences through{" "}
+                        <Keyword tone="quiet" hint={0} tools={["figjam", "cursor", "flow"]}>
+                            UX
+                        </Keyword>
+                        ,{" "}
+                        <Keyword tone="quiet" hint={1} tools={["jitter", "figmaMotion", "claude"]}>
+                            motion
+                        </Keyword>{" "}
+                        and{" "}
+                        <Keyword
+                            tone="quiet"
+                            hint={2}
+                            tools={["claude", "cursorAI", "github", "xcode", "vscode"]}
+                        >
+                            AI-assisted design + dev
+                        </Keyword>
+                        .
                     </p>
                 </Reveal>
                 <Reveal order={3} className="pt-1">

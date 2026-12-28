@@ -261,16 +261,23 @@ const HINT_START = 3000;
 const HINT_STEP = 2000;
 const HINT_SHOW = 1700;
 
+const TONES = {
+    blush: "border-[#e8a596] bg-[#fdece6] text-[#b53424] dark:border-[#7a3a2e] dark:bg-[#3a201d] dark:text-[#f2a08c]",
+    quiet: "border-[#dfd9cf] bg-[#f4f1ec] whitespace-nowrap text-ink dark:border-[#443e4a] dark:bg-[#27232d]",
+};
+
 let hintsStopped = false;
 
 export function Keyword({
     children,
     tools = [],
     hint,
+    tone = "blush",
 }: {
     children: React.ReactNode;
     tools?: Tool[];
     hint?: number;
+    tone?: keyof typeof TONES;
 }) {
     const [open, setOpen] = useState(false);
     const [shift, setShift] = useState(0);
@@ -351,7 +358,7 @@ export function Keyword({
             <motion.span
                 animate={open ? { y: -2, rotate: -2 } : { y: 0, rotate: 0 }}
                 transition={{ type: "spring", stiffness: 500, damping: 24 }}
-                className="inline-block cursor-default rounded-md border-b-[1.5px] border-[#e8a596] bg-[#fdece6] px-1.5 leading-[1.5] text-[#b53424] dark:border-[#7a3a2e] dark:bg-[#3a201d] dark:text-[#f2a08c]"
+                className={`inline-block cursor-default rounded-md border-b-[1.5px] px-1.5 leading-[1.5] ${TONES[tone]}`}
             >
                 {children}
             </motion.span>
