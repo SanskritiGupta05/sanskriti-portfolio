@@ -1007,3 +1007,7 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 
 ### 2026-12-28 · Vibe-coded projects order
 - UX Laws comes first, then Spider-Verse, then Little Lights (`PROJECTS` in `VibeProjects.tsx`, used on the home page).
+
+### 2026-12-28 · Hero demos (lab only, waiting for her pick)
+- Her ask, after a left-aligned reference: mascot on the left, bio split up so it doesn't overwhelm, smaller buttons. Three versions on `/lab/hero` (`src/app/lab/hero/`), with "Now" for comparison: **A** stacked, AppX chip, small blossom buttons; **B** mascot beside the text, skills as chips, plain small pills; **C** each headline line with its own detail, one button plus a Résumé link.
+- The real hero is unchanged. The watercolour measures the hero's children, so keep the order greeting, then a grid of title, bio, actions.
