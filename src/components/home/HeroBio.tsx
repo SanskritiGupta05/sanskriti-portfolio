@@ -27,7 +27,7 @@ export function HeroBio() {
                     hint={1}
                     tools={["jitter", "figmaMotion", "claude"]}
                 >
-                    motion
+                    Motion
                 </Keyword>{" "}
                 and{" "}
                 <Keyword
