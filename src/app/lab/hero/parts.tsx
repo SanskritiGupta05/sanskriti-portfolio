@@ -11,6 +11,14 @@ const LACQUER =
     "bg-[linear-gradient(#d84c37,#bb3826)] text-[#fff6ea] shadow-[inset_0_1px_0_rgba(255,232,220,0.4),0_2px_0_#8f2618,0_8px_14px_-8px_rgba(124,32,15,0.5)]";
 const PAPER =
     "border border-[#f0dcbc] bg-[#fffaf1] text-[#b53424] shadow-[0_2px_0_#ebd2a8,0_8px_14px_-10px_rgba(140,79,31,0.5)]";
+const KEYCAP = [
+    "inline-flex h-9 items-center gap-2 rounded-[10px] pr-3.5 pl-2.5 text-base leading-none whitespace-nowrap select-none",
+    "transition-[rotate,translate,box-shadow,color,background-color] duration-200 ease-out group-hover/key:-translate-y-0.5 group-hover/key:-rotate-3 motion-reduce:group-hover/key:translate-y-0 motion-reduce:group-hover/key:rotate-0",
+    "bg-[#fbfaf8] text-[#1c1b19] shadow-[inset_0_1px_0_#ffffff,0_0_0_1px_rgba(70,55,40,0.08),0_2px_0_#e3ded6,0_6px_10px_-6px_rgba(60,45,30,0.2)]",
+    "group-hover/key:shadow-[inset_0_1px_0_#ffffff,0_0_0_1px_rgba(70,55,40,0.08),0_2px_0_#e3ded6,0_12px_16px_-8px_rgba(60,45,30,0.26)]",
+    "dark:bg-[#312c38] dark:text-[#faf3e6] dark:shadow-[inset_0_1.5px_0_rgba(255,255,255,0.18),inset_0_-8px_10px_-8px_rgba(0,0,0,0.5),0_0_0_0.5px_rgba(0,0,0,0.5),0_3px_0_#17141b,0_5px_5px_-1px_rgba(0,0,0,0.4),0_14px_18px_-10px_rgba(0,0,0,0.7)]",
+    "dark:group-hover/key:bg-[#f1eeea] dark:group-hover/key:text-[#1c1b19] dark:group-hover/key:shadow-[inset_0_1.5px_0_#ffffff,0_3px_0_#b9b2a8,0_9px_9px_-2px_rgba(0,0,0,0.4),0_22px_24px_-12px_rgba(0,0,0,0.8)]",
+].join(" ");
 
 export function Bubble({ className = "", tail }: { className?: string; tail: string }) {
     return (
@@ -30,14 +38,16 @@ export function Bubble({ className = "", tail }: { className?: string; tail: str
 
 export function AppXChip() {
     return (
-        <span className="inline-flex h-8 items-center gap-2 rounded-lg border border-line bg-bg pr-3 pl-2 text-sm whitespace-nowrap text-head shadow-[0_6px_14px_-9px_rgba(60,40,20,0.35)]">
-            <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 rounded-[3px]">
-                <path
-                    fill="#F26522"
-                    d="M0 24V0h24v24H0zM6.951 5.896l4.112 7.708v5.064h1.583v-4.972l4.148-7.799h-1.749l-2.457 4.875c-.372.745-.688 1.434-.688 1.434s-.297-.708-.651-1.434L8.831 5.896h-1.88z"
-                />
-            </svg>
-            <span>AppX (YC&apos;21)</span>
+        <span className="group/key inline-flex cursor-default">
+            <span className={KEYCAP}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 rounded-[3.5px]">
+                    <path
+                        fill="#F26522"
+                        d="M0 24V0h24v24H0zM6.951 5.896l4.112 7.708v5.064h1.583v-4.972l4.148-7.799h-1.749l-2.457 4.875c-.372.745-.688 1.434-.688 1.434s-.297-.708-.651-1.434L8.831 5.896h-1.88z"
+                    />
+                </svg>
+                <span className="[-webkit-text-stroke:0.3px_currentColor]">AppX (YC&apos;21)</span>
+            </span>
         </span>
     );
 }
