@@ -5,7 +5,8 @@ import { AIIcon, MotionIcon, UXIcon } from "./SkillIcons";
 export function HeroBio() {
     return (
         <p className="text-sm leading-[2.15] text-pretty text-ink/80 [-webkit-text-stroke:0.2px_currentColor]">
-            Product designer with an engineering mindset, crafting thoughtful experiences through{" "}
+            I am a product designer with an engineering mindset, crafting thoughtful experiences
+            through{" "}
             <Keyword tone="quiet" icon={<UXIcon />} hint={0} tools={["figjam", "cursor", "flow"]}>
                 UX
             </Keyword>
@@ -18,7 +19,7 @@ export function HeroBio() {
             >
                 Motion
             </Keyword>{" "}
-            and{" "}
+            &amp;{" "}
             <Keyword
                 tone="quiet"
                 icon={<AIIcon />}

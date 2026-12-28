@@ -263,7 +263,7 @@ const HINT_SHOW = 1700;
 
 const TONES = {
     blush: "rounded-md px-1.5 border-b-[1.5px] border-[#e8a596] bg-[#fdece6] text-[#b53424] dark:border-[#7a3a2e] dark:bg-[#3a201d] dark:text-[#f2a08c]",
-    quiet: "rounded-[5px] bg-white px-2 py-[3px] whitespace-nowrap text-ink shadow-[0_0_0_1px_rgba(20,20,30,0.045),0_1px_2px_rgba(20,20,30,0.08),0_5px_10px_-3px_rgba(20,20,30,0.15)] dark:bg-[#27232d] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_2px_4px_rgba(0,0,0,0.3)]",
+    quiet: "rounded-[8px] bg-white px-1.5 py-0.5 whitespace-nowrap text-ink shadow-[0_0_0_1px_rgba(20,20,30,0.045),0_1px_2px_rgba(20,20,30,0.08),0_5px_10px_-3px_rgba(20,20,30,0.15)] dark:bg-[#27232d] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_2px_4px_rgba(0,0,0,0.3)]",
 };
 
 let hintsStopped = false;

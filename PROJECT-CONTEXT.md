@@ -1032,11 +1032,12 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 ### 2026-12-29 · Typography across the site (Emil Kowalski's guidance, her ask)
 - Large serif type now has size-specific tracking and tighter leading, set on the tokens in `globals.css`: h2 36px -0.02em / 1.1, h2m 28px -0.02em / 1.15, h1 24px -0.015em / 1.25, h1m 18px -0.01em / 1.3. Same idea on the About titles, project names, footer wish and case-study titles (`casestudy/type.ts`).
 - Case-study paragraphs were about 120 characters per line. The frame rule in `Margin.tsx` now caps them at `56ch` (about 75), and `TYPE.measure` does the same for captions, lists and header text. Body leading is 1.6. This is narrower than her Figma frames on purpose.
-- All `p` text uses `text-wrap: pretty`.
+- All `p` text uses `text-wrap-style: pretty` (not the `text-wrap` shorthand, which undoes an inherited `whitespace-nowrap`).
 
 ### 2026-12-29 · Hero: quieter header, buttons and pills
 - Header is 32px on desktop (`text-h1l`), 24px on phones, 20px under 375px.
 - `SakuraButtonLink` has a `small` size, used only in the hero: 34px tall, label centred on the button, smaller sprig, softer shadow, and the wave pattern on both tones (gold on the cream one). Other pages keep the 48px size.
-- Skill pills have more padding (8px sides, 3px top and bottom) and a 5px corner radius.
-- AppX now lives in the speech bubble (her pick): "Hey, i’m / Sanskriti / currently designing at AppX (YC’21)" (`AppXLine.tsx`). The bubble keeps one size. The greeting shows first, the AppX line follows word by word about a second later and stays, and the name keeps swapping to Japanese. Phones break the line after "designing".
+- Skill pills: 6px side padding, 2px top and bottom, 8px corner radius (her exact values).
+- The speech bubble is a typewriter with one message at a time (`SpeechBubble.tsx`): types "Hey, i’m / Sanskriti", the name flashes to Japanese and back, it backspaces, then types "currently designing / at AppX (YC’21)" in the same bubble, and loops. The bubble has no fixed width: it grows and shrinks with the text. Its height stays at two lines so the page never moves.
+- Description: "I am a product designer with an engineering mindset, crafting thoughtful experiences through UX, Motion & AI-assisted design + dev."
 - The second button says "My work". The `/lab/hero` demo page is removed; older demos are in git history.

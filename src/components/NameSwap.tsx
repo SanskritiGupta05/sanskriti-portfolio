@@ -1,17 +1,13 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 const EN = ["Sa", "n", "s", "kri", "ti"];
 const JA = ["サ", "ン", "ス", "クリ", "ティ"];
-const START_MS = 2500;
-const HOLD_MS = 4000;
 const EASE = [0.4, 0, 0.2, 1] as const;
 
-export function NameSwap({ className = "" }: { className?: string }) {
-    const reduce = useReducedMotion();
-    const [ja, setJa] = useState(false);
+export function NameSwap({ ja, className = "" }: { ja: boolean; className?: string }) {
     const [w, setW] = useState<{ en: number; ja: number } | null>(null);
     const enRef = useRef<HTMLSpanElement>(null);
     const jaRef = useRef<HTMLSpanElement>(null);
@@ -22,15 +18,6 @@ export function NameSwap({ className = "" }: { className?: string }) {
         measure();
         document.fonts?.ready.then(measure);
     }, []);
-
-    useEffect(() => {
-        if (reduce) return;
-        let timer = window.setTimeout(function tick() {
-            setJa((v) => !v);
-            timer = window.setTimeout(tick, HOLD_MS);
-        }, START_MS);
-        return () => window.clearTimeout(timer);
-    }, [reduce]);
 
     const layer = (parts: string[], shown: boolean) =>
         parts.map((p, i) => (

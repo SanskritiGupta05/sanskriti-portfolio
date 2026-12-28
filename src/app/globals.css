@@ -109,6 +109,12 @@
     --text-sm--line-height: 1.5;
 }
 
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
 /* Night sky on the home hero (NightSky.tsx). */
 @keyframes twinkle {
     0%,
@@ -207,7 +213,7 @@
         }
     }
     p {
-        text-wrap: pretty;
+        text-wrap-style: pretty;
     }
     * {
         @apply border-border outline-ring/50;
