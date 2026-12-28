@@ -33,7 +33,13 @@ export function HeroSection() {
                         >
                             Résumé
                         </SakuraButtonLink>
-                        <SakuraButtonLink href="/#work" tone="paper" finish="raised" small>
+                        <SakuraButtonLink
+                            href="/#work"
+                            tone="paper"
+                            finish="raised"
+                            small
+                            className="px-[43px]"
+                        >
                             Work
                         </SakuraButtonLink>
                     </div>
