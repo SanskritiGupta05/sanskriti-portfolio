@@ -30,6 +30,7 @@ export function HeroSection() {
                             rel="noopener noreferrer"
                             finish="raised"
                             small
+                            className="w-[122px] px-0"
                         >
                             Résumé
                         </SakuraButtonLink>
@@ -38,7 +39,7 @@ export function HeroSection() {
                             tone="paper"
                             finish="raised"
                             small
-                            className="px-[43px]"
+                            className="w-[122px] px-0"
                         >
                             Work
                         </SakuraButtonLink>
