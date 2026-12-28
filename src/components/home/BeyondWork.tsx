@@ -371,7 +371,7 @@ export function BeyondWork() {
             <Reveal>
                 <div className={`transition-[opacity,filter] duration-300 ${dimText}`}>
                     <SectionTag icon={<Compass className="size-4" strokeWidth={1.5} />}>
-                        Playground &amp; about
+                        The other side
                     </SectionTag>
                     <div className="relative mt-4 w-fit">
                         <h2 id="beyond-title" className="font-serif text-h2m text-head md:text-h2">
@@ -382,10 +382,6 @@ export function BeyondWork() {
                             px={1.9}
                         />
                     </div>
-                    <p className="printed mt-4 max-w-[60ch] text-pretty">
-                        The other side of my design life: my journey, my interests, and the little
-                        experiments I build for fun.
-                    </p>
                 </div>
             </Reveal>
 

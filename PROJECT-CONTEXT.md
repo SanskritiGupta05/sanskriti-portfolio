@@ -1046,5 +1046,5 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 - `early-keploy.webp` has rounded, transparent corners baked in (radius 106px on 1800px wide). In `ProjectShowcase.tsx` its white frame now follows that curve at every width (`KEPLOY_FRAME`), so the white border is even all the way round. The other thumbnails have square artwork and keep the standard frame.
 
 ### 2026-12-29 · Beyond product work header
-- Now matches the other two Home headers: left-aligned, `SectionTag` ("Playground & about", compass keycap), serif heading, pixel character beside it from `md` up. The red underline and ticks are gone. Her intro line stays, left-aligned under the heading.
+- Now matches the other two Home headers: left-aligned, `SectionTag` ("The other side", compass keycap), serif heading, pixel character beside it from `md` up. The red underline and ticks are gone. The intro line is removed (her ask), like the other two headers.
 - New `src/components/Daruma.tsx`: shaded pixel daruma in the LuckyCat / Tamagotchi style. Both eyes are painted from the start (her ask). It blinks; a click rocks it and gives it happy closed eyes for a moment. Reduced motion: no blink or rocking.
