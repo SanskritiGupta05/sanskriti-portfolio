@@ -11,10 +11,9 @@ import { Nav } from "@/components/Nav";
 import { VideoCarousel } from "@/components/playground/VideoCarousel";
 import { Reveal } from "@/components/Reveal";
 
-import { AppXChip, BlossomButtons, Bubble, ButtonAndLink, PlainButtons, Row } from "./parts";
+import { Bubble, ButtonAndLink, PlainButtons, Row } from "./parts";
 
 const HEAD = "font-serif text-h1m text-head md:text-h1";
-const TAIL_LEFT = "top-1/2 -left-[5px] -translate-y-1/2 border-b border-l";
 const TAIL_DOWN = "-bottom-[5px] left-1/2 -translate-x-1/2 border-r border-b";
 
 function Headline() {
@@ -24,51 +23,6 @@ function Headline() {
             <span className="whitespace-nowrap">Engineering is my foundation.</span>{" "}
             <span className="font-worn whitespace-nowrap">Curiosity is my compass.</span>
         </>
-    );
-}
-
-function Stacked() {
-    return (
-        <section className="mx-auto max-w-[600px] pt-2 pb-2">
-            <Reveal order={0} className="flex items-center gap-3">
-                <Mascot start="coffee" flushLeft className="w-[128px] shrink-0" />
-                <Bubble tail={TAIL_LEFT} />
-            </Reveal>
-            <div className="mt-4 grid gap-4">
-                <Reveal as="h1" order={1} className={HEAD}>
-                    Designing at the intersection of <br />
-                    <span className="font-worn whitespace-nowrap">technology and curiosity.</span>
-                </Reveal>
-                <Reveal order={2} className="grid gap-3">
-                    <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-base">
-                        Currently designing at <AppXChip />
-                    </p>
-                    <p className="max-w-[56ch] text-base text-pretty text-[var(--muted-ink)]">
-                        Product designer with an engineering mindset, crafting thoughtful
-                        experiences through{" "}
-                        <Keyword tone="quiet" hint={0} tools={["figjam", "cursor", "flow"]}>
-                            UX
-                        </Keyword>
-                        ,{" "}
-                        <Keyword tone="quiet" hint={1} tools={["jitter", "figmaMotion", "claude"]}>
-                            motion
-                        </Keyword>{" "}
-                        and{" "}
-                        <Keyword
-                            tone="quiet"
-                            hint={2}
-                            tools={["claude", "cursorAI", "github", "xcode", "vscode"]}
-                        >
-                            AI-assisted design + dev
-                        </Keyword>
-                        .
-                    </p>
-                </Reveal>
-                <Reveal order={3} className="pt-1">
-                    <BlossomButtons />
-                </Reveal>
-            </div>
-        </section>
     );
 }
 
@@ -165,13 +119,12 @@ function LineByLine() {
 
 const DEMOS = [
     { name: "Now", label: "", Hero: HeroSection },
-    { name: "A", label: "Stacked", Hero: Stacked },
     { name: "B", label: "Side by side", Hero: SideBySide },
     { name: "C", label: "Line by line", Hero: LineByLine },
 ];
 
 export function HeroDemos() {
-    const [active, setActive] = useState(1);
+    const [active, setActive] = useState(0);
     const { Hero } = DEMOS[active];
 
     return (

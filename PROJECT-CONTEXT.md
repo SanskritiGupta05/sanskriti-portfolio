@@ -1015,7 +1015,12 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 - In A's description, UX, motion and AI-assisted design + dev are subtle neutral tags (her ask): `Keyword` with `tone="quiet"`, same tool pop-outs as the red ones.
 - A's mascot uses `flushLeft` on `Mascot`: each pose starts at a different point in its picture, so each has its own shift to line the figure up with the text's left edge (sparkles may hang outside). Any redrawn or new pose needs its value in `FLUSH_LEFT`.
 - A and B show the headline in two lines on desktop (her ask), as on the live hero; phones keep one sentence per line.
-- The real hero is unchanged. The watercolour measures the hero's children, so keep the order greeting, then a grid of title, bio, actions.
+- The watercolour measures the hero's children, so keep the order greeting, then a grid of title, bio, actions.
+
+### 2026-12-28 · Home hero is now demo A
+- Her pick. Left-aligned: mascot and bubble, "Designing at the intersection of technology and curiosity.", "Currently designing at" + AppX pill, short description, smaller blossom buttons. Lives in `src/components/home/` (`HeroSection`, `HeroGreeting`, `HeroBio`, `AppXChip`); `AppXBadge` removed. On `/lab/hero`, "Now" is this hero, next to B and C.
+- UX, motion and AI-assisted design + dev each have a small two-tone colour icon (`SkillIcons.tsx`: blue tiles and cursor, purple trailing circles, orange sparkle), after her pill reference. `Keyword` takes an `icon`. The tags and the AppX pill are pure white with neutral grey outlines and shadows: she doesn't like beige tags.
+- Still on the old headline: the link preview image, its alt text and `/lab/og-render`.
 
 ### 2026-12-28 · "Selected work" tag
 - Now the same tag as "Vibe-coded projects" (her ask): cream key plus red chip, shared in `src/components/SectionTag.tsx`. Selected work has a small folder on the key.

@@ -262,8 +262,8 @@ const HINT_STEP = 2000;
 const HINT_SHOW = 1700;
 
 const TONES = {
-    blush: "border-[#e8a596] bg-[#fdece6] text-[#b53424] dark:border-[#7a3a2e] dark:bg-[#3a201d] dark:text-[#f2a08c]",
-    quiet: "border-[#dfd9cf] bg-[#f4f1ec] whitespace-nowrap text-ink dark:border-[#443e4a] dark:bg-[#27232d]",
+    blush: "rounded-md border-b-[1.5px] border-[#e8a596] bg-[#fdece6] text-[#b53424] dark:border-[#7a3a2e] dark:bg-[#3a201d] dark:text-[#f2a08c]",
+    quiet: "rounded-[7px] bg-white whitespace-nowrap text-ink shadow-[0_0_0_1px_rgba(20,20,30,0.08),0_1px_2px_rgba(20,20,30,0.06),0_4px_8px_-4px_rgba(20,20,30,0.1)] dark:bg-[#27232d] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_2px_4px_rgba(0,0,0,0.3)]",
 };
 
 let hintsStopped = false;
@@ -273,11 +273,13 @@ export function Keyword({
     tools = [],
     hint,
     tone = "blush",
+    icon,
 }: {
     children: React.ReactNode;
     tools?: Tool[];
     hint?: number;
     tone?: keyof typeof TONES;
+    icon?: React.ReactNode;
 }) {
     const [open, setOpen] = useState(false);
     const [shift, setShift] = useState(0);
@@ -358,8 +360,9 @@ export function Keyword({
             <motion.span
                 animate={open ? { y: -2, rotate: -2 } : { y: 0, rotate: 0 }}
                 transition={{ type: "spring", stiffness: 500, damping: 24 }}
-                className={`inline-block cursor-default rounded-md border-b-[1.5px] px-1.5 leading-[1.5] ${TONES[tone]}`}
+                className={`inline-block cursor-default px-1.5 leading-[1.5] ${TONES[tone]}`}
             >
+                {icon}
                 {children}
             </motion.span>
             <AnimatePresence>

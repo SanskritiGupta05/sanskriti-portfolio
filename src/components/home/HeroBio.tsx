@@ -1,28 +1,45 @@
 import { Keyword } from "@/components/Keyword";
 
-import { AppXBadge } from "./AppXBadge";
+import { AppXChip } from "./AppXChip";
+import { AIIcon, MotionIcon, UXIcon } from "./SkillIcons";
 
 export function HeroBio() {
     return (
-        <p className="printed max-w-[62ch] text-base text-pretty">
-            Currently a product designer at <AppXBadge />. I work across{" "}
-            <Keyword hint={0} tools={["figma", "photoshop", "illustrator"]}>
-                visual design
-            </Keyword>
-            ,{" "}
-            <Keyword hint={1} tools={["figjam", "cursor", "flow"]}>
-                UX
-            </Keyword>{" "}
-            and{" "}
-            <Keyword hint={2} tools={["jitter", "figmaMotion", "claude"]}>
-                motion
-            </Keyword>
-            , helping startups take ideas from 0 to 1. With a background in computer science,
-            I&apos;m also exploring{" "}
-            <Keyword hint={3} tools={["claude", "cursorAI", "github", "xcode", "vscode"]}>
-                AI-assisted development
-            </Keyword>{" "}
-            and building things beyond the design canvas.
-        </p>
+        <>
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-base">
+                Currently designing at <AppXChip />
+            </p>
+            <p className="max-w-[56ch] text-base leading-[1.85] text-pretty text-[var(--muted-ink)]">
+                Product designer with an engineering mindset, crafting thoughtful experiences
+                through{" "}
+                <Keyword
+                    tone="quiet"
+                    icon={<UXIcon />}
+                    hint={0}
+                    tools={["figjam", "cursor", "flow"]}
+                >
+                    UX
+                </Keyword>
+                ,{" "}
+                <Keyword
+                    tone="quiet"
+                    icon={<MotionIcon />}
+                    hint={1}
+                    tools={["jitter", "figmaMotion", "claude"]}
+                >
+                    motion
+                </Keyword>{" "}
+                and{" "}
+                <Keyword
+                    tone="quiet"
+                    icon={<AIIcon />}
+                    hint={2}
+                    tools={["claude", "cursorAI", "github", "xcode", "vscode"]}
+                >
+                    AI-assisted design + dev
+                </Keyword>
+                .
+            </p>
+        </>
     );
 }
