@@ -17,20 +17,26 @@ const HEAD = "font-serif text-h1m text-head md:text-h1";
 const TAIL_LEFT = "top-1/2 -left-[5px] -translate-y-1/2 border-b border-l";
 const TAIL_DOWN = "-bottom-[5px] left-1/2 -translate-x-1/2 border-r border-b";
 
+function Headline() {
+    return (
+        <>
+            Product Design is my craft. <br />
+            <span className="whitespace-nowrap">Engineering is my foundation.</span>{" "}
+            <span className="font-worn whitespace-nowrap">Curiosity is my compass.</span>
+        </>
+    );
+}
+
 function Stacked() {
     return (
-        <section className="mx-auto max-w-[500px] pt-2 pb-2">
+        <section className="mx-auto max-w-[600px] pt-2 pb-2">
             <Reveal order={0} className="flex items-center gap-4">
                 <Mascot start="coffee" className="-ml-5 w-[128px] shrink-0" />
                 <Bubble tail={TAIL_LEFT} />
             </Reveal>
             <div className="mt-4 grid gap-4">
                 <Reveal as="h1" order={1} className={HEAD}>
-                    Product Design is my craft.
-                    <br />
-                    Engineering is my foundation.
-                    <br />
-                    <span className="font-worn">Curiosity is my compass.</span>
+                    <Headline />
                 </Reveal>
                 <Reveal order={2} className="grid gap-3">
                     <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-base">
@@ -50,18 +56,14 @@ function Stacked() {
 
 function SideBySide() {
     return (
-        <section className="mx-auto grid w-fit gap-5 pt-4 pb-6 md:grid-cols-[auto_auto] md:items-center md:gap-10 md:pt-10">
+        <section className="mx-auto grid w-fit gap-5 pt-4 pb-6 md:grid-cols-[auto_auto] md:items-center md:gap-8 md:pt-10">
             <Reveal order={0} className="flex w-fit flex-col items-center gap-3">
                 <Bubble tail={TAIL_DOWN} />
-                <Mascot start="coffee" className="w-[150px] md:w-[208px]" />
+                <Mascot start="coffee" className="w-[150px] md:w-[200px]" />
             </Reveal>
             <div className="grid gap-4">
                 <Reveal as="h1" order={1} className={HEAD}>
-                    Product Design is my craft.
-                    <br />
-                    Engineering is my foundation.
-                    <br />
-                    <span className="font-worn">Curiosity is my compass.</span>
+                    <Headline />
                 </Reveal>
                 <Reveal order={2} className="grid gap-3.5">
                     <p className="max-w-[42ch] text-base text-pretty">
