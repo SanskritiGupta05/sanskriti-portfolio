@@ -36,14 +36,17 @@ function Stacked() {
             </Reveal>
             <div className="mt-4 grid gap-4">
                 <Reveal as="h1" order={1} className={HEAD}>
-                    <Headline />
+                    Designing at the intersection of <br />
+                    <span className="font-worn whitespace-nowrap">technology and curiosity.</span>
                 </Reveal>
                 <Reveal order={2} className="grid gap-3">
                     <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-base">
                         Currently designing at <AppXChip />
                     </p>
-                    <p className="max-w-[42ch] text-base text-pretty text-[var(--muted-ink)]">
-                        Visual design, UX and motion, helping startups take ideas from 0 to 1.
+                    <p className="max-w-[56ch] text-base text-pretty text-[var(--muted-ink)]">
+                        Product designer with an engineering mindset, bringing ideas to life through
+                        thoughtful UX, visual storytelling, motion and{" "}
+                        <span className="whitespace-nowrap">AI-assisted</span> design + dev.
                     </p>
                 </Reveal>
                 <Reveal order={3} className="pt-1">
