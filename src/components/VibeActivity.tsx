@@ -167,7 +167,7 @@ export function VibeActivity({
                         </div>
                     </a>
                     <div className="grid min-w-0 justify-items-start gap-4">
-                        <h3 className="font-serif text-[24px] leading-tight text-head md:text-[28px]">
+                        <h3 className="font-serif text-[24px] leading-tight tracking-[-0.02em] text-head md:text-[28px]">
                             {p.name}
                         </h3>
                         <p className={`${figtree.variable} ${READ} max-w-[46ch]`}>{p.line}</p>

@@ -76,7 +76,11 @@ export function Fig({
             ) : (
                 img
             )}
-            {caption && <figcaption className={`printed ${TYPE.body}`}>{caption}</figcaption>}
+            {caption && (
+                <figcaption className={`printed ${TYPE.measure} ${TYPE.body}`}>
+                    {caption}
+                </figcaption>
+            )}
         </figure>
     );
 }
@@ -255,7 +259,7 @@ export function Decision({
                     className={`${SKEU} flex flex-col gap-2 rounded-[14px] px-5 py-4 sm:flex-row sm:gap-4`}
                 >
                     <span className={`shrink-0 pt-0.5 ${TYPE.label}`}>The call</span>
-                    <span className={`printed ${TYPE.body}`}>{call}</span>
+                    <span className={`printed ${TYPE.measure} ${TYPE.body}`}>{call}</span>
                 </div>
             </div>
         </div>
@@ -414,7 +418,11 @@ export function FlowCompare({ caption }: { caption?: string }) {
                     ))}
                 </div>
             </div>
-            {caption && <figcaption className={`printed ${TYPE.body}`}>{caption}</figcaption>}
+            {caption && (
+                <figcaption className={`printed ${TYPE.measure} ${TYPE.body}`}>
+                    {caption}
+                </figcaption>
+            )}
         </figure>
     );
 }

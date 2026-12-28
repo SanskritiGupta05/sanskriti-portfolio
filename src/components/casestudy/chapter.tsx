@@ -19,7 +19,7 @@ export function Body({ children }: { children: ReactNode }) {
 export function Sub({ id, title, children }: { id: string; title: string; children: ReactNode }) {
     return (
         <div id={id} className="grid min-w-0 scroll-mt-12 gap-4 pt-6">
-            <h3 className={TYPE.heading}>{title}</h3>
+            <h3 className={`text-balance ${TYPE.heading}`}>{title}</h3>
             {children}
         </div>
     );
@@ -124,10 +124,12 @@ export function CaseHeader({
                 <div className="grid gap-2">
                     <span className={TYPE.label}>{label}</span>
                     <h1 className={TYPE.title}>{title}</h1>
-                    <p className={`max-w-[64ch] text-pretty ${about ? TYPE.heading : TYPE.body}`}>
+                    <p
+                        className={`${TYPE.measure} text-pretty ${about ? TYPE.heading : TYPE.body}`}
+                    >
                         {tagline}
                     </p>
-                    {about && <p className={`max-w-[64ch] text-pretty ${TYPE.body}`}>{about}</p>}
+                    {about && <p className={`${TYPE.measure} text-pretty ${TYPE.body}`}>{about}</p>}
                 </div>
                 {art}
             </div>

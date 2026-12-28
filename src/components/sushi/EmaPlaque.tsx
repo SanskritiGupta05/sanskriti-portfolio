@@ -416,7 +416,7 @@ export function EmaPlaque({ calendly }: { calendly: string | null }) {
                         <span className="font-jp tracking-[0.08em] normal-case">最後のお願い</span>
                     </p>
                     <h2
-                        className="mt-2 font-serif text-[22px] leading-[1.2] md:text-[28px] xl:text-[30px]"
+                        className="mt-2 font-serif text-[22px] leading-[1.2] tracking-[-0.02em] md:text-[28px] xl:text-[30px]"
                         style={{ color: INK }}
                     >
                         <span className="block italic">Help me make my dream</span>

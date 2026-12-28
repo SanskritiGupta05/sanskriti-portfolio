@@ -53,7 +53,7 @@ function Pointers({ items }: { items: React.ReactNode[] }) {
     return (
         <ul className="grid gap-2">
             {items.map((it, i) => (
-                <li key={i} className={`printed flex gap-3 ${TYPE.body}`}>
+                <li key={i} className={`printed flex gap-3 ${TYPE.measure} ${TYPE.body}`}>
                     <span
                         aria-hidden="true"
                         className="mt-[10px] size-1 shrink-0 rounded-full bg-[#c8553b] md:mt-[9px]"

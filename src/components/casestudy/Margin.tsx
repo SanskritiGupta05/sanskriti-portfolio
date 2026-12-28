@@ -311,7 +311,7 @@ export function CaseStudyFrame({
                             Case study
                         </span>
                         <div
-                            className={`relative ${figtree.variable} [font-family:var(--font-read),system-ui,sans-serif] [&_:where(.label)]:[font-family:var(--font-mono)] [&_:where(.label)]:[-webkit-text-stroke:0.5px_currentColor] max-w-[1040px] px-5 pt-8 pb-16 sm:pr-7 sm:pl-[68px] [&_h2]:max-w-[44ch] [&_p.printed]:max-w-[82ch] [&_.printed]:[filter:none] [&_.printed]:[text-shadow:none] [&_.printed]:[-webkit-text-stroke:0]`}
+                            className={`relative ${figtree.variable} [font-family:var(--font-read),system-ui,sans-serif] [&_:where(.label)]:[font-family:var(--font-mono)] [&_:where(.label)]:[-webkit-text-stroke:0.5px_currentColor] max-w-[1040px] px-5 pt-8 pb-16 sm:pr-7 sm:pl-[68px] [&_h2]:max-w-[44ch] [&_p.printed]:max-w-[56ch] [&_.printed]:[filter:none] [&_.printed]:[text-shadow:none] [&_.printed]:[-webkit-text-stroke:0]`}
                         >
                             {intro}
                             <article ref={body} className={`mt-8 grid min-w-0 gap-16 ${HIDE_BODY}`}>

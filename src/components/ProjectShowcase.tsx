@@ -247,7 +247,7 @@ export function ProjectShowcase({
                                         </span>
                                     )}
                                     <span
-                                        className={`font-serif leading-tight transition-colors duration-200 ${open ? "text-[24px] text-head md:text-[26px]" : "text-[20px] text-muted-foreground md:text-[21px]"}`}
+                                        className={`font-serif leading-tight tracking-[-0.015em] transition-colors duration-200 ${open ? "text-[24px] text-head md:text-[26px]" : "text-[20px] text-muted-foreground md:text-[21px]"}`}
                                     >
                                         {mark === "underline" ? (
                                             <Scribble show={open}>

@@ -145,7 +145,9 @@ export function VibePhone({
                         />
                     </div>
                 </a>
-                <h3 className="font-serif text-[22px] leading-tight text-head">{p.name}</h3>
+                <h3 className="font-serif text-[22px] leading-tight tracking-[-0.015em] text-head">
+                    {p.name}
+                </h3>
                 <p
                     className={`${figtree.variable} text-[14px] leading-[1.45] text-pretty text-ink [font-family:var(--font-read),system-ui,sans-serif]`}
                 >

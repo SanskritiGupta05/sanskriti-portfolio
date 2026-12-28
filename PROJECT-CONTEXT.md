@@ -1028,3 +1028,8 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 
 ### 2026-12-28 · "Selected work" tag
 - Now the same tag as "Vibe-coded projects" (her ask): cream key plus red chip, shared in `src/components/SectionTag.tsx`. Selected work has a small folder on the key.
+
+### 2026-12-29 · Typography across the site (Emil Kowalski's guidance, her ask)
+- Large serif type now has size-specific tracking and tighter leading, set on the tokens in `globals.css`: h2 36px -0.02em / 1.1, h2m 28px -0.02em / 1.15, h1 24px -0.015em / 1.25, h1m 18px -0.01em / 1.3. Same idea on the About titles, project names, footer wish and case-study titles (`casestudy/type.ts`).
+- Case-study paragraphs were about 120 characters per line. The frame rule in `Margin.tsx` now caps them at `56ch` (about 75), and `TYPE.measure` does the same for captions, lists and header text. Body leading is 1.6. This is narrower than her Figma frames on purpose.
+- All `p` text uses `text-wrap: pretty`.

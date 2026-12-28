@@ -224,7 +224,7 @@ export function Card({
                 <p className="mb-2 text-[13px] md:mb-4">{label}</p>
                 <h2
                     id={id}
-                    className="mb-2 font-serif text-[max(21px,calc(29*var(--f)))] leading-tight"
+                    className="mb-2 font-serif text-[max(21px,calc(29*var(--f)))] leading-tight tracking-[-0.02em]"
                 >
                     {title}
                 </h2>
