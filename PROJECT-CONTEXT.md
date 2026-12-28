@@ -1023,6 +1023,7 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 - The tags' tool icons now pop up by themselves on desktop too (her ask), same as phones: once per load, one tag at a time from 3s. Hovering or tapping any tag stops the sequence; off for reduced motion.
 - Bigger header, smaller description (her ask): h1 is `text-h2` (36px) on desktop, `text-h1` (24px) on phones from 375px, `text-lg` (20px) below that, always two lines. Description is `text-sm` (13px) with 13px tag icons; "Currently designing at" stays 16px.
 - Hero typography pass with Emil Kowalski's guidance (her ask): h1 tracking -0.02em and leading 1.1; description leading 1.8, darker (`ink/80`) with a 0.2px stroke so thin Courier reads over the watercolour (contrast 4.8 to 7.5 on white), no narrow cap so it sits in two lines on desktop; curly apostrophes in "i’m" and "YC’21".
+- AppX is now a quiet mention, not a pill (her ask, after mythili.site's hero byline): 13px muted text "Currently designing at AppX (YC’21)" with a 12px YC logo. `AppXChip` removed; `YCIcon` lives in `SkillIcons.tsx`. Don't highlight the employer in the hero.
 - Still on the old headline: the link preview image, its alt text and `/lab/og-render`.
 
 ### 2026-12-28 · "Selected work" tag

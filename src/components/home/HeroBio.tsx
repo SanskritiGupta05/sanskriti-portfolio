@@ -1,13 +1,13 @@
 import { Keyword } from "@/components/Keyword";
 
-import { AppXChip } from "./AppXChip";
-import { AIIcon, MotionIcon, UXIcon } from "./SkillIcons";
+import { AIIcon, MotionIcon, UXIcon, YCIcon } from "./SkillIcons";
 
 export function HeroBio() {
     return (
         <>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-base">
-                Currently designing at <AppXChip />
+            <p className="text-sm text-[var(--muted-ink)] [-webkit-text-stroke:0.2px_currentColor]">
+                Currently designing at AppX (YC&rsquo;21)
+                <YCIcon />
             </p>
             <p className="text-sm leading-[1.8] text-pretty text-ink/80 [-webkit-text-stroke:0.2px_currentColor]">
                 Product designer with an engineering mindset, crafting thoughtful experiences
