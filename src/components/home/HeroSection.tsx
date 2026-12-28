@@ -11,7 +11,11 @@ export function HeroSection() {
                 <HeroGreeting />
             </Reveal>
             <div className="mt-4 grid gap-4">
-                <Reveal as="h1" order={1} className="font-serif text-h1m text-head md:text-h1">
+                <Reveal
+                    as="h1"
+                    order={1}
+                    className="font-serif text-lg text-head min-[375px]:text-h1 md:text-h2"
+                >
                     Designing at the intersection of <br />
                     <span className="font-worn whitespace-nowrap">technology and curiosity.</span>
                 </Reveal>

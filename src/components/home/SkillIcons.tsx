@@ -6,7 +6,7 @@ function Icon({ className, children }: { className: string; children: ReactNode 
             viewBox="0 0 16 16"
             fill="currentColor"
             aria-hidden="true"
-            className={`mr-1.5 inline-block size-[15px] align-[-0.14em] ${className}`}
+            className={`mr-1.5 inline-block size-[13px] align-[-0.2em] ${className}`}
         >
             {children}
         </svg>

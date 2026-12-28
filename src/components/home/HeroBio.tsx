@@ -9,7 +9,7 @@ export function HeroBio() {
             <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-base">
                 Currently designing at <AppXChip />
             </p>
-            <p className="max-w-[56ch] text-base leading-[1.85] text-pretty text-[var(--muted-ink)]">
+            <p className="max-w-[56ch] text-sm leading-[1.95] text-pretty text-[var(--muted-ink)]">
                 Product designer with an engineering mindset, crafting thoughtful experiences
                 through{" "}
                 <Keyword
