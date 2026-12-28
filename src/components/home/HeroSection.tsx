@@ -30,17 +30,10 @@ export function HeroSection() {
                             rel="noopener noreferrer"
                             finish="raised"
                             small
-                            className="w-[122px] px-0"
                         >
                             Résumé
                         </SakuraButtonLink>
-                        <SakuraButtonLink
-                            href="/#work"
-                            tone="paper"
-                            finish="raised"
-                            small
-                            className="w-[122px] px-0"
-                        >
+                        <SakuraButtonLink href="/#work" tone="paper" finish="raised" small>
                             Work
                         </SakuraButtonLink>
                     </div>

@@ -370,7 +370,11 @@ export function SakuraButtonLink({
                 viewBox="0 0 80 60"
                 className={cn(
                     "pointer-events-none absolute",
-                    small ? "-top-px -left-1 h-[33px] w-11" : "-top-0.5 left-1.5 h-[51px] w-[68px]",
+                    small
+                        ? lacquer
+                            ? "-top-px -left-1 h-[33px] w-11"
+                            : "-top-px -left-1 h-[28.5px] w-[38px]"
+                        : "-top-0.5 left-1.5 h-[51px] w-[68px]",
                 )}
                 style={{ originX: 0, originY: 1 }}
                 variants={{
@@ -395,7 +399,9 @@ export function SakuraButtonLink({
                 className={cn(
                     "pointer-events-none absolute",
                     small
-                        ? "bottom-[7px] left-[27px] size-[7px]"
+                        ? lacquer
+                            ? "bottom-[7px] left-[27px] size-[7px]"
+                            : "bottom-[9px] left-[22px] size-[7px]"
                         : lacquer
                           ? "top-1 left-[70px] size-3"
                           : "bottom-2 left-[66px] size-3",
