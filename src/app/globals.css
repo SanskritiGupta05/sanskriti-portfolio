@@ -96,6 +96,9 @@
     --text-h2m: 28px;
     --text-h2m--line-height: 1.15;
     --text-h2m--letter-spacing: -0.02em;
+    --text-h1l: 32px;
+    --text-h1l--line-height: 1.12;
+    --text-h1l--letter-spacing: -0.02em;
     --text-lg: 20px;
     --text-lg--line-height: 1.6;
     --text-lgm: 18px;

@@ -279,7 +279,18 @@ const SHELL: Record<Finish, Record<Tone, string>> = {
     },
 };
 
-type Props = HTMLMotionProps<"a"> & { tone?: Tone; arrow?: "up-right" | "down"; finish?: Finish };
+const RAISED_SMALL: Record<Tone, string> = {
+    lacquer:
+        "shadow-[inset_0_1px_0_rgba(255,232,220,0.4),inset_0_-1px_3px_rgba(60,8,4,0.25),0_2.5px_0_#8f2618,0_8px_12px_-6px_rgba(124,32,15,0.35)] active:shadow-[inset_0_1px_0_rgba(255,232,220,0.3),inset_0_2px_4px_rgba(60,8,4,0.35),0_1px_0_#8f2618,0_3px_6px_-4px_rgba(90,20,12,0.4)]",
+    paper: "border border-[#f0dcbc] shadow-[inset_0_1px_0_#ffffff,inset_0_-1px_3px_rgba(150,100,50,0.08),0_2.5px_0_#ebd2a8,0_8px_12px_-7px_rgba(140,79,31,0.4)] active:shadow-[inset_0_1px_0_#ffffff,inset_0_2px_4px_rgba(150,100,50,0.14),0_1px_0_#ebd2a8,0_3px_6px_-4px_rgba(120,70,30,0.3)]",
+};
+
+type Props = HTMLMotionProps<"a"> & {
+    tone?: Tone;
+    arrow?: "up-right" | "down";
+    finish?: Finish;
+    small?: boolean;
+};
 
 export function SakuraButtonLink({
     className,
@@ -287,6 +298,7 @@ export function SakuraButtonLink({
     tone = "lacquer",
     arrow,
     finish = "flat",
+    small = false,
     ...props
 }: Props) {
     const gid = `sk${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
@@ -304,7 +316,7 @@ export function SakuraButtonLink({
                     ? {
                           rest: { y: 0, scale: 1 },
                           hover: { y: -1, scale: 1 },
-                          press: { y: 3, scale: 1 },
+                          press: { y: small ? 1.5 : 3, scale: small ? 0.98 : 1 },
                       }
                     : {
                           rest: { y: 0, scale: 1 },
@@ -314,11 +326,15 @@ export function SakuraButtonLink({
             }
             transition={{ type: "spring", stiffness: 420, damping: 24, mass: 0.6 }}
             className={cn(
-                "relative isolate inline-flex h-12 items-center gap-2.5 overflow-hidden rounded-full pl-[78px] font-serif text-base outline-none",
+                "relative isolate inline-flex items-center overflow-hidden rounded-full font-serif outline-none",
+                small
+                    ? "h-[34px] justify-center px-[38px] text-sm leading-none"
+                    : "h-12 gap-2.5 pl-[78px] text-base",
+                !small && (lacquer ? "pr-[60px]" : "pr-7"),
                 lacquer
-                    ? "pr-[60px] bg-[radial-gradient(140%_120%_at_25%_0%,#e3563f_0%,#cc4030_45%,#b0321f_100%)] text-[#fff6ea]"
-                    : "pr-7 bg-[radial-gradient(140%_120%_at_30%_0%,#fffcf6_0%,#fef4e4_60%,#fbead0_100%)] text-[#b53424]",
-                SHELL[finish][tone],
+                    ? "bg-[radial-gradient(140%_120%_at_25%_0%,#e3563f_0%,#cc4030_45%,#b0321f_100%)] text-[#fff6ea]"
+                    : "bg-[radial-gradient(140%_120%_at_30%_0%,#fffcf6_0%,#fef4e4_60%,#fbead0_100%)] text-[#b53424]",
+                small && finish === "raised" ? RAISED_SMALL[tone] : SHELL[finish][tone],
                 "transition-shadow duration-150",
                 "focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 className,
@@ -352,7 +368,10 @@ export function SakuraButtonLink({
 
             <motion.svg
                 viewBox="0 0 80 60"
-                className="pointer-events-none absolute -top-0.5 left-1.5 h-[51px] w-[68px]"
+                className={cn(
+                    "pointer-events-none absolute",
+                    small ? "-top-px -left-1 h-[33px] w-11" : "-top-0.5 left-1.5 h-[51px] w-[68px]",
+                )}
                 style={{ originX: 0, originY: 1 }}
                 variants={{
                     rest: { rotate: 0 },
@@ -374,8 +393,12 @@ export function SakuraButtonLink({
             <motion.svg
                 viewBox="-6 -6 12 12"
                 className={cn(
-                    "pointer-events-none absolute size-3",
-                    lacquer ? "top-1 left-[70px]" : "bottom-2 left-[66px]",
+                    "pointer-events-none absolute",
+                    small
+                        ? "bottom-[7px] left-[27px] size-[7px]"
+                        : lacquer
+                          ? "top-1 left-[70px] size-3"
+                          : "bottom-2 left-[66px] size-3",
                 )}
                 variants={{
                     rest: { x: 0, y: 0, rotate: 25, opacity: 0.95 },
@@ -393,10 +416,15 @@ export function SakuraButtonLink({
                 <path d={petalPath(5, 0.8)} fill={lacquer ? c.mid : c.base} opacity={0.9} />
             </motion.svg>
 
-            {lacquer && (
+            {(lacquer || small) && (
                 <motion.svg
                     viewBox="0 0 100 40"
-                    className="pointer-events-none absolute -right-2 -bottom-1 h-[34px] w-[85px] [mask-image:linear-gradient(to_right,transparent,#000_45%)]"
+                    className={cn(
+                        "pointer-events-none absolute [mask-image:linear-gradient(to_right,transparent,#000_45%)]",
+                        small
+                            ? "-right-1.5 -bottom-0.5 h-[18px] w-[45px]"
+                            : "-right-2 -bottom-1 h-[34px] w-[85px]",
+                    )}
                     variants={{ rest: { x: 0 }, hover: { x: -6 }, press: { x: -3 } }}
                     transition={{ type: "spring", stiffness: 110, damping: 18 }}
                     aria-hidden="true"
@@ -409,9 +437,9 @@ export function SakuraButtonLink({
                             return (
                                 <g
                                     key={`${row}-${col}`}
-                                    fill="#bf3a2a"
-                                    stroke="#f6c9a0"
-                                    strokeOpacity={0.85}
+                                    fill={lacquer ? "#bf3a2a" : "#fdf0da"}
+                                    stroke={lacquer ? "#f6c9a0" : "#dba96f"}
+                                    strokeOpacity={lacquer ? 0.85 : 0.8}
                                     strokeWidth={1.25}
                                 >
                                     <circle cx={cx} cy={cy} r={R} />

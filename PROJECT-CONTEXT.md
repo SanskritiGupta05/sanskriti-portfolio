@@ -1033,3 +1033,9 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 - Large serif type now has size-specific tracking and tighter leading, set on the tokens in `globals.css`: h2 36px -0.02em / 1.1, h2m 28px -0.02em / 1.15, h1 24px -0.015em / 1.25, h1m 18px -0.01em / 1.3. Same idea on the About titles, project names, footer wish and case-study titles (`casestudy/type.ts`).
 - Case-study paragraphs were about 120 characters per line. The frame rule in `Margin.tsx` now caps them at `56ch` (about 75), and `TYPE.measure` does the same for captions, lists and header text. Body leading is 1.6. This is narrower than her Figma frames on purpose.
 - All `p` text uses `text-wrap: pretty`.
+
+### 2026-12-29 · Hero: quieter header, buttons and pills
+- Header is 32px on desktop (`text-h1l`), 24px on phones, 20px under 375px.
+- `SakuraButtonLink` has a `small` size, used only in the hero: 34px tall, label centred on the button, smaller sprig, softer shadow, and the wave pattern on both tones (gold on the cream one). Other pages keep the 48px size.
+- Skill pills have more padding (8px sides, 3px top and bottom) and a 5px corner radius.
+- Where the AppX mention goes is undecided. `HeroSection` takes `appx` = `line` (current), `sentence`, `greeting` or `buttons`; compare them at `/lab/hero`. Remove the unused spots once she picks.

@@ -2,130 +2,23 @@
 
 import { useState } from "react";
 
-import { HeroSection } from "@/components/home/HeroSection";
+import { type AppXSpot, HeroSection } from "@/components/home/HeroSection";
 import { NightSky } from "@/components/home/NightSky";
 import { WatercolorHero } from "@/components/home/WatercolorHero";
-import { Keyword } from "@/components/Keyword";
-import { Mascot } from "@/components/Mascot";
 import { Nav } from "@/components/Nav";
 import { VideoCarousel } from "@/components/playground/VideoCarousel";
 import { Reveal } from "@/components/Reveal";
 
-import { Bubble, ButtonAndLink, PlainButtons, Row } from "./parts";
-
-const HEAD = "font-serif text-h1m text-head md:text-h1";
-const TAIL_DOWN = "-bottom-[5px] left-1/2 -translate-x-1/2 border-r border-b";
-
-function Headline() {
-    return (
-        <>
-            Product Design is my craft. <br />
-            <span className="whitespace-nowrap">Engineering is my foundation.</span>{" "}
-            <span className="font-worn whitespace-nowrap">Curiosity is my compass.</span>
-        </>
-    );
-}
-
-function SideBySide() {
-    return (
-        <section className="mx-auto grid w-fit gap-5 pt-4 pb-6 md:grid-cols-[auto_auto] md:items-center md:gap-8 md:pt-10">
-            <Reveal order={0} className="flex w-fit flex-col items-center gap-3">
-                <Bubble tail={TAIL_DOWN} />
-                <Mascot start="coffee" className="w-[150px] md:w-[200px]" />
-            </Reveal>
-            <div className="grid gap-4">
-                <Reveal as="h1" order={1} className={HEAD}>
-                    <Headline />
-                </Reveal>
-                <Reveal order={2} className="grid gap-3.5">
-                    <p className="max-w-[42ch] text-base text-pretty">
-                        Product designer at AppX (YC&apos;21), helping startups take ideas from 0 to
-                        1.
-                    </p>
-                    <div className="flex max-w-[440px] flex-wrap gap-2 text-sm">
-                        <Keyword hint={0} tools={["figma", "photoshop", "illustrator"]}>
-                            visual design
-                        </Keyword>
-                        <Keyword hint={1} tools={["figjam", "cursor", "flow"]}>
-                            UX
-                        </Keyword>
-                        <Keyword hint={2} tools={["jitter", "figmaMotion", "claude"]}>
-                            motion
-                        </Keyword>
-                        <Keyword
-                            hint={3}
-                            tools={["claude", "cursorAI", "github", "xcode", "vscode"]}
-                        >
-                            AI-assisted development
-                        </Keyword>
-                    </div>
-                </Reveal>
-                <Reveal order={3} className="pt-1">
-                    <PlainButtons />
-                </Reveal>
-            </div>
-        </section>
-    );
-}
-
-function LineByLine() {
-    return (
-        <section className="mx-auto grid max-w-[780px] gap-5 pt-4 pb-4 md:grid-cols-[auto_1fr] md:items-start md:gap-10 md:pt-6">
-            <Reveal order={0} className="flex w-fit flex-col items-center gap-3">
-                <Bubble tail={TAIL_DOWN} />
-                <Mascot start="coffee" className="w-[136px] md:w-[180px]" />
-            </Reveal>
-            <div className="grid gap-3">
-                <Reveal as="h1" order={1} className="sr-only">
-                    Product Design is my craft. Engineering is my foundation. Curiosity is my
-                    compass.
-                </Reveal>
-                <Reveal order={2} className="grid">
-                    <Row title="Product Design is my craft.">
-                        <Keyword hint={0} tools={["figma", "photoshop", "illustrator"]}>
-                            Visual design
-                        </Keyword>
-                        ,{" "}
-                        <Keyword hint={1} tools={["figjam", "cursor", "flow"]}>
-                            UX
-                        </Keyword>{" "}
-                        and{" "}
-                        <Keyword hint={2} tools={["jitter", "figmaMotion", "claude"]}>
-                            motion
-                        </Keyword>{" "}
-                        at AppX (YC&apos;21).
-                    </Row>
-                    <Row title="Engineering is my foundation.">
-                        A background in computer science.
-                    </Row>
-                    <Row title={<span className="font-worn">Curiosity is my compass.</span>}>
-                        Exploring{" "}
-                        <Keyword
-                            hint={3}
-                            tools={["claude", "cursorAI", "github", "xcode", "vscode"]}
-                        >
-                            AI-assisted development
-                        </Keyword>
-                        .
-                    </Row>
-                </Reveal>
-                <Reveal order={3}>
-                    <ButtonAndLink />
-                </Reveal>
-            </div>
-        </section>
-    );
-}
-
-const DEMOS = [
-    { name: "Now", label: "", Hero: HeroSection },
-    { name: "B", label: "Side by side", Hero: SideBySide },
-    { name: "C", label: "Line by line", Hero: LineByLine },
+const DEMOS: { name: string; label: string; appx: AppXSpot }[] = [
+    { name: "Now", label: "", appx: "line" },
+    { name: "A", label: "In the sentence", appx: "sentence" },
+    { name: "B", label: "In the greeting", appx: "greeting" },
+    { name: "C", label: "Next to the buttons", appx: "buttons" },
 ];
 
 export function HeroDemos() {
     const [active, setActive] = useState(0);
-    const { Hero } = DEMOS[active];
+    const { appx } = DEMOS[active];
 
     return (
         <div className="overflow-x-clip">
@@ -135,7 +28,7 @@ export function HeroDemos() {
                     <div className="relative isolate">
                         <NightSky className="-top-28 h-[calc(100%+19.5rem)]" />
                         <WatercolorHero className="-top-28 h-[calc(100%+19.5rem)]" />
-                        <Hero />
+                        <HeroSection appx={appx} />
                     </div>
                     <Reveal order={4} className="relative z-10 -mt-3.5">
                         <VideoCarousel />
