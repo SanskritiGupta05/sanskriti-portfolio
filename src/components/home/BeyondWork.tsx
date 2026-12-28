@@ -1,13 +1,15 @@
 "use client";
 
-import { Brush, Gamepad2, type LucideIcon } from "lucide-react";
+import { Brush, Compass, Gamepad2, type LucideIcon } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { hand } from "@/components/about/paper";
+import { Daruma } from "@/components/Daruma";
 import { Reveal } from "@/components/Reveal";
+import { SectionTag } from "@/components/SectionTag";
 
 import { ConsoleArt, PolaroidArt } from "./beyondArt";
 
@@ -365,68 +367,32 @@ export function BeyondWork() {
     const dimText = active ? "opacity-30 blur-[2px]" : "";
 
     return (
-        <section aria-labelledby="beyond-title" className="pt-24 pb-12 text-center md:pb-20">
-            <Reveal
-                as="h2"
-                id="beyond-title"
-                className={`font-serif text-h2m text-balance text-head transition-[opacity,filter] duration-300 md:text-h2 ${dimText}`}
-            >
-                Beyond{" "}
-                <span className="relative inline-block">
-                    product work.
-                    <svg
-                        viewBox="0 0 200 14"
-                        preserveAspectRatio="none"
-                        aria-hidden="true"
-                        className="absolute -bottom-2 left-[-2%] h-[10px] w-[96%] overflow-visible text-[#c23a2b] dark:text-[#ec7a62]"
-                    >
-                        <motion.path
-                            d="M2 9 C 50 3, 120 2, 198 8"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.6"
-                            strokeLinecap="round"
-                            initial={{ pathLength: 0 }}
-                            whileInView={{ pathLength: 1 }}
-                            viewport={{ once: true, amount: 0.8 }}
-                            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-                        />
-                    </svg>
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                        className="absolute -top-2 -right-6 size-5 overflow-visible text-[#c23a2b] dark:text-[#ec7a62]"
-                    >
-                        {["M8 14 L15 4", "M11 19 L21 16"].map((d, i) => (
-                            <motion.path
-                                key={d}
-                                d={d}
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2.2"
-                                strokeLinecap="round"
-                                initial={{ pathLength: 0 }}
-                                whileInView={{ pathLength: 1 }}
-                                viewport={{ once: true, amount: 0.8 }}
-                                transition={{ duration: 0.25, delay: 0.8 + i * 0.15 }}
-                            />
-                        ))}
-                    </svg>
-                </span>
-            </Reveal>
+        <section aria-labelledby="beyond-title" className="pt-20 pb-12 md:pb-20">
             <Reveal>
-                <p
-                    className={`printed mx-auto mt-5 max-w-[60ch] text-balance transition-[opacity,filter] duration-300 ${dimText}`}
-                >
-                    The other side of my design life: my journey, my interests, and the little
-                    experiments I build for fun.
-                </p>
+                <div className={`transition-[opacity,filter] duration-300 ${dimText}`}>
+                    <SectionTag icon={<Compass className="size-4" strokeWidth={1.5} />}>
+                        Playground &amp; about
+                    </SectionTag>
+                    <div className="relative mt-4 w-fit">
+                        <h2 id="beyond-title" className="font-serif text-h2m text-head md:text-h2">
+                            Beyond product work.
+                        </h2>
+                        <Daruma
+                            className="absolute bottom-0 left-full ml-8 hidden md:block"
+                            px={1.9}
+                        />
+                    </div>
+                    <p className="printed mt-4 max-w-[60ch] text-pretty">
+                        The other side of my design life: my journey, my interests, and the little
+                        experiments I build for fun.
+                    </p>
+                </div>
             </Reveal>
 
             <Reveal>
                 <ul
                     ref={list}
-                    className="mt-12 grid grid-cols-1 justify-items-center gap-10 sm:grid-cols-2 sm:gap-8"
+                    className="mt-12 grid grid-cols-1 text-center justify-items-center gap-10 sm:grid-cols-2 sm:gap-8"
                 >
                     {ITEMS.map((item) => (
                         <Entry

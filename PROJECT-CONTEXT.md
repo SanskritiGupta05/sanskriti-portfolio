@@ -1041,3 +1041,10 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 - The speech bubble is a typewriter with one message at a time (`SpeechBubble.tsx`): types "Hey, i’m / Sanskriti", the name flashes to Japanese and back, it backspaces, then types "currently designing / at AppX (YC’21)" in the same bubble, and loops. The bubble has no fixed width: it grows and shrinks with the text. Its height stays at two lines so the page never moves.
 - Description: "I am a product designer with an engineering mindset, crafting thoughtful experiences through UX, Motion & AI-assisted design + dev."
 - The second button says "Work". Widths follow the text (Résumé 121px, Work 109px). The branch on Work is a touch smaller, so there is 5px more space before the word and the word stays centred. The `/lab/hero` demo page is removed; older demos are in git history.
+
+### 2026-12-29 · Keploy thumbnail frame
+- `early-keploy.webp` has rounded, transparent corners baked in (radius 106px on 1800px wide). In `ProjectShowcase.tsx` its white frame now follows that curve at every width (`KEPLOY_FRAME`), so the white border is even all the way round. The other thumbnails have square artwork and keep the standard frame.
+
+### 2026-12-29 · Beyond product work header
+- Now matches the other two Home headers: left-aligned, `SectionTag` ("Playground & about", compass keycap), serif heading, pixel character beside it from `md` up. The red underline and ticks are gone. Her intro line stays, left-aligned under the heading.
+- New `src/components/Daruma.tsx`: shaded pixel daruma in the LuckyCat / Tamagotchi style. It blinks; a click rocks it and paints its second eye (click again to clear). Reduced motion: no blink or rocking.

@@ -64,6 +64,16 @@ const figtree = Figtree({ subsets: ["latin"], variable: "--font-read", display: 
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 
+const FRAME = {
+    outer: "rounded-[18px] md:rounded-[22px]",
+    inner: "rounded-xl md:rounded-2xl",
+};
+const KEPLOY_FRAME = {
+    outer: "rounded-[calc((100cqw-12px)*0.0589+6px)]",
+    inner: "rounded-[calc((100cqw-12px)*0.0589)]",
+};
+const frameOf = (logo: string) => (logo === "keploy" ? KEPLOY_FRAME : FRAME);
+
 function Thumb({ logo, sizes }: { logo: string; sizes: string }) {
     if (logo === "bounce") return <BounceThumb sizes={sizes} />;
     if (logo === "appx") return <AppxThumb sizes={sizes} />;
@@ -272,7 +282,7 @@ export function ProjectShowcase({
                                         inert={!open}
                                     >
                                         <div
-                                            className={`grid gap-3 pb-7 md:gap-4 md:pb-5 ${mark === "panel" ? "px-4 md:pl-14" : "md:pl-10"}`}
+                                            className={`@container grid gap-3 pb-7 md:gap-4 md:pb-5 ${mark === "panel" ? "px-4 md:pl-14" : "md:pl-10"}`}
                                         >
                                             <p
                                                 className={`${figtree.variable} text-[14px] leading-relaxed md:text-[15px] text-pretty text-ink [font-family:var(--font-read),system-ui,sans-serif]`}
@@ -294,9 +304,11 @@ export function ProjectShowcase({
                                             </div>
                                             <Preview
                                                 href={p.href}
-                                                className="rounded-[18px] bg-bg p-1.5 shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)] ring-1 ring-line md:hidden"
+                                                className={`${frameOf(p.logo).outer} bg-bg p-1.5 shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)] ring-1 ring-line md:hidden`}
                                             >
-                                                <div className="overflow-hidden rounded-xl">
+                                                <div
+                                                    className={`overflow-hidden ${frameOf(p.logo).inner}`}
+                                                >
                                                     {open && <Thumb logo={p.logo} sizes="100vw" />}
                                                 </div>
                                             </Preview>
@@ -323,13 +335,13 @@ export function ProjectShowcase({
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.28, ease: EASE }}
-                        className="absolute inset-0 grid content-start"
+                        className="@container absolute inset-0 grid content-start"
                     >
                         <Preview
                             href={active.href}
-                            className="w-full rounded-[22px] bg-bg p-1.5 shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)] ring-1 ring-line"
+                            className={`${frameOf(active.logo).outer} w-full bg-bg p-1.5 shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)] ring-1 ring-line`}
                         >
-                            <div className="overflow-hidden rounded-2xl">
+                            <div className={`overflow-hidden ${frameOf(active.logo).inner}`}>
                                 <Thumb logo={active.logo} sizes="560px" />
                             </div>
                         </Preview>
