@@ -3,6 +3,8 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
+import { CHIP_SURFACE } from "@/components/ui/chip";
+
 const TILE =
     "grid size-10 place-items-center rounded-[10px] shadow-[0_8px_18px_-8px_rgba(40,20,10,0.55),inset_0_0_0_1px_rgba(255,255,255,0.08)] [-webkit-text-stroke:0] [text-shadow:none]";
 const adobe = (bg: string, fg: string, label: string) => (
@@ -263,7 +265,7 @@ const HINT_SHOW = 1700;
 
 const TONES = {
     blush: "rounded-md px-1.5 border-b-[1.5px] border-[#e8a596] bg-[#fdece6] text-[#b53424] dark:border-[#7a3a2e] dark:bg-[#3a201d] dark:text-[#f2a08c]",
-    quiet: "rounded-[8px] bg-white px-1.5 py-0.5 whitespace-nowrap text-ink shadow-[0_0_0_1px_rgba(20,20,30,0.045),0_1px_2px_rgba(20,20,30,0.08),0_5px_10px_-3px_rgba(20,20,30,0.15)] dark:bg-[#27232d] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_2px_4px_rgba(0,0,0,0.3)]",
+    quiet: `rounded-[8px] px-1.5 py-0.5 ${CHIP_SURFACE}`,
 };
 
 let hintsStopped = false;

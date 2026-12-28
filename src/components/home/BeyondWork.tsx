@@ -1,6 +1,6 @@
 "use client";
 
-import { Brush, Compass, Gamepad2, type LucideIcon } from "lucide-react";
+import { Compass } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,8 +10,10 @@ import { hand } from "@/components/about/paper";
 import { Daruma } from "@/components/Daruma";
 import { Reveal } from "@/components/Reveal";
 import { SectionTag } from "@/components/SectionTag";
+import { CHIP_SURFACE } from "@/components/ui/chip";
 
 import { ConsoleArt, PolaroidArt } from "./beyondArt";
+import { AboutIcon, PlayIcon } from "./SkillIcons";
 
 type Peek = {
     src: string;
@@ -28,7 +30,7 @@ type Item = {
     name: string;
     href: string;
     line: string;
-    Icon: LucideIcon;
+    Icon: () => React.ReactNode;
     Art: () => React.ReactNode;
     peeks: Peek[];
 };
@@ -39,7 +41,7 @@ const ITEMS: Item[] = [
         name: "Playground",
         href: "/playground",
         line: "The little experiments I build for fun.",
-        Icon: Gamepad2,
+        Icon: PlayIcon,
         Art: ConsoleArt,
         peeks: [
             {
@@ -85,7 +87,7 @@ const ITEMS: Item[] = [
         name: "About",
         href: "/about",
         line: "My journey and my interests, beyond the screen.",
-        Icon: Brush,
+        Icon: AboutIcon,
         Art: PolaroidArt,
         peeks: [
             {
@@ -215,14 +217,14 @@ function Pill({ item, hidden }: { item: Item; hidden?: boolean }) {
     return (
         <Link
             href={item.href}
-            className="skeu group/pill inline-flex items-center gap-3 rounded-full py-2.5 pr-5 pl-4 text-[15px] text-head"
+            className={`group/pill inline-flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-base leading-none [-webkit-text-stroke:0.2px_currentColor] ${CHIP_SURFACE}`}
             style={{ visibility: hidden ? "hidden" : "visible" }}
         >
-            <item.Icon aria-hidden="true" className="size-5 text-[#7a5236]" strokeWidth={1.8} />
+            <item.Icon />
             {item.name}
             <span
                 aria-hidden="true"
-                className="text-[#d9472f] transition-transform duration-300 group-hover/pill:translate-x-0.5 group-hover/pill:-translate-y-0.5"
+                className="text-ink/50 transition-transform duration-300 group-hover/pill:translate-x-0.5 group-hover/pill:-translate-y-0.5"
             >
                 ↗
             </span>

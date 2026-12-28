@@ -1047,4 +1047,5 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 
 ### 2026-12-29 · Beyond product work header
 - Now matches the other two Home headers: left-aligned, `SectionTag` ("The other side", compass keycap), serif heading, pixel character beside it from `md` up. The red underline and ticks are gone. The intro line is removed (her ask), like the other two headers.
+- The Playground and About buttons are larger versions of the hero skill chips (her ask): same white surface and shadow (`CHIP_SURFACE` in `src/components/ui/chip.ts`, shared with `Keyword`), 12px corners, 16px mono, filled two-tone icons (`PlayIcon` green, `AboutIcon` pink in `SkillIcons.tsx`) and a quiet grey arrow.
 - New `src/components/Daruma.tsx`: shaded pixel daruma in the LuckyCat / Tamagotchi style. Both eyes are painted from the start (her ask). It rocks left and right all the time like the lucky cat waves (her ask), as real pixel frames at the same 130ms beat, never a rotated SVG (that leaves seams). It blinks; a click rocks it harder with happy closed eyes for a moment. Reduced motion: no blink or rocking.
