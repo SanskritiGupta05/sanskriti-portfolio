@@ -1022,6 +1022,7 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 - UX, motion and AI-assisted design + dev each have a small two-tone colour icon (`SkillIcons.tsx`: blue tiles and cursor, purple trailing circles, orange sparkle), after her pill reference. `Keyword` takes an `icon`. The tags and the AppX pill are pure white with a barely-there neutral outline and a soft shadow (she asked for lighter outline, slightly more shadow); she doesn't like beige tags.
 - The tags' tool icons now pop up by themselves on desktop too (her ask), same as phones: once per load, one tag at a time from 3s. Hovering or tapping any tag stops the sequence; off for reduced motion.
 - Bigger header, smaller description (her ask): h1 is `text-h2` (36px) on desktop, `text-h1` (24px) on phones from 375px, `text-lg` (20px) below that, always two lines. Description is `text-sm` (13px) with 13px tag icons; "Currently designing at" stays 16px.
+- Hero typography pass with Emil Kowalski's guidance (her ask): h1 tracking -0.02em and leading 1.1; description leading 1.8, darker (`ink/80`) with a 0.2px stroke so thin Courier reads over the watercolour (contrast 4.8 to 7.5 on white), no narrow cap so it sits in two lines on desktop; curly apostrophes in "i’m" and "YC’21".
 - Still on the old headline: the link preview image, its alt text and `/lab/og-render`.
 
 ### 2026-12-28 · "Selected work" tag

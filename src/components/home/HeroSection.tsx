@@ -14,7 +14,7 @@ export function HeroSection() {
                 <Reveal
                     as="h1"
                     order={1}
-                    className="font-serif text-lg text-head min-[375px]:text-h1 md:text-h2"
+                    className="font-serif text-lg leading-[1.1] tracking-[-0.02em] text-head min-[375px]:text-h1 min-[375px]:leading-[1.1] md:text-h2 md:leading-[1.1]"
                 >
                     Designing at the intersection of <br />
                     <span className="font-worn whitespace-nowrap">technology and curiosity.</span>

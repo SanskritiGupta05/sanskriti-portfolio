@@ -6,7 +6,7 @@ export function HeroGreeting() {
         <>
             <Mascot start="coffee" flushLeft className="w-[128px] shrink-0" />
             <div className="relative w-fit rounded-2xl border border-line bg-bg px-4 py-2 text-sm leading-5 whitespace-nowrap text-ink shadow-[0_6px_14px_-9px_rgba(60,40,20,0.35)]">
-                Hey, i&apos;m
+                Hey, i&rsquo;m
                 <br />
                 <NameSwap />
                 <span
