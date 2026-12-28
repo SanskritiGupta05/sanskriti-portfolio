@@ -1012,3 +1012,6 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 - Her ask, after a left-aligned reference: mascot on the left, bio split up so it doesn't overwhelm, smaller buttons. Three versions on `/lab/hero` (`src/app/lab/hero/`), with "Now" for comparison: **A** stacked, AppX chip, small blossom buttons; **B** mascot beside the text, skills as chips, plain small pills; **C** each headline line with its own detail, one button plus a Résumé link.
 - A and B show the headline in two lines on desktop (her ask), as on the live hero; phones keep one sentence per line.
 - The real hero is unchanged. The watercolour measures the hero's children, so keep the order greeting, then a grid of title, bio, actions.
+
+### 2026-12-28 · "Selected work" tag
+- Now the same tag as "Vibe-coded projects" (her ask): cream key plus red chip, shared in `src/components/SectionTag.tsx`. Selected work has a small folder on the key.
