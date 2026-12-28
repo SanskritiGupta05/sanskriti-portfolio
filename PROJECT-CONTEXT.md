@@ -1038,4 +1038,5 @@ _Sanskriti picked **A**, with the Fuji scene moved to the footer (see 8d)._
 - Header is 32px on desktop (`text-h1l`), 24px on phones, 20px under 375px.
 - `SakuraButtonLink` has a `small` size, used only in the hero: 34px tall, label centred on the button, smaller sprig, softer shadow, and the wave pattern on both tones (gold on the cream one). Other pages keep the 48px size.
 - Skill pills have more padding (8px sides, 3px top and bottom) and a 5px corner radius.
-- Where the AppX mention goes is undecided. `HeroSection` takes `appx` = `line` (current), `sentence`, `greeting` or `buttons`; compare them at `/lab/hero`. Remove the unused spots once she picks.
+- AppX now lives in the speech bubble (her pick): "Hey, i’m / Sanskriti / currently designing at AppX (YC’21)" (`AppXLine.tsx`). The bubble keeps one size. The greeting shows first, the AppX line follows word by word about a second later and stays, and the name keeps swapping to Japanese. Phones break the line after "designing".
+- The second button says "My work". The `/lab/hero` demo page is removed; older demos are in git history.
